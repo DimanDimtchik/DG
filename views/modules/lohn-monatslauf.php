@@ -98,6 +98,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
         <span><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($month) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-monatslauf';
+      $helpFieldTab = '';
+      $helpFieldName = 'month';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
 
@@ -202,6 +209,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <span><?= HrUiText::e('Begründung Freigabe') ?></span>
               <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('mind. 10 Zeichen') ?>">
             </label>
+            <?php
+            $helpFieldPage = 'lohn-monatslauf';
+            $helpFieldTab = '';
+            $helpFieldName = 'reason';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Freigeben') ?></button>
           </form>
         <?php endif; ?>
@@ -214,6 +228,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <span><?= HrUiText::e('Begründung Sperre') ?></span>
               <input type="text" class="dg-input--mid" name="reason" required minlength="10">
             </label>
+            <?php
+            $helpFieldPage = 'lohn-monatslauf';
+            $helpFieldTab = '';
+            $helpFieldName = 'reason';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Sperren') ?></button>
           </form>
         <?php endif; ?>
@@ -226,6 +247,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <span><?= HrUiText::e('Begründung Storno/Korrektur') ?></span>
               <input type="text" class="dg-input--mid" name="reason" required minlength="10">
             </label>
+            <?php
+            $helpFieldPage = 'lohn-monatslauf';
+            $helpFieldTab = '';
+            $helpFieldName = 'reason';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <button type="submit" name="run_action" value="storno" class="dg-button"><?= HrUiText::e('Storno-Lauf') ?></button>
             <button type="submit" name="run_action" value="correction" class="dg-button"><?= HrUiText::e('Korrektur-Lauf') ?></button>
           </form>
@@ -256,12 +284,26 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-monatslauf';
+          $helpFieldTab = '';
+          $helpFieldName = 'contact_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--checkbox">
             <span>
               <input type="checkbox" name="seed_assignments" value="1" checked>
               <?= HrUiText::e('Lohnarten aus Stamm übernehmen') ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-monatslauf';
+          $helpFieldTab = '';
+          $helpFieldName = 'seed_assignments';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <button type="submit" class="dg-button"><?= HrUiText::e('Hinzufügen') ?></button>
         </form>
       <?php endif; ?>
@@ -468,6 +510,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                 <span><?= HrUiText::e('Begründung (≥10)') ?></span>
                 <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('z. B. Monat übernommen nach Prüfung') ?>">
               </label>
+              <?php
+              $helpFieldPage = 'lohn-monatslauf';
+              $helpFieldTab = '';
+              $helpFieldName = 'reason';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <?php if (!$fibuLive && $isAdminUser) : ?>
                 <label class="dg-field dg-field--checkbox">
                   <span>
@@ -475,6 +524,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                     <?= HrUiText::e('Probebuchung als Admin (ohne Produktiv-Freigabe)') ?>
                   </span>
                 </label>
+                <?php
+                $helpFieldPage = 'lohn-monatslauf';
+                $helpFieldTab = '';
+                $helpFieldName = 'force_probe';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               <?php endif; ?>
               <button type="submit" class="dg-button dg-button--primary"<?= ($fibuLive || $isAdminUser) ? '' : ' disabled' ?>>
                 <?= HrUiText::e('In FiBu übernehmen') ?>
@@ -594,6 +650,13 @@ $money = static fn (float $v): string => number_format($v, 2, ',', '.');
                 <span><?= HrUiText::e('Begründung (≥10)') ?></span>
                 <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('z. B. Nettoauszahlung nach Sperre geprüft') ?>">
               </label>
+              <?php
+              $helpFieldPage = 'lohn-monatslauf';
+              $helpFieldTab = '';
+              $helpFieldName = 'reason';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <button type="submit" class="dg-button dg-button--primary">
                 <?= $sepaLive ? HrUiText::e('SEPA-Datei erzeugen') : HrUiText::e('Testdatei erzeugen') ?>
               </button>

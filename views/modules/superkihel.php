@@ -49,6 +49,13 @@ $superkihelIsAdmin = $superkihelUser instanceof User && RoleResolver::isAdmin($s
         <div class="dg-field">
           <label for="superkihel-query"><?= KichelUiText::e('Ihre Frage') ?></label>
           <textarea id="superkihel-query" name="query" rows="3" maxlength="500" placeholder="<?= KichelUiText::e('Frage stellen …') ?>" autocomplete="off"></textarea>
+          <?php
+          $helpFieldPage = 'superkihel';
+          $helpFieldTab = '';
+          $helpFieldName = 'query';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= KichelUiText::e('Senden') ?></button>

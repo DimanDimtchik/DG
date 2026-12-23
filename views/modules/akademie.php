@@ -191,6 +191,13 @@ $riskClass = static function (?string $level): string {
           <?= HrUiText::e('Ich habe die Schulungsregeln gelesen und verstanden.') ?>
         </span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'confirm_rules';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-form-actions dg-academy-rules__actions">
         <button type="submit" name="academy_accept_rules" value="1" class="dg-button dg-button--primary"><?= HrUiText::e('Schulung starten') ?></button>
       </div>
@@ -308,6 +315,13 @@ $riskClass = static function (?string $level): string {
               <span><?= HrUiText::e('Notiz (Pflicht bei Ablehnung)') ?></span>
               <textarea name="review_note" rows="2" maxlength="1000"></textarea>
             </label>
+            <?php
+            $helpFieldPage = 'akademie';
+            $helpFieldTab = '';
+            $helpFieldName = 'review_note';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <div class="dg-field dg-field--actions">
               <button type="submit" name="academy_hr_approve" value="1" class="dg-button dg-button--primary"><?= HrUiText::e('Freigeben') ?></button>
               <button type="submit" name="academy_hr_reject" value="1" class="dg-button"><?= HrUiText::e('Ablehnen') ?></button>
@@ -429,6 +443,13 @@ $riskClass = static function (?string $level): string {
                     <?= View::escape((string) ($dept['name'] ?? '')) ?>
                   </span>
                 </label>
+                <?php
+                $helpFieldPage = 'akademie';
+                $helpFieldTab = '';
+                $helpFieldName = 'department_ids[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </li>
             <?php endforeach; ?>
           </ul>
@@ -438,11 +459,25 @@ $riskClass = static function (?string $level): string {
         <span><?= HrUiText::e('Titel') ?></span>
         <input type="text" name="title" maxlength="200" required value="<?= View::escape((string) ($academyAdminVideo['title'] ?? '')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= HrUiText::e('Lesetext (unter dem Video)') ?></span>
         <textarea name="description" rows="6" placeholder="<?= HrUiText::e('Kurzfassung zum Nachlesen …') ?>"><?= View::escape((string) ($academyAdminVideo['description'] ?? '')) ?></textarea>
         <span class="dg-field-hint">Wird unter dem Video angezeigt. Leer lassen: Intro aus dem Locale-Skript zum Dateinamen (z. B. <code>kontakte-ueberblick.mp4</code>).</span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'description';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= HrUiText::e('CRM-Stelle (Button unter dem Video)') ?></span>
         <select name="target_page">
@@ -455,26 +490,68 @@ $riskClass = static function (?string $level): string {
         </select>
         <span class="dg-field-hint">Wohin der Button „Zum Thema“ springt. Leer = aus dem Video-Dateinamen (z. B. kontakte-… → Kontakte).</span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'target_page';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Dauer (Sekunden)') ?></span>
         <input type="number" name="duration_sec" min="1" value="<?= (int) ($academyAdminVideo['duration_sec'] ?? 180) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'duration_sec';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Min. angesehen (%)') ?></span>
         <input type="number" name="min_watch_percent" min="1" max="100" value="<?= (int) ($academyAdminVideo['min_watch_percent'] ?? 90) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'min_watch_percent';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span>Video (MP4)<?= $academyAdminVideo !== null ? ' — optional zum Ersetzen' : '' ?></span>
         <input type="file" name="video_file" accept="video/mp4,.mp4"<?= $academyAdminVideo === null ? ' required' : '' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'video_file';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= HrUiText::e('Untertitel (VTT, optional)') ?></span>
         <input type="file" name="vtt_file" accept=".vtt,text/vtt">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'vtt_file';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <?php if ($academyAdminVideo !== null) : ?>
       <label class="dg-field dg-field--checkbox">
         <span><input type="checkbox" name="is_active" value="1"<?= !empty($academyAdminVideo['is_active']) ? ' checked' : '' ?>> <?= HrUiText::e('Aktiv') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'is_active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <?php endif; ?>
       <div class="dg-field dg-field--actions dg-field--wide">
         <button type="submit" name="academy_upload_video" value="1" class="dg-button dg-button--primary"><?= $academyAdminVideo !== null ? HrUiText::e('Video aktualisieren') : HrUiText::e('Video hochladen') ?></button>
@@ -559,6 +636,13 @@ $riskClass = static function (?string $level): string {
         <span><?= HrUiText::e('Titel') ?></span>
         <input type="text" name="title" maxlength="200" required value="<?= View::escape((string) ($academyAdminCourse['title'] ?? '')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <fieldset class="dg-form-section dg-field dg-field--wide dg-academy-module-pick">
         <legend><?= HrUiText::e('Abteilungen (optional, Mehrfachauswahl)') ?></legend>
         <p class="dg-field-hint">Leer = Kurs für alle. Videos im Kurs werden immer vollständig gezeigt.</p>
@@ -575,6 +659,13 @@ $riskClass = static function (?string $level): string {
                     <?= View::escape((string) ($dept['name'] ?? '')) ?>
                   </span>
                 </label>
+                <?php
+                $helpFieldPage = 'akademie';
+                $helpFieldTab = '';
+                $helpFieldName = 'department_ids[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </li>
             <?php endforeach; ?>
           </ul>
@@ -584,14 +675,35 @@ $riskClass = static function (?string $level): string {
         <span><?= HrUiText::e('Slug (URL)') ?></span>
         <input type="text" name="slug" maxlength="120" value="<?= View::escape((string) ($academyAdminCourse['slug'] ?? '')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'slug';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= HrUiText::e('Beschreibung') ?></span>
         <textarea name="description" rows="3"><?= View::escape((string) ($academyAdminCourse['description'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'description';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Version') ?></span>
         <input type="text" name="version" maxlength="20" value="<?= View::escape((string) ($academyAdminCourse['version'] ?? '1.0')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'version';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Mindest-Tarif') ?></span>
         <select name="min_tier">
@@ -600,6 +712,13 @@ $riskClass = static function (?string $level): string {
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'min_tier';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Standard-Zugriffsmodus') ?></span>
         <select name="access_mode_default">
@@ -608,12 +727,33 @@ $riskClass = static function (?string $level): string {
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'access_mode_default';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--checkbox">
         <span><input type="checkbox" name="certificate_enabled" value="1"<?= !empty($academyAdminCourse['certificate_enabled']) ? ' checked' : '' ?>> <?= HrUiText::e('Zertifikat') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'certificate_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--checkbox">
         <span><input type="checkbox" name="is_published" value="1"<?= !empty($academyAdminCourse['is_published']) ? ' checked' : '' ?>> <?= HrUiText::e('Veröffentlicht') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'is_published';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <fieldset class="dg-form-section dg-field dg-field--wide dg-academy-module-pick">
         <legend><?= HrUiText::e('Videos für diesen Kurs (Mehrfachauswahl)') ?></legend>
         <?php if ($academyLibraryVideos === []) : ?>
@@ -630,6 +770,13 @@ $riskClass = static function (?string $level): string {
                     <span class="dg-muted">(<?= (int) ($video['duration_sec'] ?? 0) ?> s<?php if (trim((string) ($video['video_path'] ?? '')) === '') : ?>, ohne Datei<?php endif; ?>)</span>
                   </span>
                 </label>
+                <?php
+                $helpFieldPage = 'akademie';
+                $helpFieldTab = '';
+                $helpFieldName = 'module_ids[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </li>
             <?php endforeach; ?>
           </ul>
@@ -744,6 +891,13 @@ $riskClass = static function (?string $level): string {
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'user_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Zugriffsmodus') ?></span>
         <select name="access_mode">
@@ -752,6 +906,13 @@ $riskClass = static function (?string $level): string {
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'access_mode';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" name="academy_assign" value="1" class="dg-button dg-button--primary"><?= HrUiText::e('Zuweisen') ?></button>
       </div>
@@ -765,6 +926,13 @@ $riskClass = static function (?string $level): string {
         <input type="checkbox" name="gate_active" value="1">
         <span><?= HrUiText::e('Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'akademie';
+      $helpFieldTab = '';
+      $helpFieldName = 'gate_active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" name="academy_set_gate" value="1" class="dg-button"><?= HrUiText::e('Sperre speichern') ?></button>
       </div>

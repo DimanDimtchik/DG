@@ -47,6 +47,13 @@ $statusLabels = WebsitePageRepository::statusOptions();
               <?= WebsiteUiText::e((string) $label) ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'website-menu';
+          $helpFieldTab = '';
+          $helpFieldName = 'layout';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <?php endforeach; ?>
       </fieldset>
       <label class="dg-field dg-mt-2" id="dg-menu-breakpoint-field" style="max-width:220px">
@@ -56,6 +63,13 @@ $statusLabels = WebsitePageRepository::statusOptions();
                <?= $readOnly ? ' readonly' : '' ?>>
         <small class="dg-field-hint"><?= WebsiteUiText::e('Nur bei „Automatisch“. Beispiel: 768 = Tablet und schmaler.') ?></small>
       </label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'breakpoint';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </section>
 
     <h2><?= WebsiteUiText::e('Menüpunkte') ?></h2>
@@ -85,11 +99,25 @@ $statusLabels = WebsitePageRepository::statusOptions();
               <span><?= WebsiteUiText::e('Bezeichnung') ?></span>
               <input name="items[<?= (int) $i ?>][label]" value="<?= View::escape((string) ($item['label'] ?? '')) ?>" placeholder="<?= WebsiteUiText::e('z. B. Start') ?>"<?= $readOnly ? ' readonly' : '' ?> data-menu-label>
             </label>
+            <?php
+            $helpFieldPage = 'website-menu';
+            $helpFieldTab = '';
+            $helpFieldName = 'items[][label]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WebsiteUiText::e('Link') ?></span>
               <input name="items[<?= (int) $i ?>][url]" value="<?= View::escape((string) ($item['url'] ?? '')) ?>" placeholder="/"<?= $readOnly ? ' readonly' : '' ?> data-menu-url>
               <small class="dg-field-hint"><?= WebsiteUiText::e('Bei reinen Dropdown-Eltern kann „#“ stehen.') ?></small>
             </label>
+            <?php
+            $helpFieldPage = 'website-menu';
+            $helpFieldTab = '';
+            $helpFieldName = 'items[][url]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <div class="dg-field dg-field--wide">
               <span><?= WebsiteUiText::e('Icon') ?></span>
               <?php View::partial('partials/website-menu-icon-field', [
@@ -107,6 +135,13 @@ $statusLabels = WebsitePageRepository::statusOptions();
                 <input type="hidden" name="items[<?= (int) $i ?>][auth_only]" value="0">
                 <input type="checkbox" name="items[<?= (int) $i ?>][auth_only]" value="1"<?= !empty($item['auth_only']) ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>><?= WebsiteUiText::e('Nur für eingeloggte Nutzer') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'website-menu';
+            $helpFieldTab = '';
+            $helpFieldName = 'items[][auth_only]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
 
           <div class="dg-website-menu-children" data-menu-children>
@@ -119,10 +154,24 @@ $statusLabels = WebsitePageRepository::statusOptions();
                       <span><?= WebsiteUiText::e('Bezeichnung') ?></span>
                       <input name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][label]" value="<?= View::escape((string) ($child['label'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
                     </label>
+                    <?php
+                    $helpFieldPage = 'website-menu';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'items[][children][][label]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                     <label class="dg-field">
                       <span><?= WebsiteUiText::e('Link') ?></span>
                       <input name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][url]" value="<?= View::escape((string) ($child['url'] ?? '')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
                     </label>
+                    <?php
+                    $helpFieldPage = 'website-menu';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'items[][children][][url]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                     <label class="dg-field dg-field--wide">
                       <span><?= WebsiteUiText::e('Icon') ?></span>
                       <?php
@@ -152,6 +201,13 @@ $statusLabels = WebsitePageRepository::statusOptions();
                         <input type="hidden" name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][auth_only]" value="0">
                         <input type="checkbox" name="items[<?= (int) $i ?>][children][<?= (int) $c ?>][auth_only]" value="1"<?= !empty($child['auth_only']) ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>><?= WebsiteUiText::e('Nur eingeloggt') ?></span>
                     </label>
+                    <?php
+                    $helpFieldPage = 'website-menu';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'items[][children][][auth_only]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                     <?php if (!$readOnly) : ?>
                       <div class="dg-field">
                         <button type="button" class="dg-button dg-button--small" data-menu-child-remove><?= WebsiteUiText::e('Entfernen') ?></button>
@@ -315,15 +371,36 @@ $statusLabels = WebsitePageRepository::statusOptions();
       '<div class="dg-website-menu-card dg-website-menu-card--child" data-menu-child>' +
       '<div class="dg-form-grid">' +
       '<label class="dg-field"><span>Bezeichnung</span>' +
-      '<input name="items[' + parentIndex + '][children][' + childIndex + '][label]" value="' + escapeHtml(label || '') + '"></label>' +
+      '<input name="items[' + parentIndex + '][children][' + childIndex + '][label]" value="' + escapeHtml(label || '') + '"></label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'items[][children][][label]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>' +
       '<label class="dg-field"><span>Link</span>' +
-      '<input name="items[' + parentIndex + '][children][' + childIndex + '][url]" value="' + escapeHtml(url || '') + '"></label>' +
+      '<input name="items[' + parentIndex + '][children][' + childIndex + '][url]" value="' + escapeHtml(url || '') + '"></label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'items[][children][][url]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>' +
       '<div class="dg-field dg-field--wide"><span>Icon</span>' + iconFieldHtml(iconName, iconId, true) + '</div>' +
       submenuIconStyleHtml(parentIndex, childIndex) +
       '<label class="dg-field dg-field--checkbox"><span>' +
       '<input type="hidden" name="items[' + parentIndex + '][children][' + childIndex + '][auth_only]" value="0">' +
       '<input type="checkbox" name="items[' + parentIndex + '][children][' + childIndex + '][auth_only]" value="1"' + (authOnly ? ' checked' : '') + '> Nur eingeloggt' +
-      '</span></label>' +
+      '</span></label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'items[][children][][auth_only]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>' +
       '<div class="dg-field"><button type="button" class="dg-button dg-button--small" data-menu-child-remove>Entfernen</button></div>' +
       '</div></div>';
   }
@@ -396,12 +473,33 @@ $statusLabels = WebsitePageRepository::statusOptions();
       '<div class="dg-website-menu-card__head"><p class="dg-website-menu-card__title dg-website-menu-card__title--with-icon"><span>Eintrag</span></p>' +
       '<button type="button" class="dg-button dg-button--small" data-menu-remove>Entfernen</button></div>' +
       '<div class="dg-form-grid">' +
-      '<label class="dg-field"><span>Bezeichnung</span><input name="items[0][label]" placeholder="z. B. Kontakt" data-menu-label></label>' +
-      '<label class="dg-field"><span>Link</span><input name="items[0][url]" placeholder="/kontakt" data-menu-url><small class="dg-field-hint">Bei reinen Dropdown-Eltern kann „#“ stehen.</small></label>' +
+      '<label class="dg-field"><span>Bezeichnung</span><input name="items[0][label]" placeholder="z. B. Kontakt" data-menu-label></label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'items[][label]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>' +
+      '<label class="dg-field"><span>Link</span><input name="items[0][url]" placeholder="/kontakt" data-menu-url><small class="dg-field-hint">Bei reinen Dropdown-Eltern kann „#“ stehen.</small></label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'items[][url]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>' +
       '<div class="dg-field dg-field--wide"><span>Icon</span>' + iconFieldHtml(iconName, iconId, false) + '</div>' +
       '<label class="dg-field dg-field--checkbox"><span>' +
       '<input type="hidden" name="items[0][auth_only]" value="0">' +
-      '<input type="checkbox" name="items[0][auth_only]" value="1"> Nur für eingeloggte Nutzer</span></label>' +
+      '<input type="checkbox" name="items[0][auth_only]" value="1"> Nur für eingeloggte Nutzer</span></label>
+      <?php
+      $helpFieldPage = 'website-menu';
+      $helpFieldTab = '';
+      $helpFieldName = 'items[][auth_only]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>' +
       '</div>' +
       '<div class="dg-website-menu-children" data-menu-children>' +
       '<p class="dg-field-hint dg-mt-3">Untermenü</p>' +

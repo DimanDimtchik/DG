@@ -151,10 +151,24 @@ CrmAppScreen::make(
             <span><?= OrderUiText::e('Von') ?></span>
             <input type="date" name="von" value="<?= View::escape($from) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-auswertung';
+          $helpFieldTab = '';
+          $helpFieldName = 'von';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Bis') ?></span>
             <input type="date" name="bis" value="<?= View::escape($to) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-auswertung';
+          $helpFieldTab = '';
+          $helpFieldName = 'bis';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Kunde') ?></span>
             <select name="kunde">
@@ -165,6 +179,13 @@ CrmAppScreen::make(
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-auswertung';
+          $helpFieldTab = '';
+          $helpFieldName = 'kunde';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= OrderUiText::e('Verantwortlich') ?></span>
             <select name="verantwortlich">
@@ -175,6 +196,13 @@ CrmAppScreen::make(
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege-auswertung';
+          $helpFieldTab = '';
+          $helpFieldName = 'verantwortlich';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>

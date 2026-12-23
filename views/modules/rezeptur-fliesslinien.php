@@ -112,14 +112,35 @@ foreach ($wcOptions as $wc) {
             <span><?= WarehouseUiText::e('Name') ?></span>
             <input type="text" name="name" required maxlength="191" value="">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-fliesslinien';
+          $helpFieldTab = '';
+          $helpFieldName = 'name';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Kurzcode') ?></span>
             <input type="text" name="code" maxlength="64" value="">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-fliesslinien';
+          $helpFieldTab = '';
+          $helpFieldName = 'code';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span><?= WarehouseUiText::e('Notiz') ?></span>
             <input type="text" name="notes" maxlength="1000" value="">
           </label>
+          <?php
+          $helpFieldPage = 'rezeptur-fliesslinien';
+          $helpFieldTab = '';
+          $helpFieldName = 'notes';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary" name="production_line_save" value="1"><?= WarehouseUiText::e('Linie anlegen') ?></button>
@@ -142,18 +163,46 @@ foreach ($wcOptions as $wc) {
               <span><?= WarehouseUiText::e('Name') ?></span>
               <input type="text" name="name" required maxlength="191" value="<?= View::escape((string) ($line['name'] ?? '')) ?>">
             </label>
+            <?php
+            $helpFieldPage = 'rezeptur-fliesslinien';
+            $helpFieldTab = '';
+            $helpFieldName = 'name';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Kurzcode') ?></span>
               <input type="text" name="code" maxlength="64" value="<?= View::escape((string) ($line['code'] ?? '')) ?>">
             </label>
+            <?php
+            $helpFieldPage = 'rezeptur-fliesslinien';
+            $helpFieldTab = '';
+            $helpFieldName = 'code';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <input type="checkbox" name="is_active" value="1" <?= !empty($line['is_active']) ? 'checked' : '' ?>>
               <span><?= WarehouseUiText::e('Aktiv') ?></span>
             </label>
+            <?php
+            $helpFieldPage = 'rezeptur-fliesslinien';
+            $helpFieldTab = '';
+            $helpFieldName = 'is_active';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span><?= WarehouseUiText::e('Notiz') ?></span>
               <input type="text" name="notes" maxlength="1000" value="<?= View::escape((string) ($line['notes'] ?? '')) ?>">
             </label>
+            <?php
+            $helpFieldPage = 'rezeptur-fliesslinien';
+            $helpFieldTab = '';
+            $helpFieldName = 'notes';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <p class="dg-field-hint"><?= WarehouseUiText::e('Deaktivieren statt Löschen — Historie und Nachvollziehbarkeit bleiben erhalten.') ?></p>
           <div class="dg-form-actions">
@@ -261,10 +310,24 @@ foreach ($wcOptions as $wc) {
                   <?php endforeach; ?>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'rezeptur-fliesslinien';
+              $helpFieldTab = '';
+              $helpFieldName = 'work_center_id[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span><?= WarehouseUiText::e('Bezeichnung') ?></span>
                 <input type="text" name="station_label[]" maxlength="191" value="<?= View::escape((string) ($st['label'] ?? '')) ?>">
               </label>
+              <?php
+              $helpFieldPage = 'rezeptur-fliesslinien';
+              $helpFieldTab = '';
+              $helpFieldName = 'station_label[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             </div>
           <?php endforeach; ?>
           <div class="dg-form-actions">
@@ -311,18 +374,46 @@ foreach ($wcOptions as $wc) {
                   <span><?= WarehouseUiText::e('Kapazität') ?></span>
                   <input type="text" name="capacity_qty[]" inputmode="decimal" required value="<?= View::escape((string) ($b['capacity_qty'] ?? '1')) ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'rezeptur-fliesslinien';
+                $helpFieldTab = '';
+                $helpFieldName = 'capacity_qty[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= WarehouseUiText::e('Mindestmenge') ?></span>
                   <input type="text" name="min_qty[]" inputmode="decimal" value="<?= View::escape((string) ($b['min_qty'] ?? '0')) ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'rezeptur-fliesslinien';
+                $helpFieldTab = '';
+                $helpFieldName = 'min_qty[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= WarehouseUiText::e('Ist-Menge') ?></span>
                   <input type="text" name="current_qty[]" inputmode="decimal" value="<?= View::escape((string) ($b['current_qty'] ?? '0')) ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'rezeptur-fliesslinien';
+                $helpFieldTab = '';
+                $helpFieldName = 'current_qty[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= WarehouseUiText::e('Einheit') ?></span>
                   <input type="text" name="unit[]" maxlength="32" value="<?= View::escape((string) ($b['unit'] ?? 'Stk')) ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'rezeptur-fliesslinien';
+                $helpFieldTab = '';
+                $helpFieldName = 'unit[]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
             <?php endfor; ?>
             <div class="dg-form-actions">

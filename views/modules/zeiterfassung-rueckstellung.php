@@ -56,6 +56,13 @@ $otOn = !empty($cfg['ot_enabled']);
         <span class="dg-field-label"><?= HrUiText::e('Jahr (Stichtag 31.12.)') ?></span>
         <input type="number" name="year" value="<?= (int) $year ?>" min="2000" max="2100" required>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-rueckstellung';
+      $helpFieldTab = '';
+      $helpFieldName = 'year';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button"><?= HrUiText::e('Berechnen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-rueckstellung&amp;year=<?= (int) $year ?>&amp;download=csv"><?= HrUiText::e('CSV Prüfnachweis') ?></a>
     </form>
@@ -199,6 +206,13 @@ $otOn = !empty($cfg['ot_enabled']);
               <?= HrUiText::e('Ich bestätige Betrag und Konten (Abstimmung mit Steuerberater). Keine stille Cron-Buchung.') ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-rueckstellung';
+          $helpFieldTab = '';
+          $helpFieldName = 'confirm_book';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Buchung bestätigen') ?></button>
         </form>
       <?php else : ?>

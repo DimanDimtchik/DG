@@ -57,6 +57,13 @@ $formatUsageDate = static function (?string $value): string {
           <input type="file" id="dg-media-upload" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml" required>
           <small class="dg-field-hint">JPG, PNG, WebP, GIF oder SVG — keine PDFs oder Office-Dateien.</small>
         </label>
+        <?php
+        $helpFieldPage = 'bilder';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-media-upload';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-media-edit-preview__frame">
           <img id="dg-media-preview" class="dg-media-preview--empty<?= $isSvg ? ' dg-media-thumb--svg' : '' ?>" src="" alt="" hidden>
           <p class="dg-media-edit-preview__placeholder" id="dg-media-preview-placeholder">Noch kein Bild gewählt</p>
@@ -82,6 +89,13 @@ $formatUsageDate = static function (?string $value): string {
           </span>
           <small class="dg-field-hint">Zeigt dieses Bild in der CRM-Kopfzeile und auf der Login-Seite — nur wenn Sie es aktivieren.</small>
         </label>
+        <?php
+        $helpFieldPage = 'bilder';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-media-use-logo';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox dg-field--wide dg-media-favicon-toggle">
           <span>
             <input type="checkbox" id="dg-media-use-favicon"<?= $isFavicon ? ' checked' : '' ?>>
@@ -89,6 +103,13 @@ $formatUsageDate = static function (?string $value): string {
           </span>
           <small class="dg-field-hint">Erzeugt 16×16, 32×32 und 48×48 px für Browser-Tabs — nur wenn Sie es aktivieren.</small>
         </label>
+        <?php
+        $helpFieldPage = 'bilder';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-media-use-favicon';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <?php endif; ?>
     </section>
 
@@ -100,15 +121,36 @@ $formatUsageDate = static function (?string $value): string {
           <span>Titel</span>
           <input type="text" name="title" value="<?= View::escape((string) ($mediaItem['title'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'bilder';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span>Alt-Text</span>
           <input type="text" name="alt_text" value="<?= View::escape((string) ($mediaItem['alt_text'] ?? '')) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'bilder';
+        $helpFieldTab = '';
+        $helpFieldName = 'alt_text';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span>Quelle / Rechte</span>
           <textarea name="source_note" rows="4" placeholder="Freitext, URL (https://…) oder HTML — z. B. &lt;a href=&quot;…&quot;&gt;Lizenz&lt;/a&gt;"><?= View::escape((string) ($mediaItem['source_note'] ?? '')) ?></textarea>
           <small class="dg-field-hint">Freitext, URLs und HTML erlaubt. In der Bilderliste wird nur der Klartext-Vorschau angezeigt.</small>
         </label>
+        <?php
+        $helpFieldPage = 'bilder';
+        $helpFieldTab = '';
+        $helpFieldName = 'source_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary" id="dg-media-save-primary"><?= $mediaIsNew ? 'Hochladen &amp; speichern' : 'Metadaten speichern' ?></button>
           <a class="dg-button" href="/app?page=bilder">Zurück zur Liste</a>
@@ -130,10 +172,24 @@ $formatUsageDate = static function (?string $value): string {
                 <span>Breite (px)</span>
                 <input type="number" name="max_width" min="1" max="10000" placeholder="z. B. 1200">
               </label>
+              <?php
+              $helpFieldPage = 'bilder';
+              $helpFieldTab = '';
+              $helpFieldName = 'max_width';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span>Höhe (px)</span>
                 <input type="number" name="max_height" min="1" max="10000" placeholder="z. B. 800">
               </label>
+              <?php
+              $helpFieldPage = 'bilder';
+              $helpFieldTab = '';
+              $helpFieldName = 'max_height';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span>Zielformat</span>
                 <select name="target_format">
@@ -143,6 +199,13 @@ $formatUsageDate = static function (?string $value): string {
                   <option value="png">PNG</option>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'bilder';
+              $helpFieldTab = '';
+              $helpFieldName = 'target_format';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             </div>
             <label class="dg-field dg-field--checkbox dg-field--wide dg-media-favicon-toggle">
               <span>
@@ -151,6 +214,13 @@ $formatUsageDate = static function (?string $value): string {
               </span>
               <small class="dg-field-hint">Angehakt: der andere Wert folgt dem gleichen Faktor wie das Original, z.&nbsp;B. Höhe = 89 × (174 ÷ 87). Ohne Haken: Breite und Höhe unabhängig.</small>
             </label>
+            <?php
+            $helpFieldPage = 'bilder';
+            $helpFieldTab = '';
+            $helpFieldName = 'keep_aspect';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <p class="dg-field-hint dg-media-transform-calc" id="dg-media-transform-calc" hidden></p>
             <div class="dg-form-actions">
               <button type="submit" class="dg-button dg-button--primary">Als neues Bild anlegen</button>
@@ -240,6 +310,13 @@ $formatUsageDate = static function (?string $value): string {
                       required
                     >
                   </label>
+                  <?php
+                  $helpFieldPage = 'bilder';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'dg-media-svg-size-w';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                   <label class="dg-field">
                     <span>Höhe (px)</span>
                     <input
@@ -253,12 +330,26 @@ $formatUsageDate = static function (?string $value): string {
                       required
                     >
                   </label>
+                  <?php
+                  $helpFieldPage = 'bilder';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'dg-media-svg-size-h';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                   <label class="dg-field dg-field--checkbox">
                     <span>
                       <input type="checkbox" id="dg-media-svg-size-square" checked>
                       Quadratisch (Breite = Höhe)
                     </span>
                   </label>
+                  <?php
+                  $helpFieldPage = 'bilder';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'dg-media-svg-size-square';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
                 </div>
               </div>
 
@@ -298,6 +389,27 @@ $formatUsageDate = static function (?string $value): string {
                           spellcheck="false"
                         >
                       </label>
+                      <?php
+                      $helpFieldPage = 'bilder';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'dg-media-svg-color';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
+                      <?php
+                      $helpFieldPage = 'bilder';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'dg-media-svg-color-text';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
+                      <?php
+                      $helpFieldPage = 'bilder';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'dg-media-svg-color';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     <?php endforeach; ?>
                   </div>
                 <?php endif; ?>
@@ -325,6 +437,13 @@ $formatUsageDate = static function (?string $value): string {
                           step="any"
                         >
                       </label>
+                      <?php
+                      $helpFieldPage = 'bilder';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'dg-media-svg-width';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     <?php endforeach; ?>
                   </div>
                 <?php endif; ?>
@@ -352,10 +471,24 @@ $formatUsageDate = static function (?string $value): string {
                 <span>Breite (px)</span>
                 <input type="number" name="max_width" id="dg-media-svg-export-w" min="1" max="10000" value="<?= (int) $svgSizeW ?>" required>
               </label>
+              <?php
+              $helpFieldPage = 'bilder';
+              $helpFieldTab = '';
+              $helpFieldName = 'max_width';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span>Höhe (px)</span>
                 <input type="number" name="max_height" id="dg-media-svg-export-h" min="1" max="10000" value="<?= (int) $svgSizeH ?>" required>
               </label>
+              <?php
+              $helpFieldPage = 'bilder';
+              $helpFieldTab = '';
+              $helpFieldName = 'max_height';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
               <label class="dg-field">
                 <span>Zielformat</span>
                 <select name="target_format" id="dg-media-svg-export-format">
@@ -364,6 +497,13 @@ $formatUsageDate = static function (?string $value): string {
                   <option value="jpeg">JPEG</option>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'bilder';
+              $helpFieldTab = '';
+              $helpFieldName = 'target_format';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             </div>
             <label class="dg-field dg-field--checkbox dg-field--wide">
               <span>
@@ -371,6 +511,13 @@ $formatUsageDate = static function (?string $value): string {
                 Verhältnis beibehalten
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'bilder';
+            $helpFieldTab = '';
+            $helpFieldName = 'keep_aspect';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <div class="dg-form-actions">
               <button type="submit" class="dg-button dg-button--primary" id="dg-media-svg-export-submit">Als neues Bild anlegen</button>
             </div>

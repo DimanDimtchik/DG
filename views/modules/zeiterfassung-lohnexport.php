@@ -66,6 +66,13 @@ foreach ($rows as $r) {
         <span class="dg-field-label"><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($ym) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-lohnexport';
+      $helpFieldTab = '';
+      $helpFieldName = 'month';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button"><?= HrUiText::e('Anzeigen') ?></button>
       <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($prev) ?>">←</a>
       <a class="dg-button" href="/app?page=zeiterfassung-lohnexport&amp;month=<?= View::escape($next) ?>">→</a>
@@ -163,6 +170,13 @@ foreach ($rows as $r) {
                         class="dg-input dg-input--narrow"
                         title="Vorschlag <?= View::escape(TimeClockService::formatMinutes($suggest)) ?> · Max. <?= View::escape(TimeClockService::formatMinutes($konto)) ?> (Konto) · Format H:MM"
                       >
+                      <?php
+                      $helpFieldPage = 'zeiterfassung-lohnexport';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'auszahlung[]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                     <?php endif; ?>
                   </td>
                 </tr>

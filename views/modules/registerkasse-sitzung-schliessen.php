@@ -87,6 +87,13 @@ if ($register !== null) {
                  <?= !$canClose ? ' disabled' : '' ?>
                  placeholder="optional">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-sitzung-schliessen';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-form-actions">

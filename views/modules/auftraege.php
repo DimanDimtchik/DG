@@ -117,6 +117,13 @@ CrmAppScreen::make(
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege';
+          $helpFieldTab = '';
+          $helpFieldName = 'status';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--checkbox">
             <span>
               <input
@@ -129,6 +136,13 @@ CrmAppScreen::make(
               <?= OrderUiText::e('Eigene') ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege';
+          $helpFieldTab = '';
+          $helpFieldName = 'eigene';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--checkbox">
             <span>
               <input
@@ -140,6 +154,13 @@ CrmAppScreen::make(
               <?= OrderUiText::e('Überfällig') ?>
             </span>
           </label>
+          <?php
+          $helpFieldPage = 'auftraege';
+          $helpFieldTab = '';
+          $helpFieldName = 'ueberfaellig';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <?php if ($ownLocked) : ?>
           <p class="dg-field-hint"><?= OrderUiText::e('Es werden nur eigene Aufträge angezeigt.') ?></p>

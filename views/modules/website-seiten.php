@@ -87,6 +87,13 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
         <label class="dg-field dg-field--checkbox">
           <span><input type="checkbox" name="bootstrap_overwrite" value="1"><?= WebsiteUiText::e('Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte)') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'website-seiten';
+        $helpFieldTab = '';
+        $helpFieldName = 'bootstrap_overwrite';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <p class="dg-muted"><?= WebsiteUiText::e('Wartungsmodus steuern Sie unten im Abschnitt „Wartungsmodus“ — nicht hier beim Anlegen der Pflichtseiten.') ?></p>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= WebsiteUiText::e('Pflichtseiten jetzt anlegen') ?></button>
@@ -182,6 +189,13 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
         <span>
           <input type="checkbox" name="enabled" value="1"<?= $maintEnabled ? ' checked' : '' ?><?= $readOnly ? ' disabled' : '' ?>><?= WebsiteUiText::e('Wartungsmodus einschalten (öffentliche Website)') ?></span>
       </label>
+      <?php
+      $helpFieldPage = 'website-seiten';
+      $helpFieldTab = '';
+      $helpFieldName = 'enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <div class="dg-form-grid">
         <label class="dg-field dg-field--wide">
@@ -189,15 +203,36 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
           <input name="headline" value="<?= View::escape((string) ($maintenance['headline'] ?? '')) ?>"
                  maxlength="160"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'website-seiten';
+        $helpFieldTab = '';
+        $helpFieldName = 'headline';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= WebsiteUiText::e('Text') ?></span>
           <textarea name="message" rows="3" maxlength="500"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape((string) ($maintenance['message'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'website-seiten';
+        $helpFieldTab = '';
+        $helpFieldName = 'message';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('E-Mail für Fragen') ?></span>
           <input type="email" name="email" value="<?= View::escape((string) ($maintenance['email'] ?? '')) ?>"
                  placeholder="<?= WebsiteUiText::e('info@ihre-domain.de') ?>"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'website-seiten';
+        $helpFieldTab = '';
+        $helpFieldName = 'email';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('Hintergrundbild') ?></span>
           <?php if (!$readOnly) : ?>
@@ -207,6 +242,13 @@ $websiteExtraQuery = $websiteTableSort->queryParams();
             <small class="dg-field-hint"><?= WebsiteUiText::e('Nur Ansicht') ?></small>
           <?php endif; ?>
         </label>
+        <?php
+        $helpFieldPage = 'website-seiten';
+        $helpFieldTab = '';
+        $helpFieldName = 'maintenance_image';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
 
       <div class="dg-website-maintenance__preview">

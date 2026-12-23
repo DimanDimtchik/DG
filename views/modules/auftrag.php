@@ -270,6 +270,13 @@ $fmtDateTime = static function (string $iso): string {
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'contact_id';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <p class="dg-field-hint"><?= OrderUiText::e('Das Ende bleibt leer, solange der Mitarbeiter zugewiesen ist. Lösen setzt das Ende. Die Zeile bleibt lesbar.') ?></p>
               <div class="dg-form-actions">
@@ -317,10 +324,24 @@ $fmtDateTime = static function (string $iso): string {
                   <span><?= OrderUiText::e('Beginn') ?></span>
                   <input type="date" name="start_date" value="<?= View::escape((string) ($orderJobSchedule['start_date'] ?? '')) ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'start_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Eigene Frist') ?></span>
                   <input type="date" name="due_date" value="<?= View::escape((string) ($orderJobSchedule['own_due_date'] ?? '')) ?>">
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'due_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <p class="dg-field-hint"><?= OrderUiText::e('Ohne eigene Frist gilt das Lieferdatum des Kopfbelegs. Leere Felder bleiben leer.') ?></p>
               <div class="dg-form-actions">
@@ -633,6 +654,13 @@ $fmtDateTime = static function (string $iso): string {
                   <?php endforeach; ?>
                 </select>
               </label>
+              <?php
+              $helpFieldPage = 'auftrag';
+              $helpFieldTab = '';
+              $helpFieldName = 'fulfillment_status';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             </div>
             <div class="dg-form-actions">
               <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Stand speichern') ?></button>
@@ -776,18 +804,46 @@ $fmtDateTime = static function (string $iso): string {
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'contact_id';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Datum') ?></span>
                   <input type="date" name="work_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'work_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Minuten') ?></span>
                   <input class="dg-input--sm" type="number" name="minutes" min="1" max="1440" step="1" required>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'minutes';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field dg-field--wide">
                   <span><?= OrderUiText::e('Notiz') ?></span>
                   <input type="text" name="note" maxlength="500">
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'note';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field dg-field--wide">
                   <span><?= OrderUiText::e('Stempelereignis') ?></span>
                   <select name="time_clock_event_id">
@@ -797,6 +853,13 @@ $fmtDateTime = static function (string $iso): string {
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'time_clock_event_id';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <p class="dg-field-hint"><?= OrderUiText::e('Der Bezug ist optional. Er ändert den Stempel nicht.') ?></p>
               <div class="dg-form-actions">
@@ -881,10 +944,24 @@ $fmtDateTime = static function (string $iso): string {
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'article_id';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Menge') ?></span>
                   <input class="dg-input--sm" type="text" name="quantity" inputmode="decimal" required>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'quantity';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Quelle') ?></span>
                   <select name="source" required>
@@ -892,6 +969,13 @@ $fmtDateTime = static function (string $iso): string {
                     <option value="stock"><?= OrderUiText::e('Lager') ?></option>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'source';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field dg-field--wide">
                   <span><?= OrderUiText::e('Lagerbewegung') ?></span>
                   <select name="stock_movement_id">
@@ -901,6 +985,13 @@ $fmtDateTime = static function (string $iso): string {
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'stock_movement_id';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <p class="dg-field-hint"><?= OrderUiText::e('Der Bezug ist optional und nur bei Quelle Lager. Er ändert den Bestand nicht.') ?></p>
               <div class="dg-form-actions">
@@ -995,18 +1086,46 @@ $fmtDateTime = static function (string $iso): string {
                     <?php endforeach; ?>
                   </select>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'team_asset_id';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Beginn') ?></span>
                   <input type="date" name="start_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'start_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field">
                   <span><?= OrderUiText::e('Ende') ?></span>
                   <input type="date" name="end_date" value="">
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'end_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
                 <label class="dg-field dg-field--wide">
                   <span><?= OrderUiText::e('Notiz') ?></span>
                   <input type="text" name="note" maxlength="500">
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'note';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <p class="dg-field-hint"><?= OrderUiText::e('Das Ende bleibt leer, solange das Mittel zugeordnet ist. Freigeben setzt das Ende. Die Zeile bleibt lesbar.') ?></p>
               <div class="dg-form-actions">
@@ -1121,6 +1240,13 @@ $fmtDateTime = static function (string $iso): string {
                       <span><?= OrderUiText::e('Weiteres Foto') ?> · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium')) ?></span>
                       <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
                     </label>
+                    <?php
+                    $helpFieldPage = 'auftrag';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'acceptance_photo';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   </div>
                   <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar.') ?></p>
                   <div class="dg-form-actions">
@@ -1138,6 +1264,13 @@ $fmtDateTime = static function (string $iso): string {
                       <span><?= OrderUiText::e('Foto zur Erfüllung') ?> · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium')) ?></span>
                       <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
                     </label>
+                    <?php
+                    $helpFieldPage = 'auftrag';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'acceptance_photo';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   </div>
                   <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen.') ?></p>
                   <div class="dg-form-actions">
@@ -1155,6 +1288,13 @@ $fmtDateTime = static function (string $iso): string {
                   <span><?= OrderUiText::e('Zusatzkriterium') ?></span>
                   <input type="text" name="acceptance_item_label" maxlength="120" required>
                 </label>
+                <?php
+                $helpFieldPage = 'auftrag';
+                $helpFieldTab = '';
+                $helpFieldName = 'acceptance_item_label';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               </div>
               <p class="dg-field-hint"><?= OrderUiText::e('Das Zusatzkriterium lässt sich ergänzen, solange dieser Durchgang der aktuelle ist. Ein Pflichtkriterium lässt sich am Vorgang nicht entfernen.') ?></p>
               <div class="dg-form-actions">
@@ -1327,6 +1467,13 @@ $fmtDateTime = static function (string $iso): string {
                 <span><?= OrderUiText::e('Bezeichnung') ?></span>
                 <input type="text" name="milestone_label" maxlength="120" required>
               </label>
+              <?php
+              $helpFieldPage = 'auftrag';
+              $helpFieldTab = '';
+              $helpFieldName = 'milestone_label';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             </div>
             <p class="dg-field-hint"><?= OrderUiText::e('Der Meilenstein bleibt am Auftrag und legt keinen Beleg an.') ?></p>
             <div class="dg-form-actions">
@@ -1407,6 +1554,13 @@ $fmtDateTime = static function (string $iso): string {
                 <span><?= OrderUiText::e('Ablaufdatum') ?></span>
                 <input type="date" name="customer_token_expires" value="<?= View::escape($customerTokenDefaultExpiry) ?>" required>
               </label>
+              <?php
+              $helpFieldPage = 'auftrag';
+              $helpFieldTab = '';
+              $helpFieldName = 'customer_token_expires';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             </div>
             <p class="dg-field-hint"><?= OrderUiText::e('Der Schlüssel bleibt am Auftrag. Gespeichert wird nur die Prüfsumme.') ?></p>
             <div class="dg-form-actions">

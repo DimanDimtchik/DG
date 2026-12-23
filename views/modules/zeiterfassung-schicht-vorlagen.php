@@ -37,25 +37,60 @@ $editId = (int) ($edit['id'] ?? 0);
                value="<?= View::escape((string) ($edit['name'] ?? '')) ?>"
                placeholder="<?= HrUiText::e('z. B. Früh') ?>">
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-schicht-vorlagen';
+      $helpFieldTab = '';
+      $helpFieldName = 'name';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span class="dg-field-label"><?= HrUiText::e('Start') ?></span>
         <input type="time" name="start_time" required
                value="<?= View::escape((string) ($edit['start_time_hm'] ?? '06:00')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-schicht-vorlagen';
+      $helpFieldTab = '';
+      $helpFieldName = 'start_time';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span class="dg-field-label"><?= HrUiText::e('Ende') ?></span>
         <input type="time" name="end_time" required
                value="<?= View::escape((string) ($edit['end_time_hm'] ?? '14:00')) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-schicht-vorlagen';
+      $helpFieldTab = '';
+      $helpFieldName = 'end_time';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span class="dg-field-label"><?= HrUiText::e('Sortierung') ?></span>
         <input type="number" name="sort_order" step="1"
                value="<?= (int) ($edit['sort_order'] ?? 0) ?>">
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-schicht-vorlagen';
+      $helpFieldTab = '';
+      $helpFieldName = 'sort_order';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--checkbox">
         <input type="checkbox" name="active" value="1"<?= ($edit === null || !empty($edit['active'])) ? ' checked' : '' ?>>
         <?= HrUiText::e('Aktiv') ?>
       </label>
+      <?php
+      $helpFieldPage = 'zeiterfassung-schicht-vorlagen';
+      $helpFieldTab = '';
+      $helpFieldName = 'active';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <p class="dg-field-hint">Ende ≤ Start = Nacht über Mitternacht (Soll-Dauer = Rest + Ende).</p>
       <button type="submit" class="dg-button dg-button--primary"><?= $editId > 0 ? HrUiText::e('Speichern') : HrUiText::e('Anlegen') ?></button>
       <?php if ($editId > 0) : ?>

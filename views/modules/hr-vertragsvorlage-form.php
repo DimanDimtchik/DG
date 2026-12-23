@@ -64,10 +64,24 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
         <span><?= HrUiText::e('Titel') ?></span>
         <input type="text" name="title" value="<?= View::escape((string) ($contractTemplate['title'] ?? '')) ?>" required maxlength="255"<?= $canEdit ? '' : ' disabled' ?>>
       </label>
+      <?php
+      $helpFieldPage = 'hr-vertragsvorlage-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--wide">
         <span><?= HrUiText::e('Interne Notiz') ?></span>
         <textarea name="notes" rows="2" maxlength="5000"<?= $canEdit ? '' : ' disabled' ?>><?= View::escape((string) ($contractTemplate['notes'] ?? '')) ?></textarea>
       </label>
+      <?php
+      $helpFieldPage = 'hr-vertragsvorlage-form';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <h2 class="dg-subsection-title"><?= HrUiText::e('Bausteine') ?></h2>
@@ -90,16 +104,37 @@ $tid = (int) ($contractTemplate['id'] ?? 0);
               </span>
               <input type="text" name="blocks[<?= (int) $i ?>][title]" value="<?= View::escape((string) ($block['title'] ?? '')) ?>" maxlength="255"<?= $canEdit ? '' : ' disabled' ?>>
             </label>
+            <?php
+            $helpFieldPage = 'hr-vertragsvorlage-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'blocks[][title]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--checkbox">
               <span>
                 <input type="checkbox" name="blocks[<?= (int) $i ?>][enabled]" value="1"<?= $enabled ? ' checked' : '' ?><?= $canEdit ? '' : ' disabled' ?>>
                 <?= HrUiText::e('Aktiv') ?>
               </span>
             </label>
+            <?php
+            $helpFieldPage = 'hr-vertragsvorlage-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'blocks[][enabled]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field dg-field--wide">
               <span><?= HrUiText::e('Text (HTML)') ?></span>
               <textarea name="blocks[<?= (int) $i ?>][body_html]" rows="8"<?= $canEdit ? '' : ' disabled' ?>><?= View::escape((string) ($block['body_html'] ?? '')) ?></textarea>
             </label>
+            <?php
+            $helpFieldPage = 'hr-vertragsvorlage-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'blocks[][body_html]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
         </div>
       <?php endforeach; ?>

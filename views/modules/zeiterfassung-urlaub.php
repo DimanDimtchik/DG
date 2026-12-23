@@ -125,23 +125,58 @@ $staffLabel = static function (int $cid) use ($staff): string {
             <span class="dg-field-label"><?= HrUiText::e('Von') ?></span>
             <input type="date" name="date_from" required>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-urlaub';
+          $helpFieldTab = '';
+          $helpFieldName = 'date_from';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field">
             <span class="dg-field-label"><?= HrUiText::e('Bis') ?></span>
             <input type="date" name="date_to" required>
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-urlaub';
+          $helpFieldTab = '';
+          $helpFieldName = 'date_to';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--checkbox">
             <span class="dg-field-label"><?= HrUiText::e('Halber Tag') ?></span>
             <input type="checkbox" name="half_day" value="1">
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-urlaub';
+          $helpFieldTab = '';
+          $helpFieldName = 'half_day';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Begründung') ?></span>
           <textarea name="reason" rows="2" required maxlength="500" placeholder="<?= HrUiText::e('z. B. Erholung / Familienurlaub') ?>"></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-urlaub';
+        $helpFieldTab = '';
+        $helpFieldName = 'reason';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox" style="display:flex;gap:0.5rem;align-items:flex-start">
           <input type="checkbox" name="acknowledge" value="1" required class="dg-mt-1">
           <span><?= View::escape(TimeAbsenceService::requestAcknowledgeText('vacation') ?? '') ?></span>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-urlaub';
+        $helpFieldTab = '';
+        $helpFieldName = 'acknowledge';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Antrag senden') ?></button>
       </form>
     </section>
@@ -257,6 +292,13 @@ $staffLabel = static function (int $cid) use ($staff): string {
                       <input type="hidden" name="vacation_action" value="reject">
                       <input type="hidden" name="absence_id" value="<?= (int) ($row['id'] ?? 0) ?>">
                       <input type="text" name="reason" required maxlength="500" placeholder="<?= HrUiText::e('Ablehnungsgrund') ?>" style="min-width:10rem">
+                      <?php
+                      $helpFieldPage = 'zeiterfassung-urlaub';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'reason';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Ablehnen') ?></button>
                     </form>
                   </td>
@@ -386,10 +428,24 @@ $staffLabel = static function (int $cid) use ($staff): string {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-urlaub';
+        $helpFieldTab = '';
+        $helpFieldName = 'ent_contact_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span class="dg-field-label"><?= HrUiText::e('Jahr') ?></span>
           <input type="number" name="year" value="<?= (int) $year ?>" min="2000" max="2100" onchange="this.form.submit()">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung-urlaub';
+        $helpFieldTab = '';
+        $helpFieldName = 'year';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </form>
       <?php if ($entCid > 0 && $entBal !== null) : ?>
         <form method="post" action="/app?page=zeiterfassung-urlaub" class="dg-form dg-mt-4">
@@ -403,16 +459,37 @@ $staffLabel = static function (int $cid) use ($staff): string {
               <input type="number" name="days_entitled" step="0.5" min="0" max="366"
                      value="<?= View::escape((string) ($entBal['days_entitled'] ?? '0')) ?>" required>
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-urlaub';
+            $helpFieldTab = '';
+            $helpFieldName = 'days_entitled';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <label class="dg-field">
               <span class="dg-field-label"><?= HrUiText::e('Übertrag') ?></span>
               <input type="number" name="days_carried" step="0.5" min="0" max="366"
                      value="<?= View::escape((string) ($entBal['days_carried'] ?? '0')) ?>" required>
             </label>
+            <?php
+            $helpFieldPage = 'zeiterfassung-urlaub';
+            $helpFieldTab = '';
+            $helpFieldName = 'days_carried';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           </div>
           <label class="dg-field">
             <span class="dg-field-label"><?= HrUiText::e('Notiz') ?></span>
             <input type="text" name="note" maxlength="255" value="<?= View::escape((string) ($entBal['note'] ?? '')) ?>">
           </label>
+          <?php
+          $helpFieldPage = 'zeiterfassung-urlaub';
+          $helpFieldTab = '';
+          $helpFieldName = 'note';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <p class="dg-field-hint">
             Aktuell genommen: <?= View::escape(number_format((float) ($entBal['days_used'] ?? 0), 1, ',', '')) ?>
             · Rest nach Speichern: <?= View::escape(number_format((float) ($entBal['days_rest'] ?? 0), 1, ',', '')) ?>

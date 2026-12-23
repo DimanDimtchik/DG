@@ -52,32 +52,81 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
           <span><?= HrUiText::e('Vorname *') ?></span>
           <input type="text" name="first_name" value="<?= View::escape((string) ($applicationForm['first_name'] ?? '')) ?>" required maxlength="120">
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'first_name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Nachname *') ?></span>
           <input type="text" name="last_name" value="<?= View::escape((string) ($applicationForm['last_name'] ?? '')) ?>" required maxlength="120">
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'last_name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('E-Mail *') ?></span>
           <input type="email" name="email" value="<?= View::escape((string) ($applicationForm['email'] ?? '')) ?>" required maxlength="191">
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'email';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Telefon') ?></span>
           <input type="text" name="phone" value="<?= View::escape((string) ($applicationForm['phone'] ?? '')) ?>" maxlength="64">
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'phone';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Ort') ?></span>
           <input type="text" name="city" value="<?= View::escape((string) ($applicationForm['city'] ?? '')) ?>" maxlength="120">
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'city';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox">
           <span class="dg-checkbox">
             <input type="checkbox" name="privacy_consent" value="1"<?= !empty($applicationForm['privacy_consent']) ? ' checked' : '' ?>>
             <span><?= HrUiText::e('Einwilligung Datenschutz erfasst') ?></span>
           </span>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'privacy_consent';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= HrUiText::e('Interne Notiz') ?></span>
           <textarea name="notes" rows="3"><?= View::escape((string) ($applicationForm['notes'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
     </section>
 
@@ -95,6 +144,13 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'job_posting_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Status') ?></span>
           <select name="status">
@@ -103,6 +159,13 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Quelle') ?></span>
           <select name="source">
@@ -111,15 +174,36 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'source';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Löschen ab (Datum)') ?></span>
           <input type="date" name="retention_until" value="<?= View::escape((string) ($applicationForm['retention_until'] ?? '')) ?>">
           <span class="dg-field-hint">Bei Absage standardmäßig <?= (int) JobApplicationRepository::retentionMonths() ?> Monate; automatische Löschung danach. Einstellung: HR → Recruiting Datenschutz.</span>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'retention_until';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= HrUiText::e('Anschreiben / Freitext') ?></span>
           <textarea name="cover_letter" rows="6"><?= View::escape((string) ($applicationForm['cover_letter'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'hr-bewerber-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'cover_letter';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <?php if ($isEdit && ($isHired || $linkedContactId > 0)) : ?>
         <div class="dg-panel dg-mt-3">
@@ -182,11 +266,25 @@ $isHired = (string) ($applicationForm['status'] ?? '') === JobApplicationReposit
               <?php endforeach; ?>
             </select>
           </label>
+          <?php
+          $helpFieldPage = 'hr-bewerber-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'file_kind';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= HrUiText::e('Dateien hochladen') ?></span>
             <input type="file" name="recruiting_files[]" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,application/pdf">
             <span class="dg-field-hint"><?= HrUiText::e('PDF, Bilder oder Word — max. 10 Dateien à 10 MB.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'hr-bewerber-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'recruiting_files[]';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
       </section>
     <?php endif; ?>

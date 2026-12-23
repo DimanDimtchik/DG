@@ -60,16 +60,37 @@ $baseQs = 'page=lohn-lohnkonto&year=' . $year
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-lohnkonto';
+      $helpFieldTab = '';
+      $helpFieldName = 'contact_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Jahr') ?></span>
         <input type="number" name="year" min="2000" max="2100" value="<?= $year ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-lohnkonto';
+      $helpFieldTab = '';
+      $helpFieldName = 'year';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="drafts" value="1"<?= $includeDrafts ? ' checked' : '' ?>>
           <?= HrUiText::e('Entwürfe (calculated) anzeigen') ?>
         </span>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-lohnkonto';
+      $helpFieldTab = '';
+      $helpFieldName = 'drafts';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
   </section>

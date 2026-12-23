@@ -163,10 +163,24 @@ $state = (string) ($status['state'] ?? 'off');
           <span><?= HrUiText::e('Neue PIN (4–8 Ziffern)') ?></span>
           <input type="password" name="pin" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" required autocomplete="new-password">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung';
+        $helpFieldTab = '';
+        $helpFieldName = 'pin';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label>
           <span><?= HrUiText::e('Wiederholen') ?></span>
           <input type="password" name="pin_confirm" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" required autocomplete="new-password">
         </label>
+        <?php
+        $helpFieldPage = 'zeiterfassung';
+        $helpFieldTab = '';
+        $helpFieldName = 'pin_confirm';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <button type="submit" class="dg-button"><?= HrUiText::e('PIN speichern') ?></button>
       </form>
       <?php if ($timeClockCanTeam ?? false) : ?>

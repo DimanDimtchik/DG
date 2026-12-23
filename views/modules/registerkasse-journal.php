@@ -93,6 +93,13 @@ $methodLabels = CashPaymentRepository::methodLabels();
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-journal';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Geschäftstag') ?></span>
         <?= View::dateInputDe('business_date', (string) $filterDate) ?>
@@ -121,6 +128,13 @@ $methodLabels = CashPaymentRepository::methodLabels();
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-journal';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Von') ?></span>
         <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>
@@ -178,6 +192,13 @@ $methodLabels = CashPaymentRepository::methodLabels();
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-journal';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Von') ?></span>
         <?= View::dateInputDe('date_from', (string) $dateFrom, ['disabled' => !$dbConnected]) ?>

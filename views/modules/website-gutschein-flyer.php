@@ -78,6 +78,13 @@ $pageSizeCss = (float) $pageMm['w'] . 'mm ' . (float) $pageMm['h'] . 'mm';
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-gutschein-flyer';
+    $helpFieldTab = '';
+    $helpFieldName = 'id';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
   </form>
 
   <?php if (is_array($gift) && is_array($print)) : ?>

@@ -46,4 +46,11 @@ $sizeOptions = [
       <?php endforeach; ?>
     </select>
   </label>
+  <?php
+  $helpFieldPage = 'akademie';
+  $helpFieldTab = '';
+  $helpFieldName = 'per_page';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+  ?>
 </form>

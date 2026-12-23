@@ -57,6 +57,13 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
         <span><?= HrUiText::e('Monat') ?></span>
         <input type="month" name="month" value="<?= View::escape($month) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-auswertungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'month';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= HrUiText::e('Gesperrter Lauf') ?></span>
         <select name="run">
@@ -77,6 +84,13 @@ $base = '/app?page=lohn-auswertungen&month=' . rawurlencode($month)
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-auswertungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'run';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
   </section>

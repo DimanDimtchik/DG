@@ -69,6 +69,13 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tagesabschluss';
+      $helpFieldTab = '';
+      $helpFieldName = 'location_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Kasse') ?></span>
         <select name="register_id">
@@ -90,6 +97,13 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-tagesabschluss';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Geschäftstag *') ?></span>
         <?= View::dateInputDe('business_date', (string) $businessDate, ['required' => true]) ?>
@@ -247,6 +261,13 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
                    placeholder="0,00">
             <small class="dg-field-hint"><?= CashRegisterUiText::e('Leer = Soll-Betrag. Differenz wird gespeichert.') ?></small>
           </label>
+          <?php
+          $helpFieldPage = 'registerkasse-tagesabschluss';
+          $helpFieldTab = '';
+          $helpFieldName = 'counted_balance';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--full">
             <span><?= CashRegisterUiText::e('Notiz') ?></span>
             <input type="text" name="notes" maxlength="500"
@@ -254,6 +275,13 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
                    <?= !$canSubmit ? ' disabled' : '' ?>
                    placeholder="optional">
           </label>
+          <?php
+          $helpFieldPage = 'registerkasse-tagesabschluss';
+          $helpFieldTab = '';
+          $helpFieldName = 'notes';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <?php if ($canSubmit) : ?>

@@ -60,15 +60,36 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
           <span><?= HrUiText::e('Titel *') ?></span>
           <input type="text" name="title" value="<?= View::escape((string) ($jobForm['title'] ?? '')) ?>" required maxlength="191">
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Kurz-URL (Slug)') ?></span>
           <input type="text" name="slug" value="<?= View::escape((string) ($jobForm['slug'] ?? '')) ?>" maxlength="191" placeholder="<?= HrUiText::e('wird aus dem Titel erzeugt') ?>">
           <span class="dg-field-hint">Leer lassen = automatisch aus dem Titel.</span>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'slug';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Ort') ?></span>
           <input type="text" name="location" value="<?= View::escape((string) ($jobForm['location'] ?? '')) ?>" maxlength="191">
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'location';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Beschäftigungsart') ?></span>
           <select name="employment_type">
@@ -77,6 +98,13 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'employment_type';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Status') ?></span>
           <select name="status">
@@ -85,6 +113,13 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= HrUiText::e('Abteilung') ?></span>
           <select name="department_id">
@@ -96,14 +131,35 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'department_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= HrUiText::e('Kurzbeschreibung') ?></span>
           <textarea name="summary" rows="3"><?= View::escape((string) ($jobForm['summary'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'summary';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--wide">
           <span><?= HrUiText::e('Stellenbeschreibung') ?></span>
           <textarea name="body" rows="10"><?= View::escape((string) ($jobForm['body'] ?? '')) ?></textarea>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'body';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
     </section>
 
@@ -118,12 +174,26 @@ $applyUrl = (string) ($jobForm['slug'] ?? '') !== ''
             <span><?= HrUiText::e('Auf Xing veröffentlichen') ?></span>
           </span>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'export_xing';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--checkbox">
           <span class="dg-checkbox">
             <input type="checkbox" name="export_linkedin" value="1"<?= !empty($jobForm['export_linkedin']) ? ' checked' : '' ?>>
             <span><?= HrUiText::e('Auf LinkedIn veröffentlichen') ?></span>
           </span>
         </label>
+        <?php
+        $helpFieldPage = 'hr-stelle-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'export_linkedin';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <?php if ($isEdit) : ?>
         <div class="dg-form-grid dg-mt-3">

@@ -44,6 +44,13 @@ $kichelIconClass = str_ends_with($kichelIconPath, '.jpg') || str_ends_with($kich
   </div>
   <form class="dg-kichel-form" data-kichel-form>
     <input type="text" data-kichel-input placeholder="<?= View::escape(UiLocale::text('crm.kichel.placeholder', 'Frage stellen …')) ?>" autocomplete="off" maxlength="500" aria-label="<?= View::escape(UiLocale::text('crm.kichel.ask', 'Frage an Kichel')) ?>">
+    <?php
+    $helpFieldPage = 'kichel';
+    $helpFieldTab = '';
+    $helpFieldName = 'Frage an Kichel';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <button type="submit"><?= View::escape(UiLocale::text('crm.action.send', 'Senden')) ?></button>
   </form>
   <?php View::render('partials/kichel-disclaimer'); ?>

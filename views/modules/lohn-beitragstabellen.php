@@ -46,10 +46,24 @@ $canEditRates = !empty($payrollRateCanEdit);
             <span><?= HrUiText::e('CSV-Datei') ?></span>
             <input type="file" name="rate_csv" accept=".csv,text/csv,text/plain" required>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-beitragstabellen';
+          $helpFieldTab = '';
+          $helpFieldName = 'rate_csv';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <label class="dg-field dg-field--wide">
             <span><?= HrUiText::e('oder CSV-Text einfügen') ?></span>
             <textarea name="rate_csv_text" rows="8" placeholder="valid_from,2026-01-01&#10;label,MEIN-IMPORT&#10;param,lst_fixture_factor,0.14"></textarea>
           </label>
+          <?php
+          $helpFieldPage = 'lohn-beitragstabellen';
+          $helpFieldTab = '';
+          $helpFieldName = 'rate_csv_text';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Importieren') ?></button>
@@ -87,6 +101,13 @@ $canEditRates = !empty($payrollRateCanEdit);
                       <input type="hidden" name="rate_set_id" value="<?= $viewId ?>">
                       <input type="hidden" name="param_key" value="<?= View::escape((string) $pk) ?>">
                       <input type="text" class="dg-input--sm" name="param_value" value="<?= View::escape((string) $pv) ?>">
+                      <?php
+                      $helpFieldPage = 'lohn-beitragstabellen';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'param_value';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                       <button type="submit" class="dg-button dg-button--small"><?= HrUiText::e('Korrigieren') ?></button>
                     </form>
                   </td>

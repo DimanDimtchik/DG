@@ -47,6 +47,13 @@ if (!in_array($status, ['all', 'active', 'inactive'], true)) {
           <option value="inactive"<?= $status === 'inactive' ? ' selected' : '' ?>><?= CashRegisterUiText::e('Nur inaktiv') ?></option>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-filialen';
+      $helpFieldTab = '';
+      $helpFieldName = 'status';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Anzeigen') ?></button>
       </div>

@@ -111,6 +111,13 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
           <span><?= CashRegisterUiText::e('Bemerkung (optional)') ?></span>
           <input type="text" name="storno_notes" maxlength="500" placeholder="<?= CashRegisterUiText::e('Grund / Hinweis') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'storno_notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--danger"
                   onclick="return confirm('Bon wirklich stornieren?');"><?= CashRegisterUiText::e('Storno erzeugen') ?></button>
@@ -242,27 +249,62 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
                  value="<?= View::escape($formTitle) ?>"
                  placeholder="<?= CashRegisterUiText::e('z. B. Kaffee') ?>">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Artikelnummer') ?></span>
           <input type="text" name="article_number" maxlength="64"
                  value="<?= View::escape($formArticleNo) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'article_number';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Einheit') ?></span>
           <input type="text" name="unit" maxlength="64"
                  value="<?= View::escape($formUnit) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'unit';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Menge *') ?></span>
           <input type="text" name="quantity" required inputmode="decimal"
                  value="<?= View::escape($formQty) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'quantity';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Einzelpreis brutto *') ?></span>
           <input type="text" name="unit_price_gross" required inputmode="decimal"
                  value="<?= View::escape($formPrice) ?>"
                  placeholder="0,00">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'unit_price_gross';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('USt %') ?></span>
           <select name="tax_rate">
@@ -271,6 +313,13 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
             <option value="0"<?= $formTax === 0 ? ' selected' : '' ?>>0</option>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'tax_rate';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <div class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary">
@@ -388,11 +437,25 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
           </select>
           <small class="dg-field-hint"><?= View::escape((string) ($methodHints['ec'] ?? '')) ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'payment_method';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Betrag *') ?></span>
           <input type="text" name="amount" required inputmode="decimal"
                  value="<?= View::escape($defaultPayAmount) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'amount';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= CashRegisterUiText::e('Gutschein-Code') ?></span>
           <input type="text" name="gift_code" maxlength="64"
@@ -400,12 +463,26 @@ $defaultPayAmount = $openAmount > 0 ? number_format($openAmount, 2, ',', '') : '
                  autocomplete="off">
           <small class="dg-field-hint"><?= View::escape((string) ($methodHints['voucher'] ?? '')) ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'gift_code';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field dg-field--full">
           <span><?= CashRegisterUiText::e('Referenz (optional)') ?></span>
           <input type="text" name="external_ref" maxlength="128"
                  placeholder="<?= CashRegisterUiText::e('z. B. Trace-/Belegnr. Terminal') ?>">
           <small class="dg-field-hint"><?= CashRegisterUiText::e('Bei EC/Karte: manuelle Notiz vom Terminal — keine automatische Terminal-Anbindung. Bei Gutschein leer = Code.') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'registerkasse-bon';
+        $helpFieldTab = '';
+        $helpFieldName = 'external_ref';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <div class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary"><?= CashRegisterUiText::e('Zahlung speichern') ?></button>

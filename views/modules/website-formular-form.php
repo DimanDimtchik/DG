@@ -71,6 +71,13 @@ if (Database::isConfigured()) {
           <span><?= WebsiteUiText::e('Titel *') ?></span>
           <input name="title" value="<?= View::escape((string) ($form['title'] ?? '')) ?>" required<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'website-formular-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('Status') ?></span>
           <select name="status"<?= $readOnly ? ' disabled' : '' ?>>
@@ -79,6 +86,13 @@ if (Database::isConfigured()) {
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'website-formular-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <?php if ($isEdit) : ?>
         <p class="dg-field-hint"><?= WebsiteUiText::e('Einbinden: Seiten-Block „Formular“ oder Shortcode') ?><code>[dg-form id="<?= (int) $websiteFormId ?>"]</code></p>

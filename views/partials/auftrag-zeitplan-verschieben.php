@@ -98,10 +98,38 @@ $marker = !empty($move['marker']);
           <span><?= OrderUiText::e('Neuer Beginn') ?></span>
           <input type="date" name="beginn" value="<?= View::escape((string) ($move['posted_start'] ?? '')) ?>" required>
         </label>
+        <?php
+        $helpFieldPage = 'auftraege-zeitplan';
+        $helpFieldTab = '';
+        $helpFieldName = 'beginn';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= OrderUiText::e('Neue') ?> <?= View::escape(OrderUiText::shown($endLabel)) ?></span>
           <input type="date" name="<?= View::escape($endName) ?>" value="<?= View::escape((string) ($move['posted_end'] ?? '')) ?>" required>
         </label>
+        <?php
+        $helpFieldPage = 'auftraege-zeitplan';
+        $helpFieldTab = '';
+        $helpFieldName = 'frist';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+        <?php
+        $helpFieldPage = 'auftraege-zeitplan';
+        $helpFieldTab = '';
+        $helpFieldName = 'ende';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+        <?php
+        $helpFieldPage = 'auftraege-zeitplan';
+        $helpFieldTab = '';
+        $helpFieldName = 'step';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <p class="dg-field-hint"><?= OrderUiText::e('Zuerst die neuen Tage prüfen. Gespeichert wird erst nach der Bestätigung.') ?></p>
       <div class="dg-form-actions">

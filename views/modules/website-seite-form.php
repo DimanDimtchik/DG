@@ -79,11 +79,25 @@ $previewPath = $initialSlug !== '' ? '/vorschau/' . $initialSlug : '';
           <span><?= WebsiteUiText::e('Titel *') ?></span>
           <input name="title" id="dg-website-title" value="<?= View::escape((string) ($form['title'] ?? '')) ?>" required<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+        <?php
+        $helpFieldPage = 'website-seite-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'title';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('URL') ?></span>
           <input name="slug" id="dg-website-slug" value="<?= View::escape((string) ($form['slug'] ?? '')) ?>" placeholder="<?= WebsiteUiText::e('start') ?>"<?= $readOnly ? ' readonly' : '' ?>>
           <small class="dg-field-hint"><?= WebsiteUiText::e('Nur Kleinbuchstaben, Zahlen und Bindestriche. Leer lassen zum automatischen Erzeugen.') ?></small>
         </label>
+        <?php
+        $helpFieldPage = 'website-seite-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'slug';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-field">
           <span><?= WebsiteUiText::e('Status') ?></span>
           <select name="status"<?= $readOnly ? ' disabled' : '' ?>>
@@ -92,6 +106,13 @@ $previewPath = $initialSlug !== '' ? '/vorschau/' . $initialSlug : '';
             <?php endforeach; ?>
           </select>
         </label>
+        <?php
+        $helpFieldPage = 'website-seite-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
     </section>
 

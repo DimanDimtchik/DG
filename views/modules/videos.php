@@ -55,6 +55,13 @@ if ($dbConnected) {
             <input type="file" name="video_file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" required>
             <span class="dg-field-hint"><?= CommunicationUiText::e('Maximal 100 MB auf dem aktuellen Hosting.') ?></span>
           </label>
+          <?php
+          $helpFieldPage = 'videos';
+          $helpFieldTab = '';
+          $helpFieldName = 'video_file';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         </div>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Hochladen') ?></button>

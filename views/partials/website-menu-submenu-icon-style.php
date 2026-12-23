@@ -19,12 +19,26 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][visibility]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Badge (optional)') ?></span>
       <input type="text" name="<?= View::escape($namePrefix) ?>[badge]" maxlength="24"
              value="<?= View::escape((string) $style['badge']) ?>" placeholder="<?= WebsiteUiText::e('z. B. Neu') ?>"
              <?= $readOnly ? ' readonly' : '' ?>>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][badge]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Größe') ?></span>
       <select name="<?= View::escape($namePrefix) ?>[size]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -33,6 +47,13 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][size]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Farbe') ?></span>
       <select name="<?= View::escape($namePrefix) ?>[color]" class="dg-submenu-icon-color" data-custom-target="<?= View::escape($customFieldId) ?>"<?= $readOnly ? ' disabled' : '' ?>>
@@ -41,10 +62,24 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][color]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field" id="<?= View::escape($customFieldId) ?>"<?= $style['color'] !== 'custom' ? ' hidden' : '' ?>>
       <span><?= WebsiteUiText::e('Eigene Farbe') ?></span>
       <input type="color" name="<?= View::escape($namePrefix) ?>[color_custom]" value="<?= View::escape($style['color_custom'] !== '' ? $style['color_custom'] : '#6e6258') ?>"<?= $readOnly ? ' readonly' : '' ?>>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][color_custom]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Hover-Farbe') ?></span>
       <select name="<?= View::escape($namePrefix) ?>[hover]" class="dg-submenu-icon-hover" data-custom-target="<?= View::escape($hoverCustomFieldId) ?>"<?= $readOnly ? ' disabled' : '' ?>>
@@ -53,11 +88,25 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][hover]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field" id="<?= View::escape($hoverCustomFieldId) ?>"<?= $style['hover'] !== 'custom' ? ' hidden' : '' ?>>
       <span><?= WebsiteUiText::e('Eigene Hover-Farbe') ?></span>
       <input type="color" name="<?= View::escape($namePrefix) ?>[hover_color_custom]"
              value="<?= View::escape($style['hover_color_custom'] !== '' ? $style['hover_color_custom'] : '#6e6258') ?>"<?= $readOnly ? ' readonly' : '' ?>>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][hover_color_custom]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Position') ?></span>
       <select name="<?= View::escape($namePrefix) ?>[position]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -66,6 +115,13 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][position]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Abstand Icon–Text') ?></span>
       <select name="<?= View::escape($namePrefix) ?>[gap]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -74,6 +130,13 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][gap]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field">
       <span><?= WebsiteUiText::e('Strichstärke') ?></span>
       <select name="<?= View::escape($namePrefix) ?>[stroke]"<?= $readOnly ? ' disabled' : '' ?>>
@@ -82,6 +145,13 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?php endforeach; ?>
       </select>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][stroke]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <label class="dg-field dg-field--checkbox">
       <span>
         <input type="hidden" name="<?= View::escape($namePrefix) ?>[hide_mobile]" value="0">
@@ -89,5 +159,12 @@ $hoverCustomFieldId = 'dg-submenu-icon-hover-color-' . md5($namePrefix);
         <?= WebsiteUiText::e('Icon im mobilen Menü ausblenden') ?>
       </span>
     </label>
+    <?php
+    $helpFieldPage = 'website-menu';
+    $helpFieldTab = '';
+    $helpFieldName = 'items[][children][][icon_style][hide_mobile]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
   </div>
 </div>

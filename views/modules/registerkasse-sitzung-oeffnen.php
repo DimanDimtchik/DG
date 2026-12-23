@@ -92,6 +92,13 @@ $backHref = '/app?page=registerkasse-kassen';
           <?php endif; ?>
         <?php endif; ?>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-sitzung-oeffnen';
+      $helpFieldTab = '';
+      $helpFieldName = 'register_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Bediener *') ?></span>
@@ -111,6 +118,13 @@ $backHref = '/app?page=registerkasse-kassen';
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-sitzung-oeffnen';
+      $helpFieldTab = '';
+      $helpFieldName = 'opened_by';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Anfangsbestand (EUR) *') ?></span>
@@ -120,6 +134,13 @@ $backHref = '/app?page=registerkasse-kassen';
                placeholder="0,00">
         <small class="dg-field-hint">Wechselgeld beim Öffnen — z. B. 50,00</small>
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-sitzung-oeffnen';
+      $helpFieldTab = '';
+      $helpFieldName = 'opening_balance';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
 
       <label class="dg-field">
         <span><?= CashRegisterUiText::e('Geschäftstag *') ?></span>
@@ -136,6 +157,13 @@ $backHref = '/app?page=registerkasse-kassen';
                <?= $disabled ? ' disabled' : '' ?>
                placeholder="optional">
       </label>
+      <?php
+      $helpFieldPage = 'registerkasse-sitzung-oeffnen';
+      $helpFieldTab = '';
+      $helpFieldName = 'notes';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
 
     <div class="dg-form-actions">

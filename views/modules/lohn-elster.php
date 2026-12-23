@@ -73,6 +73,13 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
         <span><?= HrUiText::e('Monat (LStA)') ?></span>
         <input type="month" name="month" value="<?= View::escape($month) ?>" required>
       </label>
+      <?php
+      $helpFieldPage = 'lohn-elster';
+      $helpFieldTab = '';
+      $helpFieldName = 'month';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <button type="submit" class="dg-button dg-button--primary"><?= HrUiText::e('Anzeigen') ?></button>
     </form>
     <p class="dg-field-hint">
@@ -125,6 +132,13 @@ $base = '/app?page=lohn-elster&month=' . rawurlencode($month);
             <span><?= HrUiText::e('Begründung (≥10)') ?></span>
             <input type="text" class="dg-input--mid" name="reason" required minlength="10" placeholder="<?= HrUiText::e('Test-Payload LStA geprüft') ?>">
           </label>
+          <?php
+          $helpFieldPage = 'lohn-elster';
+          $helpFieldTab = '';
+          $helpFieldName = 'reason';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <button type="submit" class="dg-button"<?= !empty($lsta['can_send_structurally']) ? '' : ' disabled' ?>>
             <?= HrUiText::e('Test-Payload speichern') ?>
           </button>

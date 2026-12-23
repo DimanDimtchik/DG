@@ -46,6 +46,13 @@ $localeSelectId = 'dg-ui-locale-' . $localeFormVariant;
           <?php endforeach; ?>
         </select>
       </label>
+      <?php
+      $helpFieldPage = 'terminkalender';
+      $helpFieldTab = '';
+      $helpFieldName = 'ui_locale';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     </div>
     <div class="dg-form-actions">
       <button type="submit" class="dg-button dg-button--primary"><?= View::escape($localeApply) ?></button>

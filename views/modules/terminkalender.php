@@ -150,6 +150,13 @@ CrmAppScreen::make(
     <?php endif; ?>
     <label class="dg-search__label" for="tk-search">Suchen</label>
     <input class="dg-search__input" type="search" id="tk-search" name="s" value="<?= View::escape($search) ?>" placeholder="Kunde, E-Mail, Status …">
+    <?php
+    $helpFieldPage = 'terminkalender';
+    $helpFieldTab = '';
+    $helpFieldName = 's';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
     <button class="dg-button dg-button--primary" type="submit">Suchen</button>
     <?php if ($search !== '' || $periodFilter !== '') : ?>
       <a class="dg-button" href="<?= View::escape($baseUrl) ?>">Zurücksetzen</a>

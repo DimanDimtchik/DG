@@ -75,10 +75,24 @@ $kdvApiConfirm = KdvUiText::confirmJs(KdvProvisionApi::hasApiKey() ? 'Neuen Schl
         <label class="dg-label"><?= KdvUiText::e('KAS-Login') ?>
           <input class="dg-input" type="text" name="kdv_kas_login" placeholder="w0217246" value="<?= View::escape($kasLogin) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-dashboard';
+        $helpFieldTab = '';
+        $helpFieldName = 'kdv_kas_login';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('KAS-Passwort') ?>
           <input class="dg-input" type="password" name="kdv_kas_pass" placeholder="<?= $kasPassSaved !== '' ? '••••••••' : '' ?>">
           <?php if ($kasPassSaved !== ''): ?><small class="dg-field-hint"><?= KdvUiText::e('Leer lassen = bestehendes Passwort behalten') ?></small><?php endif; ?>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-dashboard';
+        $helpFieldTab = '';
+        $helpFieldName = 'kdv_kas_pass';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <button type="submit" name="kdv_save_kas" value="1" class="dg-button"><?= KdvUiText::e('KAS-Daten speichern') ?></button>
     </form>
@@ -96,16 +110,44 @@ $kdvApiConfirm = KdvUiText::confirmJs(KdvProvisionApi::hasApiKey() ? 'Neuen Schl
         <label class="dg-label"><?= KdvUiText::e('Lizenzserver-URL') ?>
           <input class="dg-input" type="url" name="kdv_license_server_url" value="<?= View::escape($licUrl) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-dashboard';
+        $helpFieldTab = '';
+        $helpFieldName = 'kdv_license_server_url';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Admin-Token') ?>
           <input class="dg-input" type="password" name="kdv_license_admin_token" placeholder="<?= $licTokenSaved !== '' ? '••••••••' : '' ?>" autocomplete="off">
           <?php if ($licTokenSaved !== ''): ?><small class="dg-field-hint"><?= KdvUiText::e('Leer lassen = Token behalten') ?></small><?php endif; ?>
         </label>
+        <?php
+        $helpFieldPage = 'kdv-dashboard';
+        $helpFieldTab = '';
+        $helpFieldName = 'kdv_license_admin_token';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Support-E-Mail (Entsperr-Bitten)') ?>
           <input class="dg-input" type="email" name="kdv_support_email" value="<?= View::escape($supportEmail) ?>">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-dashboard';
+        $helpFieldTab = '';
+        $helpFieldName = 'kdv_support_email';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <label class="dg-label"><?= KdvUiText::e('Shop-URL (Passwort-Reset-Links)') ?>
           <input class="dg-input" type="url" name="kdv_shop_public_url" value="<?= View::escape($shopPublicUrl) ?>" placeholder="https://shop.ganz-soft.de">
         </label>
+        <?php
+        $helpFieldPage = 'kdv-dashboard';
+        $helpFieldTab = '';
+        $helpFieldName = 'kdv_shop_public_url';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       </div>
       <button type="submit" name="kdv_save_license_server" value="1" class="dg-button"><?= KdvUiText::e('Lizenzserver speichern') ?></button>
     </form>
