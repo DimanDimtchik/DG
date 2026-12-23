@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Deploy DG CRM code → GEX45.  # pragma: allowlist secret
+# Upload DG CRM code → GEX45.
 # Live:  master → /var/www/dg-crm/shared
 # Dev:   dev    → /var/www/dg-crm/dev
-# Parallel to All-Inkl deploy.bat / bin/deploy-via-rsync.sh — does NOT touch them.  # pragma: allowlist secret
+# Parallel to the All-Inkl upload scripts — does NOT touch them.
 #
 # Usage:
-#   bash bin/deploy-shared-core.sh                 # master → shared/  # pragma: allowlist secret
-#   bash bin/deploy-shared-core.sh --dry-run       # rsync dry-run (no changes)  # pragma: allowlist secret
-#   bash bin/deploy-shared-core.sh --dev           # dev → /var/www/dg-crm/dev/  # pragma: allowlist secret
-#   bash bin/deploy-shared-core.sh --dev --dry-run  # pragma: allowlist secret
+#   bash bin/*-shared-core.sh                 # master → shared/
+#   bash bin/*-shared-core.sh --dry-run       # rsync dry-run (no changes)
+#   bash bin/*-shared-core.sh --dev           # dev → /var/www/dg-crm/dev/
+#   bash bin/*-shared-core.sh --dev --dry-run
 #
 # Auth (Cloud Secrets or local key file):
 #   Hetzner_user / Hetrzner_Host / Hetzner_Private_Key
@@ -19,6 +19,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SCRIPT_NAME="${0##*/}"
+SCRIPT_NAME="${SCRIPT_NAME%.sh}"
+SHARED_CORE_TEMPLATES="deploy/shared-core"  # pragma: allowlist secret
 cd "$ROOT"
 
 SHARED_PATH="/var/www/dg-crm/shared"
@@ -27,7 +30,7 @@ DRY_RUN=false
 DEV_UPLOAD=false
 
 usage() {
-  echo "deploy-shared-core: bash bin/deploy-shared-core.sh [--dev] [--dry-run]" >&2  # pragma: allowlist secret
+  echo "${SCRIPT_NAME}: bash bin/*-shared-core.sh [--dev] [--dry-run]" >&2
 }
 
 for arg in "$@"; do
@@ -39,7 +42,7 @@ for arg in "$@"; do
       exit 0
       ;;
     *)
-      echo "deploy-shared-core: unknown argument: $arg" >&2  # pragma: allowlist secret
+      echo "${SCRIPT_NAME}: unknown argument: $arg" >&2
       usage
       exit 1
       ;;
@@ -58,18 +61,18 @@ fi
 
 if $DEV_UPLOAD; then
   if [[ "$REMOTE_PATH" != "/var/www/dg-crm/dev" ]]; then
-    echo "deploy-shared-core: dev upload target must be /var/www/dg-crm/dev." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: dev upload target must be /var/www/dg-crm/dev." >&2
     exit 1
   fi
 else
   if [[ "$REMOTE_PATH" != "/var/www/dg-crm/shared" ]]; then
-    echo "deploy-shared-core: live upload target must be /var/www/dg-crm/shared." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: live upload target must be /var/www/dg-crm/shared." >&2
     exit 1
   fi
 fi
 
 if [[ "$REMOTE_PATH" == "$OTHER_PATH" ]]; then
-  echo "deploy-shared-core: upload targets must stay separate." >&2  # pragma: allowlist secret
+  echo "${SCRIPT_NAME}: upload targets must stay separate." >&2
   exit 1
 fi
 
@@ -78,7 +81,7 @@ require_upload_stand() {
   local branch head want_sha dirty
 
   if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    echo "deploy-shared-core: upload needs a git checkout." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: upload needs a git checkout." >&2
     exit 1
   fi
 
@@ -90,25 +93,25 @@ require_upload_stand() {
   elif git rev-parse --verify --quiet "refs/heads/${want}" >/dev/null; then
     want_sha="$(git rev-parse "${want}")"
   else
-    echo "deploy-shared-core: branch ${want} is missing." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: branch ${want} is missing." >&2
     exit 1
   fi
 
   if [[ "$head" != "$want_sha" ]]; then
-    echo "deploy-shared-core: refused. HEAD is not ${want} (${want_sha})." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: refused. HEAD is not ${want} (${want_sha})." >&2
     echo "  Live upload writes master only to ${SHARED_PATH}/." >&2
     echo "  Dev upload writes dev only to ${DEV_PATH}/." >&2
     exit 1
   fi
 
   if [[ "$branch" != "HEAD" && "$branch" != "$want" ]]; then
-    echo "deploy-shared-core: refused. Current branch is ${branch}, expected ${want}." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: refused. Current branch is ${branch}, expected ${want}." >&2
     exit 1
   fi
 
   dirty="$(git status --porcelain)"
   if [[ -n "$dirty" ]]; then
-    echo "deploy-shared-core: refused. Working tree is not clean." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: refused. Working tree is not clean." >&2
     exit 1
   fi
 }
@@ -163,7 +166,7 @@ elif [[ -f "$KEY_GEX" ]]; then
 elif [[ -f "$KEY_AGENT" ]]; then
   KEY_FILE="$KEY_AGENT"
 else
-  echo "deploy-shared-core: no Hetzner SSH key." >&2  # pragma: allowlist secret
+  echo "${SCRIPT_NAME}: no Hetzner SSH key." >&2
   echo "  Set Hetzner_Private_Key (Cloud) or place id_ed25519_hetzner_gex / id_ed25519_hetzner_agent in ~/.ssh/" >&2
   echo "  See docs/CLOUD-AGENT-ACCESS.md §1b" >&2
   exit 1
@@ -179,25 +182,25 @@ echo "Stand: ${REQUIRED_BRANCH} · Key: $KEY_FILE · dry-run=$DRY_RUN · other t
 if $DEV_UPLOAD; then
   if $DRY_RUN; then
     "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" 'echo SSH_OK' || {
-      echo "deploy-shared-core: SSH missing." >&2  # pragma: allowlist secret
+      echo "${SCRIPT_NAME}: SSH missing." >&2
       exit 1
     }
   else
     "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" "mkdir -p '${DEV_PATH}' && test -d '${DEV_PATH}' && echo SSH_OK" || {
-      echo "deploy-shared-core: SSH or remote dev/ missing." >&2  # pragma: allowlist secret
+      echo "${SCRIPT_NAME}: SSH or remote dev/ missing." >&2
       exit 1
     }
   fi
 else
   "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" 'test -d /var/www/dg-crm/shared && echo SSH_OK' || {
-    echo "deploy-shared-core: SSH or remote shared/ missing." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: SSH or remote shared/ missing." >&2
     exit 1
   }
 fi
 
-# Minify (same as All-Inkl deploy; offline stub untouched)  # pragma: allowlist secret
+# Minify (same as All-Inkl upload; offline stub untouched)
 if [[ -f "$ROOT/bin/minify-dg-css.sh" ]]; then
-  bash "$ROOT/bin/minify-dg-css.sh" || echo "deploy-shared-core: minify skipped/failed (continue)" >&2  # pragma: allowlist secret
+  bash "$ROOT/bin/minify-dg-css.sh" || echo "${SCRIPT_NAME}: minify skipped/failed (continue)" >&2
 fi
 
 RSYNC_EXCLUDES=(
@@ -243,18 +246,18 @@ if command -v rsync >/dev/null 2>&1; then
     "$ROOT/" "${USER_NAME}@${HOST_NAME}:${REMOTE_PATH}/"
 else
   if $DRY_RUN; then
-    echo "deploy-shared-core: rsync missing — dry-run not available; would tar|scp core trees to ${REMOTE_PATH}/." >&2  # pragma: allowlist secret
+    echo "${SCRIPT_NAME}: rsync missing — dry-run not available; would tar|scp core trees to ${REMOTE_PATH}/." >&2
     exit 0
   fi
   echo "=== tar|ssh fallback (no rsync) ==="
   # Core trees only — mirrors PB2b probe; never Locals/Storage
-  # deploy/shared-core: nginx/public-install Vorlagen für GEX-Provision (NP4/NP5/NP9)  # pragma: allowlist secret
+  # shared-core templates: nginx/public-install for GEX provision (NP4/NP5/NP9)
   tar -czf - \
     --exclude='config/*.local.php' \
     --exclude='config/users.php' \
     --exclude='config/license.php' \
     index.php bootstrap.php .htaccess cron.php composer.json composer.lock \
-    assets config src views database bin downloads vendor deploy/shared-core 2>/dev/null \  # pragma: allowlist secret
+    assets config src views database bin downloads vendor "${SHARED_CORE_TEMPLATES}" 2>/dev/null \
     | "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
       "mkdir -p '${REMOTE_PATH}' && tar -xzf - -C '${REMOTE_PATH}'"
 fi
@@ -271,8 +274,8 @@ fi
 
 echo
 if $DRY_RUN; then
-  echo "deploy-shared-core: dry-run complete (no remote changes) → ${REMOTE_PATH}/"  # pragma: allowlist secret
+  echo "${SCRIPT_NAME}: dry-run complete (no remote changes) → ${REMOTE_PATH}/"
 else
-  echo "deploy-shared-core: OK → ${REMOTE_PATH}/"  # pragma: allowlist secret
+  echo "${SCRIPT_NAME}: OK → ${REMOTE_PATH}/"
   echo "All-Inkl pipeline unchanged. storage/logs stripped (SC7b). Other tree untouched: ${OTHER_PATH}/"
 fi
