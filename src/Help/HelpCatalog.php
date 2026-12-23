@@ -95,6 +95,52 @@ final class HelpCatalog
     }
 
     /**
+     * Kennung eines Maskenfeldes: Seite, Reiter falls vorhanden, Feldname.
+     * Dieselbe Regel wie beim Aufbau des Katalogs.
+     */
+    public static function fieldId(string $page, string $name, string $tab = ''): string
+    {
+        $raw = $page . ($tab !== '' ? '-' . $tab : '') . '-' . $name;
+        $id = strtolower($raw);
+        $id = str_replace(['[', ']'], ['-', ''], $id);
+        $id = preg_replace('/[^a-z0-9]+/', '-', $id) ?? $id;
+        $id = trim($id, '-');
+        if ($id === '') {
+            $id = 'feld';
+        }
+
+        return $id;
+    }
+
+    /**
+     * Adresse der Detailansicht, wenn der Aufruf von der Maske kommt.
+     */
+    public static function fieldHelpHref(string $id): string
+    {
+        $id = trim($id);
+        if ($id === '' || str_contains($id, '/') || str_contains($id, '\\') || str_contains($id, '..')) {
+            return '';
+        }
+
+        return '/app?page=hilfe&eintrag=' . rawurlencode($id) . '&von=maske';
+    }
+
+    /**
+     * Taste nur, wenn der Katalog die Kennung kennt und der Benutzer Hilfe öffnen darf.
+     */
+    public static function fieldHelpVisible(string $id, ?User $user): bool
+    {
+        if (!$user instanceof User) {
+            return false;
+        }
+        if (!class_exists('MenuRegistry') || !MenuRegistry::canAccess($user, 'hilfe')) {
+            return false;
+        }
+
+        return self::find($id) !== null;
+    }
+
+    /**
      * @return array<string, mixed>|null
      */
     public static function find(string $id, ?string $locale = null): ?array
