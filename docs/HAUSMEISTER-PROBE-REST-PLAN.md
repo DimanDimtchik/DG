@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-23** — **HP0 ✅** Plan. Als Nächstes **HP1**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-23** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. Als Nächstes **HP1**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -31,7 +31,7 @@ Der Kunde schreibt über das Kontaktformular. Die Nachricht kommt mit Text und D
 
 Ein Reklamationsfall gehört dazu: alte Rechnung als Anhang, Nachbesserung kostenlos, keine zweite Kundenrechnung.
 
-Jeder Auftrag hat Kriterien passend zur Arbeit. Ein Foto verlangt nur das Kriterium, an dem Foto eingestellt ist. Die Kundenunterschrift in elektronischer Form ist auf jedem Auftrag Pflicht.
+Jeder Auftrag hat Kriterien passend zur Arbeit. Ein Foto kann frei am Auftrag liegen. Ein Kriterium kann selbst „Foto hochladen“ heißen. Ein Kriterium kann zusätzlich ein Foto als Nachweis verlangen. Die Kundenunterschrift in elektronischer Form kann am Ende des Auftrags verlangt werden und zusätzlich an einem bestimmten Kriterium.
 
 ---
 
@@ -43,7 +43,7 @@ Jeder Auftrag hat Kriterien passend zur Arbeit. Ein Foto verlangt nur das Kriter
 | Mail lesen | Taste **Kontakt anlegen und verknüpfen**. Übernommen werden Name und E-Mail. Telefon, Anschrift, Nachricht und Anhänge fehlen. |
 | Formular-Eingang | Felder und Dateien sichtbar. Keine Taste zum Anlegen des Kunden. |
 | Annahme | Antwort auf die Angebotsmail kann die Auftragsbestätigung erzeugen. Der Bearbeitungskopf entsteht erst beim Öffnen der Auftragsliste, Stand Neu. Planung setzt niemand automatisch. |
-| Abnahme | Erfüllung verlangt heute an jedem Kriterium ein Foto. Die Vorlage kennt Bezeichnung, Stand und Reihenfolge. Checkbox, Unterschrift und Datei sind keine eigenen Nachweisarten. |
+| Abnahme | Erfüllung verlangt heute an jedem Kriterium ein Foto. Das Foto hängt am Kriterium. Ein freies Foto am Auftrag gibt es nicht. Die Vorlage kennt Bezeichnung, Stand und Reihenfolge. Foto als eigenes Kriterium, Foto als Zusatznachweis, Unterschrift am Auftragsende und Unterschrift an einem Kriterium sind nicht getrennt einstellbar. |
 | Reklamation | Eigene Akte, Belegbezug, Dateien. Kein kostenloser Nachbesserungsauftrag. |
 
 ---
@@ -71,8 +71,8 @@ Jeder Auftrag hat Kriterien passend zur Arbeit. Ein Foto verlangt nur das Kriter
 | E4 | **Formular-Eingang.** Dieselbe Taste und dieselbe Übernahme gelten am Formular-Eingang, falls die Mail ausbleibt. Dateien kommen dann aus der Einsendung. |
 | E5 | **Planung automatisch.** Nimmt der Kunde das Angebot an, per Mail-Antwort oder im CRM, legt das CRM die Auftragsbestätigung an falls sie fehlt, den Bearbeitungskopf falls er fehlt, und setzt den Stand von Neu auf den Stand mit der Bezeichnung der Planung. Im Startkatalog ist das `planned`. Die Historie schreibt den automatischen Wechsel. Ein schon weitergelaufener Auftrag wird nicht zurückgesetzt. Keine Buchung. |
 | E6 | **Abteilungen der Probe.** Sachbearbeitung, Betriebsleitung, Planung, Handwerker, Qualität, Buchhaltung. Vier Handwerker in zwei Teams. Rechte folgen den vorhandenen Modulen. |
-| E7 | **Kriterium und Nachweis.** Jedes Kriterium hat eine Nachweisart: Bestätigung, Foto, Unterschrift, Datei. Foto, Unterschrift oder Datei sind nur nötig, wenn diese Art am Kriterium steht. Bestätigung ist eine Checkbox ohne Foto. |
-| E8 | **Kundenunterschrift.** Auf jedem Auftrag ist ein Pflichtkriterium Kundenunterschrift mit Nachweisart Unterschrift. Ohne diese Unterschrift sperrt der Wechsel weiter, außer zum Abbruch. |
+| E7 | **Foto.** Drei Fälle, getrennt einstellbar. Am Auftrag kann ein Foto hochgeladen werden, ohne an einem Kriterium zu hängen. Ein Kriterium kann selbst „Foto hochladen“ sein und ist erfüllt, wenn das Foto da ist. Ein anderes Kriterium kann zusätzlich ein Foto als Nachweis verlangen. Ohne diese Einstellung verlangt das Kriterium kein Foto. Eine Datei, etwa die Entsorgungsrechnung, bleibt ein eigener Nachweis am Kriterium. |
+| E8 | **Unterschrift.** Die Kundenunterschrift kann am Ende des Auftrags verlangt werden. In der Probe ist das auf jedem Auftrag an. Zusätzlich kann ein bestimmtes Kriterium eine Unterschrift verlangen. Fehlt die verlangte Unterschrift, sperrt der Wechsel, außer zum Abbruch. |
 | E9 | **Planungstage.** Kundentermine nur Montag bis Donnerstag. Freitag bleibt für Überstundenabbau und interne Arbeit. |
 | E10 | **Reklamation.** Die Reklamationsakte bleibt der Ort der Beschwerde. Daraus entsteht ein Nachbesserungsauftrag am selben Kunden, Betrag 0, eigene Planung, Ausführung und Abnahme. Keine zweite Kundenrechnung. Kosten der Nachbesserung bleiben am Nachbesserungsauftrag sichtbar. |
 | E11 | **Probe vor Menge.** Zuerst ein Auftrag mit Bildanhang, ein Auftrag mit anderer Arbeit, ein Reklamationsfall. Die Dezember-Menge kommt danach. |
@@ -104,8 +104,8 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP3 | [ ] Anhänge an den Kunden | 🔴 | `bin/hausmeister-probe-hp3-selftest.php` |
 | HP4 | [ ] Dieselbe Übernahme am Formular-Eingang | 🟡 | `bin/hausmeister-probe-hp4-selftest.php` |
 | HP5 | [ ] Annahme setzt den Auftrag auf Planung | 🔴 | `bin/hausmeister-probe-hp5-selftest.php` |
-| HP6 | [ ] Nachweisart je Kriterium | 🔴 | `bin/hausmeister-probe-hp6-selftest.php` |
-| HP7 | [ ] Kundenunterschrift als Pflicht | 🔴 | `bin/hausmeister-probe-hp7-selftest.php` |
+| HP6 | [ ] Foto am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp6-selftest.php` |
+| HP7 | [ ] Unterschrift am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp7-selftest.php` |
 | HP8 | [ ] Reklamation mit kostenloser Nachbesserung | 🔴 | `bin/hausmeister-probe-hp8-selftest.php` |
 | HP9 | [ ] Stamm auf Dev | 🟡 | HTTP Dev |
 | HP10 | [ ] Probefall mit Bildanhang | 🔴 | HTTP Dev |
@@ -162,20 +162,24 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 - Auftrag schon in Arbeit bleibt stehen.
 - Selftest: Annahme setzt `planned`; zweite Annahme legt keinen zweiten Kopf an; Stand In Arbeit bleibt; `document_status` der Rechnung bleibt unberührt.
 
-### HP6 — Nachweisart
+### HP6 — Foto
 
-- Ändern: Vorlage in den Einstellungen, Durchgang, Erfüllung, Sperre, Selftest, Guard.
-- Arten: Bestätigung, Foto, Unterschrift, Datei.
-- Bestätigung erfüllt ohne Foto. Foto verlangt ein Bild. Unterschrift verlangt die elektronische Unterschrift. Datei verlangt den Upload, auch PDF.
-- Die heutige Fotopflicht an jedem Kriterium entfällt. Bestehende Kriterien ohne Art gelten als Foto, damit alte Durchgänge lesbar bleiben.
-- Selftest: Checkbox ohne Foto erfüllt; Fotokriterium ohne Foto bleibt offen; PDF erfüllt das Dateikriterium; Wechsel bleibt gesperrt, solange die Pflicht offen ist.
+- Ändern: Auftragsakte, Vorlage in den Einstellungen, Durchgang, Erfüllung, Sperre, Selftest, Guard.
+- Freies Foto am Auftrag hochladen, ohne Kriterium.
+- Kriterium „Foto hochladen“ ist erfüllt, wenn das Foto am Kriterium hängt.
+- Anderes Kriterium kann zusätzlich „Foto als Nachweis“ verlangen. Ohne diesen Schalter erfüllt die Bestätigung ohne Foto.
+- Datei am Kriterium, auch PDF, nur wenn das Kriterium die Datei verlangt.
+- Die heutige Fotopflicht an jedem Kriterium entfällt. Bestehende Kriterien ohne neue Schalter bleiben mit Foto lesbar.
+- Noch keine Unterschrift. Die kommt in HP7.
+- Selftest: freies Auftragsfoto hängt am Auftrag; Kriterium Foto hochladen ohne Foto bleibt offen; Kriterium mit Foto-Nachweis ohne Foto bleibt offen; Bestätigung ohne Foto erfüllt; PDF erfüllt das Dateikriterium.
 
-### HP7 — Kundenunterschrift
+### HP7 — Unterschrift
 
-- Ändern: Pflichtvorlage, Erfüllung der Unterschrift, Selftest.
-- Jeder Auftrag erhält das Pflichtkriterium Kundenunterschrift, Nachweisart Unterschrift.
-- Die Unterschrift wird als Bild am Kriterium gespeichert, mit Person soweit bekannt und Zeitpunkt.
-- Selftest: ohne Unterschrift kein Wechsel zur Qualität-Freigabe; mit Unterschrift ist der Wechsel frei, wenn die übrigen Pflichten erfüllt sind.
+- Ändern: Auftrag, Kriterium, Sperre, Selftest, Guard.
+- Am Auftrag einstellbar: Kundenunterschrift am Ende verlangen. In der Probe auf jedem Auftrag an.
+- Am Kriterium zusätzlich einstellbar: Unterschrift verlangen.
+- Die Unterschrift wird als Bild gespeichert, mit Person soweit bekannt und Zeitpunkt. Auftragsunterschrift und Kriteriumsunterschrift bleiben getrennt lesbar.
+- Selftest: ohne Auftragsunterschrift kein Abschlusswechsel; Kriterium mit Unterschriftspflicht ohne Unterschrift bleibt offen; Kriterium ohne diesen Schalter braucht keine eigene Unterschrift.
 
 ### HP8 — Kostenlose Nachbesserung
 
@@ -199,7 +203,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 - Angebot mit Kriterien, Annahme, automatischer Stand Planung.
 - Termin Montag bis Donnerstag, Team, Fahrzeug, Gerät.
 - Ausführung, Qualität, Rechnung, Zahlung, Abschluss.
-- Ein Kriterium Bestätigung ohne Foto, ein Kriterium mit Foto, Kundenunterschrift.
+- Freies Foto am Auftrag. Ein Kriterium Bestätigung ohne Foto. Ein Kriterium Foto hochladen. Ein Kriterium mit Foto als Nachweis. Kundenunterschrift am Auftragsende. Ein Kriterium zusätzlich mit Unterschrift.
 
 ### HP11 — Probefall andere Arbeit
 
@@ -234,8 +238,8 @@ Nach dem Hochladen, am Blockende:
 2. Mail lesen, **Kunde anlegen**. Name, E-Mail, Telefon, Anschrift, Text und Bild sind am Kunden.
 3. Angebot annehmen. Auftrag steht auf Planung, ohne zweiten Klick.
 4. Planung setzt Termin, Team, Fahrzeug und Gerät.
-5. Checkbox ohne Foto lässt sich erfüllen. Fotokriterium ohne Foto sperrt.
-6. Ohne Kundenunterschrift geht der Auftrag nicht weiter.
+5. Freies Foto hängt am Auftrag. Bestätigung ohne Foto lässt sich erfüllen. Kriterium Foto hochladen und Kriterium mit Foto-Nachweis sperren ohne Foto.
+6. Ohne Kundenunterschrift am Auftragsende geht der Auftrag nicht weiter. Ein Kriterium mit zusätzlicher Unterschrift bleibt ohne diese Unterschrift offen.
 7. Rechnung, Zahlung, Abschluss.
 8. Reklamation mit alter Rechnung. Nachbesserung ohne neue Kundenrechnung.
 
@@ -309,7 +313,7 @@ Nur Mini-ID HP5 laut docs/HAUSMEISTER-PROBE-REST-PLAN.md.
 Nur Mini-ID HP6 laut docs/HAUSMEISTER-PROBE-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
 2. Plan lesen. Danach nur HP6.
-3. Nur HP6: Nachweisart je Kriterium. Foto nur wenn eingestellt.
+3. Nur HP6: freies Foto am Auftrag, Kriterium Foto hochladen, Foto als Nachweis am Kriterium. Noch keine Unterschrift.
 4. Test: php bin/hausmeister-probe-hp6-selftest.php und php bin/ui-form-spacing-selftest.php.
 5. Dokumentation: HP6 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
@@ -321,7 +325,7 @@ Nur Mini-ID HP6 laut docs/HAUSMEISTER-PROBE-REST-PLAN.md.
 Nur Mini-ID HP7 laut docs/HAUSMEISTER-PROBE-REST-PLAN.md.
 1. Git aktualisieren (fetch/pull master).
 2. Plan lesen. Danach nur HP7.
-3. Nur HP7: Kundenunterschrift als Pflichtkriterium mit Nachweisart Unterschrift.
+3. Nur HP7: Kundenunterschrift am Auftragsende und zusätzlich am einzelnen Kriterium.
 4. Test: php bin/hausmeister-probe-hp7-selftest.php und php bin/ui-form-spacing-selftest.php.
 5. Dokumentation: HP7 [x].
 6. Commit, Push, Pull-Request. Nicht mergen.
