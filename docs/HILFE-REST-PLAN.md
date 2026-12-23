@@ -1,0 +1,125 @@
+# Hilfe — Mini-ID-Plan (tokenarm)
+
+> **Eine Chat-Session = eine Mini-ID.** Mensch prüft PR und merged. Agent merged **nicht**.
+> Ziel: Im Menü neben Einstellungen steht **Hilfe**. Die Hauptseite hat ein Suchfeld und die Liste aller Einträge. Die Detailansicht zeigt die Einzelheiten eines Feldes.
+> UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
+> Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
+> **Nicht** diese Serie: Vorankündigung nach dem Login · Branch `dev` · zweiter Code-Ordner · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · jedes bestehende Feld auf einmal · Hilfe für Kundenkonten.
+
+Stand: **2026-12-23** — **KH0 ✅** Plan. Als Nächstes **KH1**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Diese Serie braucht keine Migration.
+
+---
+
+## Warum tokenarm
+
+| Regel | Bedeutung |
+|-------|-----------|
+| **Eine ID** | Ein Chat baut nur die Mini-ID aus dem Prompt. |
+| **Ganzen Plan lesen** | Ziel, Regeln, Entscheidungen, eigene ID. Andere IDs nicht bauen. |
+| **Nur genannte Dateien** | Öffnen und ändern nur die Dateien der Mini-ID. |
+| **Benannter Selftest** | Jede Code-ID nennt `php bin/hilfe-<id>-selftest.php`. UI zusätzlich den Guard. |
+| **Kein Vorgriff** | Keine Seite, kein Feld und kein Video einer späteren ID. |
+| **Katalog als Datei** | Einträge liegen unter `locales/{sprache}/help/`. Keine Tabelle, kein Suchserver. |
+| **Vorhandene Videos** | Die Detailansicht verlinkt Akademie-Module. Kein zweiter Player. |
+
+Token: 🟢 Docs · 🟡 Seite, Katalog, Suche · 🔴 Browser auf Dev
+
+Geld: keine neue Bibliothek, kein Cloud-Dienst, kein Extra-Upload außer dem späteren Shared-Core nach Freigabe.
+
+---
+
+## Fachziel
+
+Ein angemeldeter CRM-Benutzer öffnet **Hilfe** im Abschnitt System, direkt bei **Einstellungen**. Die Hauptseite zeigt ein Suchfeld und alle Einträge. Die Suche filtert Label, Zweck und Bereich. Ein Treffer öffnet die Detailansicht.
+
+Die Detailansicht zeigt:
+
+| Angabe | Inhalt |
+|--------|--------|
+| Label | Wortlaut in der Maske |
+| Feld | zum Beispiel Eingabe oder Auswahl |
+| Typ | zum Beispiel Text |
+| Muster | das Muster, oder der Satz dass keines geprüft wird |
+| Validierung | die Prüfung, die das Programm wirklich ausführt |
+| Zweck | klar, für Anwender ohne Fachkenntnis |
+| Abhängigkeiten | Stellen im CRM, die den Wert benutzen |
+| Pflegeort | Link zur Maske, auf der der Wert gespeichert wird |
+| Videos | Akademie-Clips, die das Feld zeigen |
+
+Fehlt eine Prüfung im Code, steht das so in der Doku. Die Doku erfindet keine Regel.
+
+---
+
+## Ist, bevor gebaut wird
+
+| Stelle | Heute |
+|--------|--------|
+| Menü System | Nur **Einstellungen**, und nur wenn der Benutzer Einstellungen öffnen darf. |
+| Hilfe | Keine Seite, kein Katalog. |
+| Akademie | Kurse und Feldvideos, unter anderem die Kontaktfelder. |
+| Umsatzsteueridentifikationsnummer | Kontaktmaske: Textfeld `vat_id`. Firma: eigener Wert in den Einstellungen. `CompanySettings` kürzt Leerzeichen. Eine Formatprüfung gibt es an diesen Stellen nicht. |
+| Letzte Anmeldung | Für diese Serie ohne Belang. |
+
+`docs/` wird beim Shared-Core-Upload nicht mitkopiert. `locales/` schon. Der Katalog gehört deshalb nach `locales/`.
+
+---
+
+## Regeln
+
+1. Nur die eine Mini-ID aus dem Prompt ausführen.
+2. Reihenfolge **KH1 → KH2 → …**. Nicht springen.
+3. Gleicher Code für alle Instanzen. Kein Firmenname und kein Personenname im Katalog.
+4. Sichtbare Texte über `UiLocale`, Deutsch und Englisch. Kein Plan-Code in der Oberfläche.
+5. UI nur Katalog-Klassen. Suchfeld in `.dg-form` und `.dg-field`. Liste als `.dg-table`. Aktion als `.dg-button`.
+6. **Hilfe** sehen alle CRM-Benutzer, auch wenn sie Einstellungen nicht öffnen dürfen. Kundenkonten sehen die Seite nicht.
+7. Agent: Commit + PR, nicht mergen.
+8. Neue Klasse in `src/autoload.php` eintragen, und nur in der Mini-ID, die die Klasse anlegt.
+9. Browser auf Dev erst in **KH6**. Dazwischen Selftest.
+
+### Entscheidungen
+
+| # | Fest |
+|---|------|
+| E1 | Menüpunkt **Hilfe** im Abschnitt System, direkt vor **Einstellungen**. |
+| E2 | Adresse der Liste: `/app?page=hilfe`. Detail: `/app?page=hilfe&eintrag=<id>`. |
+| E3 | Ein Eintrag ist eine JSON-Datei. Deutsch unter `locales/de/help/`, Englisch unter `locales/en/help/`. Die `id` ist in beiden Sprachen gleich. |
+| E4 | Die Suche läuft in PHP über die geladenen Einträge. Leere Suche zeigt die ganze Liste. |
+| E5 | Pflegeort ist ein Link auf die bestehende CRM-Seite. Fehlt dem Benutzer der Zugriff auf diese Seite, bleibt der Link weg und der Ort steht als Text. |
+| E6 | Ein Video erscheint nur, wenn das Akademie-Modul auf dieser Instanz eine Datei hat. Sonst steht der Clip-Name ohne toten Link. |
+| E7 | **KH4** schreibt nur zwei Einträge: Umsatzsteueridentifikationsnummer am Kontakt und an der Firma. Weitere Felder kommen in eigenen späteren IDs, sobald diese Serie die Seiten trägt. |
+| E8 | Ein späteres neues oder geändertes Feld bekommt seinen Eintrag in derselben Arbeit. Diese Serie holt den Altbestand nicht in einem Zug nach. |
+
+### Eintrag, Mindestfelder
+
+`id`, `label`, `bereich`, `feld`, `typ`, `muster`, `validierung`, `zweck`, `abhaengigkeiten` (Liste), `pflegeort_text`, `pflegeort_href`, `videos` (Liste aus Akademie-Slug und Titel).
+
+---
+
+## Mini-IDs
+
+Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
+
+| ID | Aufgabe | Dateien | Prüfung | Status |
+|----|---------|---------|---------|--------|
+| KH0 | Plan | `docs/HILFE-REST-PLAN.md` | Plan liegt vor | [x] |
+| KH1 | Menü **Hilfe** und leere Seite mit Überschrift | `src/Menu/MenuRegistry.php`, `views/layout/app.php`, `index.php`, `views/modules/hilfe.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-kh1-selftest.php` | Selftest + Guard | [ ] |
+| KH2 | Katalog lesen, Liste, Suche | `src/Help/HelpCatalog.php`, `src/autoload.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh2-selftest.php` | Selftest + Guard | [ ] |
+| KH3 | Detailansicht mit allen Angaben aus dem Fachziel | `src/Help/HelpCatalog.php`, `views/modules/hilfe-detail.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh3-selftest.php` | Selftest + Guard | [ ] |
+| KH4 | Zwei Einträge Umsatzsteueridentifikationsnummer, Kontakt und Firma, Prüfung aus dem Code | `locales/de/help/kontakte-ust-id.json`, `locales/de/help/firma-ust-id.json`, `locales/en/help/kontakte-ust-id.json`, `locales/en/help/firma-ust-id.json`, `bin/hilfe-kh4-selftest.php` | Selftest liest die JSON und die echte Prüfung | [ ] |
+| KH5 | Akademie-Links an diesen zwei Einträgen, nur vorhandene Clips | dieselben vier JSON, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [ ] |
+| KH6 | Browser auf Dev: Menü, Suche, Liste, Detail, Pflegeort | keine Produktänderung, außer ein Befund aus der Probe | Probe auf `ganz-om.de` | [ ] |
+
+**Chat-Prompt:** `Nur Mini-ID KH1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
+
+KH2 legt noch keine Feldeinträge an. Die Liste darf leer sein und sagt dann, dass noch keine Einträge da sind.
+
+KH4 schreibt den Zweck ausführlich. Beim Kontakt nennt der Eintrag die Kontaktmaske. Bei der Firma nennt er Einstellungen, Firmendaten. Abhängigkeiten nur Stellen, die der Code wirklich liest. Vor dem Schreiben die Lesestellen im Code prüfen und nur die gefundenen eintragen.
+
+---
+
+## Später, eigene Serie
+
+- Vorankündigung nach dem Login, auch für Benutzer, die mehrere Updates verpasst haben.
+- Feldhilfe direkt an der Maske.
+- Weitere Bereiche, ein Bereich pro Mini-ID.
+- Branch `dev` und getrennter Dev-Code, erst nach eigener Entscheidung.
