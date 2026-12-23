@@ -1,17 +1,17 @@
 {
     "id": "kdv-provision-gex-dry-run",
     "label": "Nur planen (kein Anlegen auf dem Server)",
-    "bereich": "kdv-provision",
+    "bereich": "Kdv provision",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Nur planen (kein Anlegen auf dem Server) gehört zum Bereich kdv-provision. Der Wert wird unter kdv-provision eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Nur planen (kein Anlegen auf dem Server) gehört zum Bereich Kdv provision. Der Wert wird unter Kdv provision eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-provision",
+        "Kdv provision",
         "Programm"
     ],
-    "pflegeort_text": "kdv-provision",
+    "pflegeort_text": "Kdv provision",
     "pflegeort_href": "\/app?page=kdv-provision",
     "videos": []
 }

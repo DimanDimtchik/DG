@@ -1,18 +1,18 @@
 {
     "id": "artikel-leistungen-variant-parent-id",
     "label": "Eltern-Artikel",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Eltern-Artikel gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Eltern-Artikel gehört zum Bereich Artikel. Der Wert wird unter Artikel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Programm",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

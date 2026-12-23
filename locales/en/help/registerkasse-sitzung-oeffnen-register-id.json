@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-sitzung-oeffnen-register-id",
     "label": "Register *",
-    "bereich": "registerkasse-sitzung-oeffnen",
+    "bereich": "Registerkasse sitzung oeffnen",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Register * belongs to registerkasse-sitzung-oeffnen. You enter or change the value at registerkasse-sitzung-oeffnen. The help entry describes the field as the form shows it.",
+    "zweck": "Register * belongs to Registerkasse sitzung oeffnen. You enter or change the value at Registerkasse sitzung oeffnen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-sitzung-oeffnen",
+        "Registerkasse sitzung oeffnen",
         "Kasse",
         "Programm",
-        "registerkasse-sitzung-schliessen",
+        "Registerkasse sitzung schliessen",
         "Bon-Journal",
         "Bons"
     ],
-    "pflegeort_text": "registerkasse-sitzung-oeffnen",
+    "pflegeort_text": "Registerkasse sitzung oeffnen",
     "pflegeort_href": "\/app?page=registerkasse-sitzung-oeffnen",
     "videos": []
 }

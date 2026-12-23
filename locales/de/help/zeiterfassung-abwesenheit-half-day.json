@@ -1,18 +1,18 @@
 {
     "id": "zeiterfassung-abwesenheit-half-day",
     "label": "Halber Tag (nur Urlaub, gleiches Von\/Bis)",
-    "bereich": "zeiterfassung-abwesenheit",
+    "bereich": "Zeiterfassung abwesenheit",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Halber Tag (nur Urlaub, gleiches Von\/Bis) gehört zum Bereich zeiterfassung-abwesenheit. Der Wert wird unter zeiterfassung-abwesenheit eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Halber Tag (nur Urlaub, gleiches Von\/Bis) gehört zum Bereich Zeiterfassung abwesenheit. Der Wert wird unter Zeiterfassung abwesenheit eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-abwesenheit",
+        "Zeiterfassung abwesenheit",
         "Programm",
-        "zeiterfassung-urlaub"
+        "Zeiterfassung urlaub"
     ],
-    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_text": "Zeiterfassung abwesenheit",
     "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
     "videos": []
 }

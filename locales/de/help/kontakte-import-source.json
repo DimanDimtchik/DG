@@ -11,7 +11,7 @@
         "Kontakte",
         "Buchhaltung",
         "Programm",
-        "zeiterfassung-stundenimport"
+        "Zeiterfassung stundenimport"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

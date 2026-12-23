@@ -12,8 +12,8 @@
         "Programm",
         "Dokumente",
         "Buchhaltung",
-        "hr-stelle-form",
-        "kdv-kunde-form"
+        "Hr stelle form",
+        "Kdv kunde form"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

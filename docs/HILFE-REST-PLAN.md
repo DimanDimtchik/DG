@@ -7,7 +7,7 @@
 > Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
 > **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · Hilfe für Kundenkonten.
 
-Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken · **KH5 ✅** Akademie-Links. Als Nächstes **KH6**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
+Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken · **KH5 ✅** Akademie-Links · **KH6 ✅** Browser auf Dev. Als Nächstes **KG1**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
 
 ---
 
@@ -115,13 +115,15 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | KH3 | Detailansicht mit allen Angaben aus dem Fachziel | `src/Help/HelpCatalog.php`, `views/modules/hilfe-detail.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh3-selftest.php` | Selftest + Guard | [x] |
 | KH4 | Ein Eintrag je sichtbarem Feld der CRM-Masken, Prüfung aus der Maske | `src/Help/HelpFieldScanner.php`, `src/autoload.php`, `bin/hilfe-katalog-bauen.php`, `locales/de/help/*.json`, `locales/en/help/*.json`, `bin/hilfe-kh4-selftest.php` | Selftest vergleicht Scanner und Katalog | [x] |
 | KH5 | Akademie-Links an den Einträgen, nur vorhandene Clips | `locales/de/help/*.json`, `locales/en/help/*.json`, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [x] |
-| KH6 | Browser auf Dev: Menü, Suche, Liste, Detail, Pflegeort | keine Produktänderung, außer ein Befund aus der Probe | Probe auf `ganz-om.de` | [ ] |
+| KH6 | Browser auf Dev: Menü, Suche, Liste, Detail, Pflegeort | Befund der Probe: Clip ohne Kurs öffnen, unlesbare Listenlabels | Probe auf `ganz-om.de` + `php bin/hilfe-kh6-selftest.php` | [x] |
 
 **Chat-Prompt:** `Nur Mini-ID KH1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
 
 KH2 legt noch keine Feldeinträge an. Die Liste darf leer sein und sagt dann, dass noch keine Einträge da sind.
 
 KH4 nimmt jedes sichtbare Feld der CRM-Masken auf, auch Felder, deren Name erst im Code entsteht. Label, Typ und Prüfung kommen aus der Maske. Fehlt eine Prüfung, steht das im Eintrag. Der Pflegeort ist die Seite, auf der das Feld steht.
+
+**KH6 Dev 2026-12-23:** Shared Core hochgeladen. Menü Hilfe vor Einstellungen, Suche, Liste, Detail und Pflegeort geprüft, Administrator und Mitarbeiter. Befund: vorhandene Clips ohne Kurs waren nur Text. Sie öffnen jetzt die Akademie-Ansicht Clip. Unlesbare Listenlabels und interne Bereichsnamen wurden im Katalog nachgezogen. Probe-Benutzer `hilfe-kh6-admin` und `hilfe-kh6-ma` liegen auf der Dev-Instanz.
 
 ---
 

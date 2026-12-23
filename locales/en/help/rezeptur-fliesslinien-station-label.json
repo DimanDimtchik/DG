@@ -1,16 +1,16 @@
 {
     "id": "rezeptur-fliesslinien-station-label",
     "label": "Label",
-    "bereich": "rezeptur-fliesslinien",
+    "bereich": "Rezeptur fliesslinien",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 191.",
-    "zweck": "Label belongs to rezeptur-fliesslinien. You enter or change the value at rezeptur-fliesslinien. The help entry describes the field as the form shows it.",
+    "zweck": "Label belongs to Rezeptur fliesslinien. You enter or change the value at Rezeptur fliesslinien. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-fliesslinien"
+        "Rezeptur fliesslinien"
     ],
-    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_text": "Rezeptur fliesslinien",
     "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
     "videos": []
 }

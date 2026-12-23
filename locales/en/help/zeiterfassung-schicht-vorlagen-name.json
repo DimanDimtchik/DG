@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-schicht-vorlagen-name",
     "label": "Name",
-    "bereich": "zeiterfassung-schicht-vorlagen",
+    "bereich": "Zeiterfassung schicht vorlagen",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 80.",
-    "zweck": "Name belongs to zeiterfassung-schicht-vorlagen. You enter or change the value at zeiterfassung-schicht-vorlagen. The help entry describes the field as the form shows it.",
+    "zweck": "Name belongs to Zeiterfassung schicht vorlagen. You enter or change the value at Zeiterfassung schicht vorlagen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-schicht-vorlagen",
+        "Zeiterfassung schicht vorlagen",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "zeiterfassung-schicht-vorlagen",
+    "pflegeort_text": "Zeiterfassung schicht vorlagen",
     "pflegeort_href": "\/app?page=zeiterfassung-schicht-vorlagen",
     "videos": []
 }

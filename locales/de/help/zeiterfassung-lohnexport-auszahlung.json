@@ -1,16 +1,16 @@
 {
     "id": "zeiterfassung-lohnexport-auszahlung",
-    "label": "0:00",
-    "bereich": "zeiterfassung-lohnexport",
+    "label": "auszahlung",
+    "bereich": "Zeiterfassung lohnexport",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "Die Maske prüft dieses Muster: ^\\d+:[0-5]\\d$",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "0:00 gehört zum Bereich zeiterfassung-lohnexport. Der Wert wird unter zeiterfassung-lohnexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "auszahlung gehört zum Bereich Zeiterfassung lohnexport. Der Wert wird unter Zeiterfassung lohnexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-lohnexport"
+        "Zeiterfassung lohnexport"
     ],
-    "pflegeort_text": "zeiterfassung-lohnexport",
+    "pflegeort_text": "Zeiterfassung lohnexport",
     "pflegeort_href": "\/app?page=zeiterfassung-lohnexport",
     "videos": []
 }

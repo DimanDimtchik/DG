@@ -1,20 +1,20 @@
 {
     "id": "registerkasse-tse-form-environment",
     "label": "Environment *",
-    "bereich": "registerkasse-tse-form",
+    "bereich": "Registerkasse tse form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Environment * belongs to registerkasse-tse-form. You enter or change the value at registerkasse-tse-form. The help entry describes the field as the form shows it.",
+    "zweck": "Environment * belongs to Registerkasse tse form. You enter or change the value at Registerkasse tse form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-tse-form",
+        "Registerkasse tse form",
         "Kasse",
         "Buchhaltung",
         "Einstellungen",
         "TSE-Zuordnung"
     ],
-    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_text": "Registerkasse tse form",
     "pflegeort_href": "\/app?page=registerkasse-tse-form",
     "videos": []
 }

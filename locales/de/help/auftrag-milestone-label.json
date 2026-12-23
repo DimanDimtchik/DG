@@ -1,16 +1,16 @@
 {
     "id": "auftrag-milestone-label",
     "label": "Bezeichnung",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 120.",
-    "zweck": "Bezeichnung gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Bezeichnung gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag"
+        "Auftrag"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

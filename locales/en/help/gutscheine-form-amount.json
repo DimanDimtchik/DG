@@ -1,21 +1,21 @@
 {
     "id": "gutscheine-form-amount",
     "label": "amount (€) *",
-    "bereich": "gutscheine-form",
+    "bereich": "Gutscheine form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "amount (€) * belongs to gutscheine-form. You enter or change the value at gutscheine-form. The help entry describes the field as the form shows it.",
+    "zweck": "amount (€) * belongs to Gutscheine form. You enter or change the value at Gutscheine form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "gutscheine-form",
+        "Gutscheine form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Bon-Journal",
         "UStVA"
     ],
-    "pflegeort_text": "gutscheine-form",
+    "pflegeort_text": "Gutscheine form",
     "pflegeort_href": "\/app?page=gutscheine-form",
     "videos": []
 }

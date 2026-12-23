@@ -1,18 +1,18 @@
 {
     "id": "auftrag-massstab",
     "label": "Maßstab",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Maßstab gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Maßstab gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Programm",
         "Zeitplan"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

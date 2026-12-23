@@ -13,7 +13,7 @@
         "Programm",
         "Rechtstexte",
         "Einstellungen",
-        "rezeptur-form"
+        "Rezeptur form"
     ],
     "pflegeort_text": "Einstellungen, Abteilungen",
     "pflegeort_href": "\/app?page=einstellungen&tab=abteilungen",

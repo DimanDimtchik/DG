@@ -10,8 +10,8 @@
     "abhaengigkeiten": [
         "Stempeluhr",
         "Programm",
-        "zeiterfassung-urlaub",
-        "zeiterfassung-abwesenheit"
+        "Zeiterfassung urlaub",
+        "Zeiterfassung abwesenheit"
     ],
     "pflegeort_text": "Stempeluhr",
     "pflegeort_href": "\/stempeluhr",

@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-fliesslinien-unit",
     "label": "Einheit",
-    "bereich": "rezeptur-fliesslinien",
+    "bereich": "Rezeptur fliesslinien",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 32.",
-    "zweck": "Einheit gehört zum Bereich rezeptur-fliesslinien. Der Wert wird unter rezeptur-fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Einheit gehört zum Bereich Rezeptur fliesslinien. Der Wert wird unter Rezeptur fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-fliesslinien",
+        "Rezeptur fliesslinien",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "rezeptur-maschinen"
+        "Rezeptur form",
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_text": "Rezeptur fliesslinien",
     "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
     "videos": []
 }

@@ -13,7 +13,7 @@
         "Kontakte",
         "Buchhaltung",
         "Einstellungen",
-        "bilder-edit"
+        "Bilder edit"
     ],
     "pflegeort_text": "Settings, Einbindung",
     "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",

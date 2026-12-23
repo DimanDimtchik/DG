@@ -1,18 +1,18 @@
 {
     "id": "artikel-leistungen-origin-country",
     "label": "Country of origin",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 2.",
-    "zweck": "Country of origin belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "zweck": "Country of origin belongs to Artikel. You enter or change the value at Artikel. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Programm",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

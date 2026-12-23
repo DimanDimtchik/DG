@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschinen-enabled",
     "label": "Use in costing",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Use in costing belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "zweck": "Use in costing belongs to Rezeptur maschinen. You enter or change the value at Rezeptur maschinen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Programm",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen",
         "Gutschein-Flyer"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

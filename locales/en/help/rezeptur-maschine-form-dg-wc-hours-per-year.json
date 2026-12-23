@@ -1,16 +1,16 @@
 {
     "id": "rezeptur-maschine-form-dg-wc-hours-per-year",
     "label": "Hours per year (operation)",
-    "bereich": "rezeptur-maschine-form",
+    "bereich": "Rezeptur maschine form",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form uses the field type number. min: 1. step: 1.",
-    "zweck": "Hours per year (operation) belongs to rezeptur-maschine-form. You enter or change the value at rezeptur-maschine-form. The help entry describes the field as the form shows it.",
+    "zweck": "Hours per year (operation) belongs to Rezeptur maschine form. You enter or change the value at Rezeptur maschine form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-maschine-form"
+        "Rezeptur maschine form"
     ],
-    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_text": "Rezeptur maschine form",
     "pflegeort_href": "\/app?page=rezeptur-maschine-form",
     "videos": []
 }

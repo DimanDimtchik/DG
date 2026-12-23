@@ -12,8 +12,8 @@
         "Kontakte",
         "Programm",
         "Buchhaltung",
-        "rezeptur-maschinen",
-        "zeiterfassung-monat"
+        "Rezeptur maschinen",
+        "Zeiterfassung monat"
     ],
     "pflegeort_text": "Settings, Zahlungsbedingungen & Mahnung",
     "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",

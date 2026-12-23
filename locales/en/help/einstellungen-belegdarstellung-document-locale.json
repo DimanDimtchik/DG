@@ -12,8 +12,8 @@
         "Kontakte",
         "Buchhaltung",
         "Programm",
-        "kontakte-form",
-        "buchhaltung-beleg-form"
+        "Kontakte form",
+        "Buchhaltung beleg form"
     ],
     "pflegeort_text": "Settings, Belegdarstellung",
     "pflegeort_href": "\/app?page=einstellungen&tab=belegdarstellung",

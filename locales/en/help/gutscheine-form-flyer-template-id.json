@@ -1,18 +1,18 @@
 {
     "id": "gutscheine-form-flyer-template-id",
     "label": "Flyer-Vorlage",
-    "bereich": "gutscheine-form",
+    "bereich": "Gutscheine form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Flyer-Vorlage belongs to gutscheine-form. You enter or change the value at gutscheine-form. The help entry describes the field as the form shows it.",
+    "zweck": "Flyer-Vorlage belongs to Gutscheine form. You enter or change the value at Gutscheine form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "gutscheine-form",
+        "Gutscheine form",
         "Programm",
         "Buchhaltung"
     ],
-    "pflegeort_text": "gutscheine-form",
+    "pflegeort_text": "Gutscheine form",
     "pflegeort_href": "\/app?page=gutscheine-form",
     "videos": []
 }

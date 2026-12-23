@@ -9,7 +9,7 @@
     "zweck": "— bitte wählen — gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "Kontakte",
-        "zeiterfassung-kiosk",
+        "Zeiterfassung kiosk",
         "Programm"
     ],
     "pflegeort_text": "Kontakte",

@@ -13,7 +13,7 @@
         "Kontakte",
         "Buchhaltung",
         "Offene Posten",
-        "kdv-kunde-form"
+        "Kdv kunde form"
     ],
     "pflegeort_text": "Belege",
     "pflegeort_href": "\/app?page=buchhaltung-belege",

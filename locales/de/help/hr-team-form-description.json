@@ -1,21 +1,21 @@
 {
     "id": "hr-team-form-description",
     "label": "Beschreibung",
-    "bereich": "hr-team-form",
+    "bereich": "Hr team form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Beschreibung gehört zum Bereich hr-team-form. Der Wert wird unter hr-team-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Beschreibung gehört zum Bereich Hr team form. Der Wert wird unter Hr team form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-team-form",
+        "Hr team form",
         "Kasse",
         "Programm",
         "Rechtstexte",
         "Buchhaltung",
         "Manuelle Buchungen"
     ],
-    "pflegeort_text": "hr-team-form",
+    "pflegeort_text": "Hr team form",
     "pflegeort_href": "\/app?page=hr-team-form",
     "videos": []
 }

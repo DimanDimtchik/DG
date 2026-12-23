@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-tse-form-is-active",
     "label": "Assignment active",
-    "bereich": "registerkasse-tse-form",
+    "bereich": "Registerkasse tse form",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Assignment active belongs to registerkasse-tse-form. You enter or change the value at registerkasse-tse-form. The help entry describes the field as the form shows it.",
+    "zweck": "Assignment active belongs to Registerkasse tse form. You enter or change the value at Registerkasse tse form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-tse-form",
+        "Registerkasse tse form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Akademie",
-        "rezeptur-form"
+        "Rezeptur form"
     ],
-    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_text": "Registerkasse tse form",
     "pflegeort_href": "\/app?page=registerkasse-tse-form",
     "videos": []
 }

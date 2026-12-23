@@ -1,18 +1,18 @@
 {
     "id": "registerkasse-kasse-form-register-type",
     "label": "Type",
-    "bereich": "registerkasse-kasse-form",
+    "bereich": "Registerkasse kasse form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Type belongs to registerkasse-kasse-form. You enter or change the value at registerkasse-kasse-form. The help entry describes the field as the form shows it.",
+    "zweck": "Type belongs to Registerkasse kasse form. You enter or change the value at Registerkasse kasse form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-kasse-form",
+        "Registerkasse kasse form",
         "Kasse",
         "Kassen"
     ],
-    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_text": "Registerkasse kasse form",
     "pflegeort_href": "\/app?page=registerkasse-kasse-form",
     "videos": []
 }

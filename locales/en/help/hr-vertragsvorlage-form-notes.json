@@ -1,21 +1,21 @@
 {
     "id": "hr-vertragsvorlage-form-notes",
     "label": "Internal note",
-    "bereich": "hr-vertragsvorlage-form",
+    "bereich": "Hr vertragsvorlage form",
     "feld": "Text area",
     "typ": "Long text",
     "muster": "",
     "validierung": "maxlength: 5000.",
-    "zweck": "Internal note belongs to hr-vertragsvorlage-form. You enter or change the value at hr-vertragsvorlage-form. The help entry describes the field as the form shows it.",
+    "zweck": "Internal note belongs to Hr vertragsvorlage form. You enter or change the value at Hr vertragsvorlage form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "hr-vertragsvorlage-form",
+        "Hr vertragsvorlage form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_text": "Hr vertragsvorlage form",
     "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
     "videos": []
 }

@@ -1,17 +1,17 @@
 {
     "id": "hr-team-form-assets-license-plate",
     "label": "license plate",
-    "bereich": "hr-team-form",
+    "bereich": "Hr team form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 32.",
-    "zweck": "license plate gehört zum Bereich hr-team-form. Der Wert wird unter hr-team-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "license plate gehört zum Bereich Hr team form. Der Wert wird unter Hr team form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-team-form",
+        "Hr team form",
         "Programm"
     ],
-    "pflegeort_text": "hr-team-form",
+    "pflegeort_text": "Hr team form",
     "pflegeort_href": "\/app?page=hr-team-form",
     "videos": []
 }

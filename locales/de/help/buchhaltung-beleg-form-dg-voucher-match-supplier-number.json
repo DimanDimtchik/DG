@@ -1,16 +1,16 @@
 {
     "id": "buchhaltung-beleg-form-dg-voucher-match-supplier-number",
     "label": "CRM-Lieferantennummer (optional, nur für Vorschlag)",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 50.",
-    "zweck": "CRM-Lieferantennummer (optional, nur für Vorschlag) gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "CRM-Lieferantennummer (optional, nur für Vorschlag) gehört zum Bereich Buchhaltung beleg form. Der Wert wird unter Buchhaltung beleg form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

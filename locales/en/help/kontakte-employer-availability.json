@@ -9,7 +9,7 @@
     "zweck": "Availability \/ opening hours belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "Kontakte",
-        "kontakte-form"
+        "Kontakte form"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

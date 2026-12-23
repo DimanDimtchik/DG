@@ -1,19 +1,19 @@
 {
     "id": "zeiterfassung-schichten-week",
     "label": "Woche (beliebiges Datum)",
-    "bereich": "zeiterfassung-schichten",
+    "bereich": "Zeiterfassung schichten",
     "feld": "Eingabe",
     "typ": "Datum",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
-    "zweck": "Woche (beliebiges Datum) gehört zum Bereich zeiterfassung-schichten. Der Wert wird unter zeiterfassung-schichten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Woche (beliebiges Datum) gehört zum Bereich Zeiterfassung schichten. Der Wert wird unter Zeiterfassung schichten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-schichten",
+        "Zeiterfassung schichten",
         "Programm",
-        "rezeptur-maschinen",
-        "zeiterfassung-arbeitsplan"
+        "Rezeptur maschinen",
+        "Zeiterfassung arbeitsplan"
     ],
-    "pflegeort_text": "zeiterfassung-schichten",
+    "pflegeort_text": "Zeiterfassung schichten",
     "pflegeort_href": "\/app?page=zeiterfassung-schichten",
     "videos": []
 }

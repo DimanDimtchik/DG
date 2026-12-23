@@ -1,17 +1,17 @@
 {
     "id": "registerkasse-meldung-form-remarks",
     "label": "Note (notice)",
-    "bereich": "registerkasse-meldung-form",
+    "bereich": "Registerkasse meldung form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 500.",
-    "zweck": "Note (notice) belongs to registerkasse-meldung-form. You enter or change the value at registerkasse-meldung-form. The help entry describes the field as the form shows it.",
+    "zweck": "Note (notice) belongs to Registerkasse meldung form. You enter or change the value at Registerkasse meldung form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-meldung-form",
+        "Registerkasse meldung form",
         "Kasse"
     ],
-    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_text": "Registerkasse meldung form",
     "pflegeort_href": "\/app?page=registerkasse-meldung-form",
     "videos": []
 }

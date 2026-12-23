@@ -1,20 +1,20 @@
 {
     "id": "registerkasse-tse-form-client-id",
     "label": "Kassen-Client-ID",
-    "bereich": "registerkasse-tse-form",
+    "bereich": "Registerkasse tse form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 36.",
-    "zweck": "Kassen-Client-ID gehört zum Bereich registerkasse-tse-form. Der Wert wird unter registerkasse-tse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Kassen-Client-ID gehört zum Bereich Registerkasse tse form. Der Wert wird unter Registerkasse tse form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-tse-form",
+        "Registerkasse tse form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_text": "Registerkasse tse form",
     "pflegeort_href": "\/app?page=registerkasse-tse-form",
     "videos": []
 }

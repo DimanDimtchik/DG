@@ -13,7 +13,7 @@
         "Dokumente",
         "Buchhaltung",
         "Gutschein-Flyer",
-        "zeiterfassung-lohnexport"
+        "Zeiterfassung lohnexport"
     ],
     "pflegeort_text": "Settings, Briefpapier",
     "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",

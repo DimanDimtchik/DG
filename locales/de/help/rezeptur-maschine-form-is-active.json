@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschine-form-is-active",
     "label": "In der Auswahl aktiv (für Rezepte nutzbar)",
-    "bereich": "rezeptur-maschine-form",
+    "bereich": "Rezeptur maschine form",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "In der Auswahl aktiv (für Rezepte nutzbar) gehört zum Bereich rezeptur-maschine-form. Der Wert wird unter rezeptur-maschine-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "In der Auswahl aktiv (für Rezepte nutzbar) gehört zum Bereich Rezeptur maschine form. Der Wert wird unter Rezeptur maschine form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-maschine-form",
+        "Rezeptur maschine form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Akademie",
-        "rezeptur-form"
+        "Rezeptur form"
     ],
-    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_text": "Rezeptur maschine form",
     "pflegeort_href": "\/app?page=rezeptur-maschine-form",
     "videos": []
 }

@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-kiosk-contact-id",
     "label": "Mitarbeiter",
-    "bereich": "zeiterfassung-kiosk",
+    "bereich": "Zeiterfassung kiosk",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Mitarbeiter gehört zum Bereich zeiterfassung-kiosk. Der Wert wird unter zeiterfassung-kiosk eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Mitarbeiter gehört zum Bereich Zeiterfassung kiosk. Der Wert wird unter Zeiterfassung kiosk eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-kiosk",
+        "Zeiterfassung kiosk",
         "Programm",
         "Kontakte",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "zeiterfassung-kiosk",
+    "pflegeort_text": "Zeiterfassung kiosk",
     "pflegeort_href": "\/app?page=zeiterfassung-kiosk",
     "videos": []
 }

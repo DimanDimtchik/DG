@@ -12,8 +12,8 @@
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form",
-        "gutscheine-form"
+        "Buchhaltung beleg form",
+        "Gutscheine form"
     ],
     "pflegeort_text": "Belege",
     "pflegeort_href": "\/app?page=buchhaltung-belege",

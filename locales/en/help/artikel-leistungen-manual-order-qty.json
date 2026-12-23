@@ -1,17 +1,17 @@
 {
     "id": "artikel-leistungen-manual-order-qty",
     "label": "Order quantity",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Order quantity belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "zweck": "Order quantity belongs to Artikel. You enter or change the value at Artikel. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

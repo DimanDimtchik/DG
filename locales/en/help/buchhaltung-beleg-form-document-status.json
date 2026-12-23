@@ -1,18 +1,18 @@
 {
     "id": "buchhaltung-beleg-form-document-status",
     "label": "Document status",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Document status belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "zweck": "Document status belongs to Buchhaltung beleg form. You enter or change the value at Buchhaltung beleg form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Buchhaltung",
         "Programm"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

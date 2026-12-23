@@ -1,20 +1,20 @@
 {
     "id": "dokumentenverfasser-form-info",
     "label": "Info block",
-    "bereich": "dokumentenverfasser-form",
+    "bereich": "Dokumentenverfasser form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 200.",
-    "zweck": "Info block belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "zweck": "Info block belongs to Dokumentenverfasser form. You enter or change the value at Dokumentenverfasser form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "dokumentenverfasser-form",
+        "Dokumentenverfasser form",
         "Kasse",
         "Kontakte",
         "Programm",
         "Dokumente"
     ],
-    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_text": "Dokumentenverfasser form",
     "pflegeort_href": "\/app?page=dokumentenverfasser-form",
     "videos": []
 }

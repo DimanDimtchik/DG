@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-kasse-form-name",
     "label": "Name *",
-    "bereich": "registerkasse-kasse-form",
+    "bereich": "Registerkasse kasse form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 255.",
-    "zweck": "Name * gehört zum Bereich registerkasse-kasse-form. Der Wert wird unter registerkasse-kasse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Name * gehört zum Bereich Registerkasse kasse form. Der Wert wird unter Registerkasse kasse form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-kasse-form",
+        "Registerkasse kasse form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_text": "Registerkasse kasse form",
     "pflegeort_href": "\/app?page=registerkasse-kasse-form",
     "videos": []
 }

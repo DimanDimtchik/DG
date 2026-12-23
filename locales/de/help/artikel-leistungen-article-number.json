@@ -1,21 +1,21 @@
 {
     "id": "artikel-leistungen-article-number",
     "label": "Artikelnummer *",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Artikelnummer * gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Artikelnummer * gehört zum Bereich Artikel. Der Wert wird unter Artikel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form",
-        "registerkasse-bon"
+        "Buchhaltung beleg form",
+        "Registerkasse bon"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

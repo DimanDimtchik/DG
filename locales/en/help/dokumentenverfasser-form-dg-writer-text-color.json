@@ -1,16 +1,16 @@
 {
     "id": "dokumentenverfasser-form-dg-writer-text-color",
     "label": "Textfarbe",
-    "bereich": "dokumentenverfasser-form",
+    "bereich": "Dokumentenverfasser form",
     "feld": "Input",
     "typ": "Color",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Textfarbe belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "zweck": "Textfarbe belongs to Dokumentenverfasser form. You enter or change the value at Dokumentenverfasser form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "dokumentenverfasser-form"
+        "Dokumentenverfasser form"
     ],
-    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_text": "Dokumentenverfasser form",
     "pflegeort_href": "\/app?page=dokumentenverfasser-form",
     "videos": []
 }

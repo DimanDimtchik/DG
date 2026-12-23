@@ -1,18 +1,18 @@
 {
     "id": "kdv-umfirmierung-confirm-dns",
     "label": "DNS-Warnung bestätigen (Domain hat ggf. bereits Records)",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "DNS-Warnung bestätigen (Domain hat ggf. bereits Records) gehört zum Bereich kdv-umfirmierung. Der Wert wird unter kdv-umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "DNS-Warnung bestätigen (Domain hat ggf. bereits Records) gehört zum Bereich Kdv umfirmierung. Der Wert wird unter Kdv umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Programm",
-        "kdv-provision"
+        "Kdv provision"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

@@ -1,17 +1,17 @@
 {
     "id": "auftrag-predecessor-step-id",
     "label": "Vorgänger",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Vorgänger gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Vorgänger gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Programm"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

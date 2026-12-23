@@ -1,21 +1,21 @@
 {
     "id": "website-formular-form-status",
     "label": "status",
-    "bereich": "website-formular-form",
+    "bereich": "Website formular form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "status belongs to website-formular-form. You enter or change the value at website-formular-form. The help entry describes the field as the form shows it.",
+    "zweck": "status belongs to Website formular form. You enter or change the value at Website formular form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "website-formular-form",
+        "Website formular form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "website-formular-form",
+    "pflegeort_text": "Website formular form",
     "pflegeort_href": "\/app?page=website-formular-form",
     "videos": []
 }

@@ -1,18 +1,18 @@
 {
     "id": "kdv-umfirmierung-contact-phone",
     "label": "Phone",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Input",
     "typ": "Phone",
     "muster": "",
     "validierung": "The form uses the field type tel.",
-    "zweck": "Phone belongs to kdv-umfirmierung. You enter or change the value at kdv-umfirmierung. The help entry describes the field as the form shows it.",
+    "zweck": "Phone belongs to Kdv umfirmierung. You enter or change the value at Kdv umfirmierung. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Programm",
-        "kdv-kunde-form"
+        "Kdv kunde form"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

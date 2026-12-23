@@ -12,8 +12,8 @@
         "Programm",
         "Buchhaltung",
         "UStVA",
-        "rezeptur-maschinen",
-        "zeiterfassung-lohnexport"
+        "Rezeptur maschinen",
+        "Zeiterfassung lohnexport"
     ],
     "pflegeort_text": "Lohnsteuer ELSTER",
     "pflegeort_href": "\/app?page=lohn-elster",

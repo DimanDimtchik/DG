@@ -1,18 +1,18 @@
 {
     "id": "auftrag-minutes",
     "label": "Minuten",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Eingabe",
     "typ": "Zahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 1440. Schritt: 1.",
-    "zweck": "Minuten gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Minuten gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Programm",
-        "zeiterfassung-konto"
+        "Zeiterfassung konto"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

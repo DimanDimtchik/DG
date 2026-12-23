@@ -1,21 +1,21 @@
 {
     "id": "kdv-umfirmierung-domain",
     "label": "Neue Domain *",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Neue Domain * gehört zum Bereich kdv-umfirmierung. Der Wert wird unter kdv-umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Neue Domain * gehört zum Bereich Kdv umfirmierung. Der Wert wird unter Kdv umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Programm",
         "Buchhaltung",
         "Support-Freigaben",
-        "kdv-rumpf-wj",
-        "kdv-kunde-form"
+        "Kdv rumpf wj",
+        "Kdv kunde form"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

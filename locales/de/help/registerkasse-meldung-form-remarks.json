@@ -1,17 +1,17 @@
 {
     "id": "registerkasse-meldung-form-remarks",
     "label": "Bemerkung (Meldung)",
-    "bereich": "registerkasse-meldung-form",
+    "bereich": "Registerkasse meldung form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 500.",
-    "zweck": "Bemerkung (Meldung) gehört zum Bereich registerkasse-meldung-form. Der Wert wird unter registerkasse-meldung-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Bemerkung (Meldung) gehört zum Bereich Registerkasse meldung form. Der Wert wird unter Registerkasse meldung form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-meldung-form",
+        "Registerkasse meldung form",
         "Kasse"
     ],
-    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_text": "Registerkasse meldung form",
     "pflegeort_href": "\/app?page=registerkasse-meldung-form",
     "videos": []
 }

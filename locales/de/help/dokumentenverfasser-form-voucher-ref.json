@@ -1,17 +1,17 @@
 {
     "id": "dokumentenverfasser-form-voucher-ref",
     "label": "Beleg-ID oder Belegnummer",
-    "bereich": "dokumentenverfasser-form",
+    "bereich": "Dokumentenverfasser form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Beleg-ID oder Belegnummer gehört zum Bereich dokumentenverfasser-form. Der Wert wird unter dokumentenverfasser-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Beleg-ID oder Belegnummer gehört zum Bereich Dokumentenverfasser form. Der Wert wird unter Dokumentenverfasser form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "dokumentenverfasser-form",
+        "Dokumentenverfasser form",
         "E-Mail-Postfächer"
     ],
-    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_text": "Dokumentenverfasser form",
     "pflegeort_href": "\/app?page=dokumentenverfasser-form",
     "videos": []
 }

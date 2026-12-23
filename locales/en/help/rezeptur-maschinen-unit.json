@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschinen-unit",
     "label": "Unit",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 50.",
-    "zweck": "Unit belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "zweck": "Unit belongs to Rezeptur maschinen. You enter or change the value at Rezeptur maschinen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "buchhaltung-beleg-form"
+        "Rezeptur form",
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

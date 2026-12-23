@@ -9,7 +9,7 @@
     "zweck": "Lock the file only; do not change the licence on the server belongs to SaaS-Kunden. You enter or change the value at SaaS-Kunden. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "SaaS-Kunden",
-        "kdv-kunde-form"
+        "Kdv kunde form"
     ],
     "pflegeort_text": "SaaS-Kunden",
     "pflegeort_href": "\/app?page=kdv-kunden",

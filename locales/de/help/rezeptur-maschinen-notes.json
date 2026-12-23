@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschinen-notes",
     "label": "Notiz",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Höchstlänge: 1000.",
-    "zweck": "Notiz gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Notiz gehört zum Bereich Rezeptur maschinen. Der Wert wird unter Rezeptur maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

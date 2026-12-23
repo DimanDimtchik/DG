@@ -1,21 +1,21 @@
 {
     "id": "buchhaltung-beleg-form-payment-term-tiers-days",
     "label": "Label",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form uses the field type number. min: 1. max: 365.",
-    "zweck": "Label belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "zweck": "Label belongs to Buchhaltung beleg form. You enter or change the value at Buchhaltung beleg form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Kontakte",
         "Programm",
         "Buchhaltung",
-        "rezeptur-maschinen",
-        "zeiterfassung-monat"
+        "Rezeptur maschinen",
+        "Zeiterfassung monat"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

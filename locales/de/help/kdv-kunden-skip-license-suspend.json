@@ -9,7 +9,7 @@
     "zweck": "Nur Akte sperren, Lizenz am Server nicht ändern gehört zum Bereich SaaS-Kunden. Der Wert wird unter SaaS-Kunden eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "SaaS-Kunden",
-        "kdv-kunde-form"
+        "Kdv kunde form"
     ],
     "pflegeort_text": "SaaS-Kunden",
     "pflegeort_href": "\/app?page=kdv-kunden",

@@ -1,16 +1,16 @@
 {
     "id": "kdv-umfirmierung-provision-now",
     "label": "Set up the successor instance now via KAS",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Set up the successor instance now via KAS belongs to kdv-umfirmierung. You enter or change the value at kdv-umfirmierung. The help entry describes the field as the form shows it.",
+    "zweck": "Set up the successor instance now via KAS belongs to Kdv umfirmierung. You enter or change the value at Kdv umfirmierung. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung"
+        "Kdv umfirmierung"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

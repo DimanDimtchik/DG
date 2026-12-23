@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-fliesslinien-work-center-id",
     "label": "— Machine",
-    "bereich": "rezeptur-fliesslinien",
+    "bereich": "Rezeptur fliesslinien",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "— Machine belongs to rezeptur-fliesslinien. You enter or change the value at rezeptur-fliesslinien. The help entry describes the field as the form shows it.",
+    "zweck": "— Machine belongs to Rezeptur fliesslinien. You enter or change the value at Rezeptur fliesslinien. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-fliesslinien",
+        "Rezeptur fliesslinien",
         "Programm",
-        "rezeptur-form",
-        "rezeptur-maschine-form",
-        "rezeptur-maschinen",
-        "auftrag"
+        "Rezeptur form",
+        "Rezeptur maschine form",
+        "Rezeptur maschinen",
+        "Auftrag"
     ],
-    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_text": "Rezeptur fliesslinien",
     "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
     "videos": []
 }

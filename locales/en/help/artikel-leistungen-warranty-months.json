@@ -1,19 +1,19 @@
 {
     "id": "artikel-leistungen-warranty-months",
     "label": "Duration (months)",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form uses the field type number. min: 0. max: 1200.",
-    "zweck": "Duration (months) belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "zweck": "Duration (months) belongs to Artikel. You enter or change the value at Artikel. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Programm",
-        "reklamation-form",
+        "Reklamation form",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

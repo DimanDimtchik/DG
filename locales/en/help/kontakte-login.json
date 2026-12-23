@@ -11,8 +11,8 @@
         "Kontakte",
         "Programm",
         "Einstellungen",
-        "zeiterfassung-kiosk",
-        "kontakte-form"
+        "Zeiterfassung kiosk",
+        "Kontakte form"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

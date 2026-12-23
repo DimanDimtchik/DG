@@ -1,18 +1,18 @@
 {
     "id": "registerkasse-meldung-form-manufacturer",
     "label": "Hersteller",
-    "bereich": "registerkasse-meldung-form",
+    "bereich": "Registerkasse meldung form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 120.",
-    "zweck": "Hersteller gehört zum Bereich registerkasse-meldung-form. Der Wert wird unter registerkasse-meldung-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Hersteller gehört zum Bereich Registerkasse meldung form. Der Wert wird unter Registerkasse meldung form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-meldung-form",
+        "Registerkasse meldung form",
         "Kasse",
         "Buchhaltung"
     ],
-    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_text": "Registerkasse meldung form",
     "pflegeort_href": "\/app?page=registerkasse-meldung-form",
     "videos": []
 }

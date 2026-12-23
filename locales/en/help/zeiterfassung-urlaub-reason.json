@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-urlaub-reason",
     "label": "Reason",
-    "bereich": "zeiterfassung-urlaub",
+    "bereich": "Zeiterfassung urlaub",
     "feld": "Text area",
     "typ": "Long text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 500.",
-    "zweck": "Reason belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "zweck": "Reason belongs to Zeiterfassung urlaub. You enter or change the value at Zeiterfassung urlaub. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-urlaub",
+        "Zeiterfassung urlaub",
         "Kontakte",
         "Programm",
         "Buchhaltung",
         "Lohnsteuer ELSTER",
-        "buchhaltung-anlagenbuch-form"
+        "Buchhaltung anlagenbuch form"
     ],
-    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_text": "Zeiterfassung urlaub",
     "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
     "videos": []
 }

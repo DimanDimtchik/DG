@@ -1,18 +1,18 @@
 {
     "id": "zeiterfassung-konto-minutes",
     "label": "Minuten abbauen",
-    "bereich": "zeiterfassung-konto",
+    "bereich": "Zeiterfassung konto",
     "feld": "Eingabe",
     "typ": "Zahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 6000. Schritt: 1.",
-    "zweck": "Minuten abbauen gehört zum Bereich zeiterfassung-konto. Der Wert wird unter zeiterfassung-konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Minuten abbauen gehört zum Bereich Zeiterfassung konto. Der Wert wird unter Zeiterfassung konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-konto",
+        "Zeiterfassung konto",
         "Programm",
-        "auftrag"
+        "Auftrag"
     ],
-    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_text": "Zeiterfassung konto",
     "pflegeort_href": "\/app?page=zeiterfassung-konto",
     "videos": []
 }

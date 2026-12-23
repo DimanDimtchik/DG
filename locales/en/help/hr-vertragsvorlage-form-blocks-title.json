@@ -1,21 +1,21 @@
 {
     "id": "hr-vertragsvorlage-form-blocks-title",
     "label": "title",
-    "bereich": "hr-vertragsvorlage-form",
+    "bereich": "Hr vertragsvorlage form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 255.",
-    "zweck": "title belongs to hr-vertragsvorlage-form. You enter or change the value at hr-vertragsvorlage-form. The help entry describes the field as the form shows it.",
+    "zweck": "title belongs to Hr vertragsvorlage form. You enter or change the value at Hr vertragsvorlage form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "hr-vertragsvorlage-form",
+        "Hr vertragsvorlage form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_text": "Hr vertragsvorlage form",
     "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
     "videos": []
 }

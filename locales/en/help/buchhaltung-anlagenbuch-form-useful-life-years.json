@@ -1,19 +1,19 @@
 {
     "id": "buchhaltung-anlagenbuch-form-useful-life-years",
     "label": "useful life (yeare) *",
-    "bereich": "buchhaltung-anlagenbuch-form",
+    "bereich": "Buchhaltung anlagenbuch form",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form marks the field as required. The form uses the field type number. min: 1. max: 100.",
-    "zweck": "useful life (yeare) * belongs to buchhaltung-anlagenbuch-form. You enter or change the value at buchhaltung-anlagenbuch-form. The help entry describes the field as the form shows it.",
+    "zweck": "useful life (yeare) * belongs to Buchhaltung anlagenbuch form. You enter or change the value at Buchhaltung anlagenbuch form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung anlagenbuch form",
         "Buchhaltung",
         "Anschaffungsrechner",
         "Einstellungen"
     ],
-    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_text": "Buchhaltung anlagenbuch form",
     "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
     "videos": []
 }

@@ -12,8 +12,8 @@
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "reklamation-form",
-        "rezeptur-form"
+        "Reklamation form",
+        "Rezeptur form"
     ],
     "pflegeort_text": "Lager",
     "pflegeort_href": "\/app?page=lager",

@@ -1,16 +1,16 @@
 {
     "id": "auftrag-milestone-label",
     "label": "Label",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 120.",
-    "zweck": "Label belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "zweck": "Label belongs to Auftrag. You enter or change the value at Auftrag. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "auftrag"
+        "Auftrag"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

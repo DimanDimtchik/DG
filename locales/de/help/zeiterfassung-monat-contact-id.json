@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-monat-contact-id",
     "label": "Mitarbeiter",
-    "bereich": "zeiterfassung-monat",
+    "bereich": "Zeiterfassung monat",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Mitarbeiter gehört zum Bereich zeiterfassung-monat. Der Wert wird unter zeiterfassung-monat eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Mitarbeiter gehört zum Bereich Zeiterfassung monat. Der Wert wird unter Zeiterfassung monat eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-monat",
+        "Zeiterfassung monat",
         "Programm",
         "Kontakte",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "zeiterfassung-monat",
+    "pflegeort_text": "Zeiterfassung monat",
     "pflegeort_href": "\/app?page=zeiterfassung-monat",
     "videos": []
 }

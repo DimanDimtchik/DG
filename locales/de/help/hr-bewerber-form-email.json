@@ -1,21 +1,21 @@
 {
     "id": "hr-bewerber-form-email",
     "label": "E-Mail *",
-    "bereich": "hr-bewerber-form",
+    "bereich": "Hr bewerber form",
     "feld": "Eingabe",
     "typ": "E-Mail",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp email. Höchstlänge: 191.",
-    "zweck": "E-Mail * gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "E-Mail * gehört zum Bereich Hr bewerber form. Der Wert wird unter Hr bewerber form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-bewerber-form",
+        "Hr bewerber form",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente",
         "Buchhaltung"
     ],
-    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_text": "Hr bewerber form",
     "pflegeort_href": "\/app?page=hr-bewerber-form",
     "videos": []
 }

@@ -1,16 +1,16 @@
 {
     "id": "videos-form-comment-text",
     "label": "Antwort als Instagram-Konto",
-    "bereich": "videos-form",
+    "bereich": "Videos form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Antwort als Instagram-Konto gehört zum Bereich videos-form. Der Wert wird unter videos-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Antwort als Instagram-Konto gehört zum Bereich Videos form. Der Wert wird unter Videos form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "videos-form"
+        "Videos form"
     ],
-    "pflegeort_text": "videos-form",
+    "pflegeort_text": "Videos form",
     "pflegeort_href": "\/app?page=videos-form",
     "videos": []
 }

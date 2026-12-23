@@ -1,20 +1,20 @@
 {
     "id": "registerkasse-bon-tax-rate",
     "label": "USt %",
-    "bereich": "registerkasse-bon",
+    "bereich": "Registerkasse bon",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "USt % gehört zum Bereich registerkasse-bon. Der Wert wird unter registerkasse-bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "USt % gehört zum Bereich Registerkasse bon. Der Wert wird unter Registerkasse bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-bon",
+        "Registerkasse bon",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_text": "Registerkasse bon",
     "pflegeort_href": "\/app?page=registerkasse-bon",
     "videos": []
 }

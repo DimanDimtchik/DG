@@ -1,18 +1,18 @@
 {
     "id": "zeiterfassung-abwesenheit-half-day",
     "label": "Half day (leave only, same from\/to)",
-    "bereich": "zeiterfassung-abwesenheit",
+    "bereich": "Zeiterfassung abwesenheit",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Half day (leave only, same from\/to) belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "zweck": "Half day (leave only, same from\/to) belongs to Zeiterfassung abwesenheit. You enter or change the value at Zeiterfassung abwesenheit. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-abwesenheit",
+        "Zeiterfassung abwesenheit",
         "Programm",
-        "zeiterfassung-urlaub"
+        "Zeiterfassung urlaub"
     ],
-    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_text": "Zeiterfassung abwesenheit",
     "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
     "videos": []
 }

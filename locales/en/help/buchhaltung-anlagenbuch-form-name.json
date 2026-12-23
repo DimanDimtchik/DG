@@ -1,21 +1,21 @@
 {
     "id": "buchhaltung-anlagenbuch-form-name",
     "label": "name *",
-    "bereich": "buchhaltung-anlagenbuch-form",
+    "bereich": "Buchhaltung anlagenbuch form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 255.",
-    "zweck": "name * belongs to buchhaltung-anlagenbuch-form. You enter or change the value at buchhaltung-anlagenbuch-form. The help entry describes the field as the form shows it.",
+    "zweck": "name * belongs to Buchhaltung anlagenbuch form. You enter or change the value at Buchhaltung anlagenbuch form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung anlagenbuch form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_text": "Buchhaltung anlagenbuch form",
     "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
     "videos": []
 }

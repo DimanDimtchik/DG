@@ -1,20 +1,20 @@
 {
     "id": "zeiterfassung-arbeitsplan-employee-id",
     "label": "Employees",
-    "bereich": "zeiterfassung-arbeitsplan",
+    "bereich": "Zeiterfassung arbeitsplan",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Employees belongs to zeiterfassung-arbeitsplan. You enter or change the value at zeiterfassung-arbeitsplan. The help entry describes the field as the form shows it.",
+    "zweck": "Employees belongs to Zeiterfassung arbeitsplan. You enter or change the value at Zeiterfassung arbeitsplan. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-arbeitsplan",
+        "Zeiterfassung arbeitsplan",
         "Kontakte",
         "Programm",
-        "terminkalender-form",
+        "Terminkalender form",
         "Einstellungen"
     ],
-    "pflegeort_text": "zeiterfassung-arbeitsplan",
+    "pflegeort_text": "Zeiterfassung arbeitsplan",
     "pflegeort_href": "\/app?page=zeiterfassung-arbeitsplan",
     "videos": []
 }

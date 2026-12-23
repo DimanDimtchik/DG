@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschinen-label",
     "label": "Name (optional)",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 191.",
-    "zweck": "Name (optional) belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "zweck": "Name (optional) belongs to Rezeptur maschinen. You enter or change the value at Rezeptur maschinen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente",
         "Buchhaltung"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

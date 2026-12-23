@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-konto-reason",
     "label": "Reason",
-    "bereich": "zeiterfassung-konto",
+    "bereich": "Zeiterfassung konto",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 500. minlength: 5.",
-    "zweck": "Reason belongs to zeiterfassung-konto. You enter or change the value at zeiterfassung-konto. The help entry describes the field as the form shows it.",
+    "zweck": "Reason belongs to Zeiterfassung konto. You enter or change the value at Zeiterfassung konto. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-konto",
+        "Zeiterfassung konto",
         "Kontakte",
         "Programm",
         "Buchhaltung",
         "Lohnsteuer ELSTER",
-        "buchhaltung-anlagenbuch-form"
+        "Buchhaltung anlagenbuch form"
     ],
-    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_text": "Zeiterfassung konto",
     "pflegeort_href": "\/app?page=zeiterfassung-konto",
     "videos": []
 }

@@ -12,8 +12,8 @@
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "zeiterfassung-rueckstellung",
-        "buchhaltung-anlagenbuch-form"
+        "Zeiterfassung rueckstellung",
+        "Buchhaltung anlagenbuch form"
     ],
     "pflegeort_text": "Manuelle Buchungen",
     "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",

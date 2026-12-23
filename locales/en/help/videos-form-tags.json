@@ -1,17 +1,17 @@
 {
     "id": "videos-form-tags",
     "label": "Tags (comma-separated, optional)",
-    "bereich": "videos-form",
+    "bereich": "Videos form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Tags (comma-separated, optional) belongs to videos-form. You enter or change the value at videos-form. The help entry describes the field as the form shows it.",
+    "zweck": "Tags (comma-separated, optional) belongs to Videos form. You enter or change the value at Videos form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "videos-form",
+        "Videos form",
         "Programm"
     ],
-    "pflegeort_text": "videos-form",
+    "pflegeort_text": "Videos form",
     "pflegeort_href": "\/app?page=videos-form",
     "videos": []
 }

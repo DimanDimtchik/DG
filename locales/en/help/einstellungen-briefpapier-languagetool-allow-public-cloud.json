@@ -1,12 +1,12 @@
 {
     "id": "einstellungen-briefpapier-languagetool-allow-public-cloud",
-    "label": "languagetool_allow_public_cloud",
+    "label": "languagetool allow public cloud",
     "bereich": "Briefpapier",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "languagetool_allow_public_cloud belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "zweck": "languagetool allow public cloud belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "Settings, Briefpapier",
         "Dokumente",

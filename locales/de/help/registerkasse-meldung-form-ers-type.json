@@ -1,18 +1,18 @@
 {
     "id": "registerkasse-meldung-form-ers-type",
     "label": "Systemtyp *",
-    "bereich": "registerkasse-meldung-form",
+    "bereich": "Registerkasse meldung form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Systemtyp * gehört zum Bereich registerkasse-meldung-form. Der Wert wird unter registerkasse-meldung-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Systemtyp * gehört zum Bereich Registerkasse meldung form. Der Wert wird unter Registerkasse meldung form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-meldung-form",
+        "Registerkasse meldung form",
         "Kasse",
         "Kassenmeldung"
     ],
-    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_text": "Registerkasse meldung form",
     "pflegeort_href": "\/app?page=registerkasse-meldung-form",
     "videos": []
 }

@@ -1,19 +1,19 @@
 {
     "id": "kdv-umfirmierung-stichtag",
     "label": "Stichtag *",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Eingabe",
     "typ": "Datum",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
-    "zweck": "Stichtag * gehört zum Bereich kdv-umfirmierung. Der Wert wird unter kdv-umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Stichtag * gehört zum Bereich Kdv umfirmierung. Der Wert wird unter Kdv umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Programm",
-        "zeiterfassung-rueckstellung",
-        "kdv-rumpf-wj"
+        "Zeiterfassung rueckstellung",
+        "Kdv rumpf wj"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

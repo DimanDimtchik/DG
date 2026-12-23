@@ -295,13 +295,17 @@ final class HelpFieldScanner
         if ($labels === null) {
             $labels = [];
             $registry = (string) file_get_contents(DG_ROOT . '/src/Menu/MenuRegistry.php');
-            if (preg_match_all("/'slug' => '([^']+)', 'label' => '([^']+)'/", $registry, $hits, PREG_SET_ORDER)) {
+            if (preg_match_all("/'slug'\\s*=>\\s*'([^']+)'[\\s\\S]{0,160}?'label'\\s*=>\\s*'([^']+)'/", $registry, $hits, PREG_SET_ORDER)) {
                 foreach ($hits as $hit) {
                     $labels[$hit[1]] = $hit[2];
                 }
             }
         }
-        $german = $labels[$page] ?? $page;
+        $german = $labels[$page] ?? '';
+        if ($german === '') {
+            $german = trim(str_replace('-', ' ', $page));
+            $german = $german !== '' ? mb_strtoupper(mb_substr($german, 0, 1)) . mb_substr($german, 1) : $page;
+        }
         if (class_exists('UiLocale')) {
             return UiLocale::menuLabel($page, $german);
         }
@@ -352,7 +356,7 @@ final class HelpFieldScanner
             foreach (self::expandName($name, $source, $file) as $expanded) {
                 $labelInfo = self::labelBefore($source, $start, $expanded['name']);
                 $aria = self::plainAttr($attrs, 'aria-label');
-                if ($aria !== '') {
+                if ($aria !== '' && self::usableLabel($aria)) {
                     $labelInfo = ['de' => $aria, 'key' => ''];
                 }
                 $fieldAttrs = $attrs;
@@ -738,8 +742,8 @@ final class HelpFieldScanner
                 $key = '';
             }
         }
-        if ($label === '' || str_contains($label, '<?') || str_contains($label, "\n") || strlen($label) > 80 || str_contains($label, '[')) {
-            $label = $name;
+        if ($label === '' || str_contains($label, '<?') || str_contains($label, "\n") || strlen($label) > 80 || str_contains($label, '[') || !self::usableLabel($label)) {
+            $label = self::readableName($name);
         }
         if (str_contains($label, '[') && preg_match_all('/\[([a-zA-Z0-9_]+)\]/', $name, $parts) && $parts[1] !== []) {
             $label = str_replace('_', ' ', (string) $parts[1][count($parts[1]) - 1]);
@@ -747,7 +751,43 @@ final class HelpFieldScanner
             $label = str_replace(['[', ']'], '', $label);
         }
 
+        if (!self::usableLabel($label)) {
+            $label = self::readableName($name);
+            $key = '';
+        }
+
         return ['de' => $label, 'key' => $key];
+    }
+
+    private static function usableLabel(string $label): bool
+    {
+        $label = trim($label);
+        if ($label === '' || preg_match('/\p{L}/u', $label) !== 1) {
+            return false;
+        }
+        if (preg_match('/^\([^)]+\)$/u', $label) === 1) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private static function readableName(string $name): string
+    {
+        $known = [
+            'dg-media-svg-color' => 'Farbe',
+            'dg-media-svg-color-text' => 'Farbwert',
+        ];
+        if (isset($known[$name])) {
+            return $known[$name];
+        }
+        $leaf = $name;
+        if (preg_match_all('/\[([a-zA-Z0-9_]+)\]/', $name, $parts) && $parts[1] !== []) {
+            $leaf = (string) $parts[1][count($parts[1]) - 1];
+        }
+        $leaf = trim(str_replace(['-', '_'], ' ', $leaf));
+
+        return $leaf !== '' ? $leaf : $name;
     }
 
     private static function entryId(string $page, string $href, string $name): string

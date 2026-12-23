@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-bon-article-number",
     "label": "Item number",
-    "bereich": "registerkasse-bon",
+    "bereich": "Registerkasse bon",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 64.",
-    "zweck": "Item number belongs to registerkasse-bon. You enter or change the value at registerkasse-bon. The help entry describes the field as the form shows it.",
+    "zweck": "Item number belongs to Registerkasse bon. You enter or change the value at Registerkasse bon. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-bon",
+        "Registerkasse bon",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Lager"
     ],
-    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_text": "Registerkasse bon",
     "pflegeort_href": "\/app?page=registerkasse-bon",
     "videos": []
 }

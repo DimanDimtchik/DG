@@ -1,19 +1,19 @@
 {
     "id": "kdv-rumpf-wj-org-id",
     "label": "Organization",
-    "bereich": "kdv-rumpf-wj",
+    "bereich": "Kdv rumpf wj",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Organization belongs to kdv-rumpf-wj. You enter or change the value at kdv-rumpf-wj. The help entry describes the field as the form shows it.",
+    "zweck": "Organization belongs to Kdv rumpf wj. You enter or change the value at Kdv rumpf wj. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "kdv-rumpf-wj",
+        "Kdv rumpf wj",
         "Programm",
-        "kdv-kunde-form",
+        "Kdv kunde form",
         "SaaS-Kunden"
     ],
-    "pflegeort_text": "kdv-rumpf-wj",
+    "pflegeort_text": "Kdv rumpf wj",
     "pflegeort_href": "\/app?page=kdv-rumpf-wj",
     "videos": []
 }

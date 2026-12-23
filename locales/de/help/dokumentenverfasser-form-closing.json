@@ -1,21 +1,21 @@
 {
     "id": "dokumentenverfasser-form-closing",
     "label": "Vorlage übernehmen …",
-    "bereich": "dokumentenverfasser-form",
+    "bereich": "Dokumentenverfasser form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Höchstlänge: 255.",
-    "zweck": "Vorlage übernehmen … gehört zum Bereich dokumentenverfasser-form. Der Wert wird unter dokumentenverfasser-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Vorlage übernehmen … gehört zum Bereich Dokumentenverfasser form. Der Wert wird unter Dokumentenverfasser form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "dokumentenverfasser-form",
+        "Dokumentenverfasser form",
         "Kasse",
         "Programm",
         "Dokumente",
         "Buchhaltung",
         "Kontenübersicht"
     ],
-    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_text": "Dokumentenverfasser form",
     "pflegeort_href": "\/app?page=dokumentenverfasser-form",
     "videos": []
 }

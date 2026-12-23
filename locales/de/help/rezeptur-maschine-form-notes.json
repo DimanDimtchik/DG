@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschine-form-notes",
     "label": "Notiz (optional)",
-    "bereich": "rezeptur-maschine-form",
+    "bereich": "Rezeptur maschine form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Höchstlänge: 1000.",
-    "zweck": "Notiz (optional) gehört zum Bereich rezeptur-maschine-form. Der Wert wird unter rezeptur-maschine-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Notiz (optional) gehört zum Bereich Rezeptur maschine form. Der Wert wird unter Rezeptur maschine form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-maschine-form",
+        "Rezeptur maschine form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_text": "Rezeptur maschine form",
     "pflegeort_href": "\/app?page=rezeptur-maschine-form",
     "videos": []
 }

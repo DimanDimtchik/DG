@@ -1,19 +1,19 @@
 {
     "id": "registerkasse-tse-form-tss-id",
     "label": "TSE ID (TSS)",
-    "bereich": "registerkasse-tse-form",
+    "bereich": "Registerkasse tse form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 36.",
-    "zweck": "TSE ID (TSS) belongs to registerkasse-tse-form. You enter or change the value at registerkasse-tse-form. The help entry describes the field as the form shows it.",
+    "zweck": "TSE ID (TSS) belongs to Registerkasse tse form. You enter or change the value at Registerkasse tse form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-tse-form",
+        "Registerkasse tse form",
         "Kasse",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_text": "Registerkasse tse form",
     "pflegeort_href": "\/app?page=registerkasse-tse-form",
     "videos": []
 }

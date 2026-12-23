@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-schicht-vorlagen-active",
     "label": "Aktiv",
-    "bereich": "zeiterfassung-schicht-vorlagen",
+    "bereich": "Zeiterfassung schicht vorlagen",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Aktiv gehört zum Bereich zeiterfassung-schicht-vorlagen. Der Wert wird unter zeiterfassung-schicht-vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Aktiv gehört zum Bereich Zeiterfassung schicht vorlagen. Der Wert wird unter Zeiterfassung schicht vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-schicht-vorlagen",
+        "Zeiterfassung schicht vorlagen",
         "Kasse",
         "Kontakte",
         "Programm",
         "Buchhaltung",
         "Gutschein-Flyer"
     ],
-    "pflegeort_text": "zeiterfassung-schicht-vorlagen",
+    "pflegeort_text": "Zeiterfassung schicht vorlagen",
     "pflegeort_href": "\/app?page=zeiterfassung-schicht-vorlagen",
     "videos": []
 }

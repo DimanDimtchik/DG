@@ -1,21 +1,21 @@
 {
     "id": "hr-team-form-sort-order",
     "label": "Reihenfolge",
-    "bereich": "hr-team-form",
+    "bereich": "Hr team form",
     "feld": "Eingabe",
     "typ": "Zahl",
     "muster": "",
     "validierung": "Die Maske verwendet den Feldtyp number.",
-    "zweck": "Reihenfolge gehört zum Bereich hr-team-form. Der Wert wird unter hr-team-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Reihenfolge gehört zum Bereich Hr team form. Der Wert wird unter Hr team form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-team-form",
+        "Hr team form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Buchhaltung",
-        "zeiterfassung-schicht-vorlagen"
+        "Zeiterfassung schicht vorlagen"
     ],
-    "pflegeort_text": "hr-team-form",
+    "pflegeort_text": "Hr team form",
     "pflegeort_href": "\/app?page=hr-team-form",
     "videos": []
 }

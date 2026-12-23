@@ -10,7 +10,7 @@
     "abhaengigkeiten": [
         "Zeiterfassung",
         "Programm",
-        "zeiterfassung-kiosk"
+        "Zeiterfassung kiosk"
     ],
     "pflegeort_text": "Zeiterfassung",
     "pflegeort_href": "\/app?page=zeiterfassung",

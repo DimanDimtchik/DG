@@ -1,19 +1,19 @@
 {
     "id": "artikel-leistungen-fixed-asset-useful-life-years",
     "label": "useful life (yeare)",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form uses the field type number. min: 1. max: 100.",
-    "zweck": "useful life (yeare) belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "zweck": "useful life (yeare) belongs to Artikel. You enter or change the value at Artikel. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Programm",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

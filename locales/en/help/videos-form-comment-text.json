@@ -1,16 +1,16 @@
 {
     "id": "videos-form-comment-text",
     "label": "Reply as Instagram account",
-    "bereich": "videos-form",
+    "bereich": "Videos form",
     "feld": "Text area",
     "typ": "Long text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Reply as Instagram account belongs to videos-form. You enter or change the value at videos-form. The help entry describes the field as the form shows it.",
+    "zweck": "Reply as Instagram account belongs to Videos form. You enter or change the value at Videos form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "videos-form"
+        "Videos form"
     ],
-    "pflegeort_text": "videos-form",
+    "pflegeort_text": "Videos form",
     "pflegeort_href": "\/app?page=videos-form",
     "videos": []
 }

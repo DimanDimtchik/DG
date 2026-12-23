@@ -11,9 +11,9 @@
         "Bons",
         "Kasse",
         "Programm",
-        "registerkasse-sitzung-schliessen",
+        "Registerkasse sitzung schliessen",
         "Bon-Journal",
-        "registerkasse-sitzung-oeffnen"
+        "Registerkasse sitzung oeffnen"
     ],
     "pflegeort_text": "Bons",
     "pflegeort_href": "\/app?page=registerkasse-bons",

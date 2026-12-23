@@ -1,17 +1,17 @@
 {
     "id": "rezeptur-form-actual-run-min",
     "label": "Ist Laufzeit (Min.)",
-    "bereich": "rezeptur-form",
+    "bereich": "Rezeptur form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Ist Laufzeit (Min.) gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Ist Laufzeit (Min.) gehört zum Bereich Rezeptur form. Der Wert wird unter Rezeptur form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-form",
+        "Rezeptur form",
         "Programm"
     ],
-    "pflegeort_text": "rezeptur-form",
+    "pflegeort_text": "Rezeptur form",
     "pflegeort_href": "\/app?page=rezeptur-form",
     "videos": []
 }

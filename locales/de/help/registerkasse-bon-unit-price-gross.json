@@ -1,20 +1,20 @@
 {
     "id": "registerkasse-bon-unit-price-gross",
     "label": "Einzelpreis brutto *",
-    "bereich": "registerkasse-bon",
+    "bereich": "Registerkasse bon",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Einzelpreis brutto * gehört zum Bereich registerkasse-bon. Der Wert wird unter registerkasse-bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Einzelpreis brutto * gehört zum Bereich Registerkasse bon. Der Wert wird unter Registerkasse bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-bon",
+        "Registerkasse bon",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_text": "Registerkasse bon",
     "pflegeort_href": "\/app?page=registerkasse-bon",
     "videos": []
 }
