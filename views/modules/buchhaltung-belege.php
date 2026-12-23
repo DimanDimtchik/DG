@@ -196,6 +196,13 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
                 required
               >
             </label>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'beleg_files[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
           </div>
           <p class="dg-field-hint">
             <?= OrderUiText::e('Erlaubt: PDF, JPG, PNG, WEBP, GIF, XML sowie ZIP (max. 40 Dateien je Upload, ZIP max. 100&nbsp;MB).') ?>
@@ -257,18 +264,46 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-belege';
+        $helpFieldTab = '';
+        $helpFieldName = 'contact_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= OrderUiText::e('Betrag von') ?></span>
         <input type="number" name="amount_min" step="0.01" min="0" value="<?= View::escape($amountMin) ?>" placeholder="0,00">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-belege';
+        $helpFieldTab = '';
+        $helpFieldName = 'amount_min';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= OrderUiText::e('Betrag bis') ?></span>
         <input type="number" name="amount_max" step="0.01" min="0" value="<?= View::escape($amountMax) ?>" placeholder="…">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-belege';
+        $helpFieldTab = '';
+        $helpFieldName = 'amount_max';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--wide">
         <span><?= OrderUiText::e('Suche') ?></span>
         <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="<?= OrderUiText::e('Lieferant, Rechnungsnr., Buchungstext, Konto …') ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-belege';
+        $helpFieldTab = '';
+        $helpFieldName = 's';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--checkbox dg-field--check">
         <span class="dg-visually-hidden"><?= OrderUiText::e('Nur Handlungsbedarf') ?></span>
         <label class="dg-checkbox">
@@ -276,6 +311,13 @@ $boardUrl = static function (array $overrides = []) use ($board, $period, $perPa
           <?= OrderUiText::e('Nur handlungsbedürftig') ?>
         </label>
       </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-belege';
+          $helpFieldTab = '';
+          $helpFieldName = 'actionable';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Filtern') ?></button>
         <?php if ($hasActiveFilters) : ?>

@@ -66,10 +66,24 @@ $accountLink = static fn (string $acc): string => $period->appendToUrl($baseUrl 
           <span><?= AccountingUiText::e('Suche') ?></span>
           <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="<?= AccountingUiText::e('Kontonummer oder Bezeichnung …') ?>">
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-kontenuebersicht';
+          $helpFieldTab = '';
+          $helpFieldName = 's';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field dg-field--checkbox dg-field--check">
           <span><?= AccountingUiText::e('Leere Konten') ?></span>
           <input type="checkbox" name="empty" value="1"<?= $showEmpty ? ' checked' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-kontenuebersicht';
+          $helpFieldTab = '';
+          $helpFieldName = 'empty';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       <?php endif; ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>

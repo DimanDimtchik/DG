@@ -42,12 +42,52 @@ $gapLabels = [
           <tr>
             <th><?= AccountingUiText::e('Zeile') ?></th>
             <th><?= AccountingUiText::e('Fehlt') ?></th>
-            <th><?= AccountingUiText::e('Belegnummer') ?></th>
-            <th><?= AccountingUiText::e('Datum') ?></th>
-            <th><?= AccountingUiText::e('Betrag') ?></th>
-            <th><?= AccountingUiText::e('Belegart') ?></th>
+            <th><?= AccountingUiText::e('Belegnummer') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'gap_row[][invoice_number]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
+            <th><?= AccountingUiText::e('Datum') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'gap_row[][voucher_date]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
+            <th><?= AccountingUiText::e('Betrag') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'gap_row[][gross_amount]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
+            <th><?= AccountingUiText::e('Belegart') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'gap_row[][voucher_type]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
             <th><?= AccountingUiText::e('Kontakt') ?></th>
-            <th><?= AccountingUiText::e('Aktion') ?></th>
+            <th><?= AccountingUiText::e('Aktion') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'gap_row[][action]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
           </tr>
         </thead>
         <tbody>

@@ -56,6 +56,13 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
         </select>
         <small class="dg-field-hint" id="dg-acq-area-hint"><?= View::escape((string) ($areaHints[$input['area'] ?? 'it'] ?? $areaHints['it'] ?? '')) ?></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'area';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Gerät / Preset') ?></span>
         <select name="preset" id="dg-acq-preset">
@@ -72,10 +79,24 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
         </select>
         <small class="dg-field-hint" id="dg-acq-preset-hint"></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'preset';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Netto (€)') ?></span>
         <input type="number" name="net" id="dg-acq-net" min="0" step="0.01" value="<?= View::escape((string) ($input['net'] ?? '1200')) ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'net';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('USt-Satz (%)') ?></span>
         <select name="vat_rate">
@@ -84,41 +105,104 @@ $models = is_array($result['models'] ?? null) ? $result['models'] : [];
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'vat_rate';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Nutzungsdauer (Jahre)') ?></span>
         <input type="number" name="useful_life_years" id="dg-acq-life" min="1" max="50" value="<?= View::escape((string) ($input['useful_life_years'] ?? '1')) ?>">
         <small class="dg-field-hint"><?= AccountingUiText::e('Gebäude bis 50 Jahre; IT typisch 1 Jahr.') ?></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'useful_life_years';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Nicht abziehbarer Anteil (0–1)') ?></span>
         <input type="number" name="non_deductible_share" min="0" max="1" step="0.05" value="<?= View::escape((string) ($input['non_deductible_share'] ?? '0')) ?>">
         <small class="dg-field-hint"><?= AccountingUiText::e('z. B. Privatanteil Pkw — keine 1%-Regelung.') ?></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'non_deductible_share';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Anzahlung Ratenkauf (€)') ?></span>
         <input type="number" name="down_payment" min="0" step="0.01" value="<?= View::escape((string) ($input['down_payment'] ?? '0')) ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'down_payment';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Laufzeit (Monate)') ?></span>
         <input type="number" name="term_months" min="1" max="120" value="<?= View::escape((string) ($input['term_months'] ?? '36')) ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'term_months';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Zins Ratenkauf p.a. (%)') ?></span>
         <input type="number" name="interest_pa" min="0" max="30" step="0.1" value="<?= View::escape((string) ($input['interest_pa'] ?? '6')) ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'interest_pa';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Leasingrate / Monat (€ brutto)') ?></span>
         <input type="number" name="lease_rate" min="0" step="0.01" value="<?= View::escape((string) ($input['lease_rate'] ?? '0')) ?>">
         <small class="dg-field-hint"><?= AccountingUiText::e('0 = Schätzwert aus Netto/Laufzeit.') ?></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'lease_rate';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Mietrate / Monat (€ brutto)') ?></span>
         <input type="number" name="rent_rate" min="0" step="0.01" value="<?= View::escape((string) ($input['rent_rate'] ?? '0')) ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'rent_rate';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Leasing-Restwert (€)') ?></span>
         <input type="number" name="residual" min="0" step="0.01" value="<?= View::escape((string) ($input['residual'] ?? '0')) ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anschaffungsrechner';
+        $helpFieldTab = '';
+        $helpFieldName = 'residual';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
     </div>
 
     <div class="dg-form-actions">

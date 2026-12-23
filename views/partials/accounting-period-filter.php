@@ -22,6 +22,13 @@ $month = $period->month;
       <?php endforeach; ?>
     </select>
   </label>
+    <?php
+    $helpFieldPage = ((trim((string) ($pageSlug ?? '')) !== '') ? trim((string) $pageSlug) : 'buchhaltung-auswertungen');
+    $helpFieldTab = '';
+    $helpFieldName = 'year';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
   <label class="dg-field">
     <span><?= AccountingUiText::e('Monat') ?></span>
     <select name="month">
@@ -31,6 +38,13 @@ $month = $period->month;
       <?php endfor; ?>
     </select>
   </label>
+    <?php
+    $helpFieldPage = ((trim((string) ($pageSlug ?? '')) !== '') ? trim((string) $pageSlug) : 'buchhaltung-auswertungen');
+    $helpFieldTab = '';
+    $helpFieldName = 'month';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
   <label class="dg-field">
     <span><?= AccountingUiText::e('Von') ?></span>
     <?= View::dateInputDe('date_from', $period->isFullYear() && $month === null ? '' : $period->dateFrom) ?>

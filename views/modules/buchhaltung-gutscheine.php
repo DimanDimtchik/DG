@@ -37,14 +37,35 @@ $formError = isset($formError) ? (string) $formError : '';
           <span><?= AccountingUiText::e('Code') ?></span>
           <input name="code" maxlength="64" value="<?= View::escape((string) ($giftForm['code'] ?? '')) ?>" placeholder="leer = automatisch (GS-…)">
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-gutscheine';
+          $helpFieldTab = '';
+          $helpFieldName = 'code';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Bezeichnung') ?></span>
           <input name="title" maxlength="191" value="<?= View::escape((string) ($giftForm['title'] ?? 'Geschenkgutschein')) ?>" required>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-gutscheine';
+          $helpFieldTab = '';
+          $helpFieldName = 'title';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Nennwert brutto €') ?></span>
           <input name="face_value_gross" inputmode="decimal" value="<?= View::escape((string) ($giftForm['face_value_gross'] ?? '')) ?>" placeholder="50,00" required>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-gutscheine';
+          $helpFieldTab = '';
+          $helpFieldName = 'face_value_gross';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Gültig bis') ?></span>
           <?= View::dateInputDe('valid_until', (string) ($giftForm['valid_until'] ?? '')) ?>
@@ -53,6 +74,13 @@ $formError = isset($formError) ? (string) $formError : '';
           <span><?= AccountingUiText::e('Notiz') ?></span>
           <input name="notes" maxlength="500" value="<?= View::escape((string) ($giftForm['notes'] ?? '')) ?>">
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-gutscheine';
+          $helpFieldTab = '';
+          $helpFieldName = 'notes';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       </div>
       <p class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Gutschein anlegen') ?></button>

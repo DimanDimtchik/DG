@@ -68,12 +68,26 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
           required
         >
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-belege';
+        $helpFieldTab = '';
+        $helpFieldName = 'voucher_table_file';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--checkbox">
         <label class="dg-checkbox">
           <input type="checkbox" name="treat_all_as_open" value="1"<?= $needsTreatAll ? ' checked' : '' ?>>
           Alle Zeilen als offen behandeln
         </label>
       </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-belege';
+          $helpFieldTab = '';
+          $helpFieldName = 'treat_all_as_open';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
     </div>
     <p class="dg-field-hint">
       Nur nötig, wenn der Export keine Status-Spalte hat. Bezahlt und storniert werden sonst ausgefiltert.
@@ -153,6 +167,13 @@ $openTotal = (int) ($attentionSummary['open_total'] ?? ($pflichtGapCount + $conf
                 required
               >
             </label>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'voucher_table_attachments[]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--secondary"><?= AccountingUiText::e('Anhänge zuordnen') ?></button>

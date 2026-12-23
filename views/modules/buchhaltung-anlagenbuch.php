@@ -136,6 +136,13 @@ $yearOptions = range($currentYear, $currentYear - 15);
             <?php endforeach; ?>
           </select>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-anlagenbuch';
+          $helpFieldTab = '';
+          $helpFieldName = 'afa_year';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button"><?= AccountingUiText::e('Vorschau laden') ?></button>
         </div>
@@ -237,6 +244,13 @@ $yearOptions = range($currentYear, $currentYear - 15);
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch';
+        $helpFieldTab = '';
+        $helpFieldName = 'status';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Anschaffungsjahr') ?></span>
         <select name="year">
@@ -246,6 +260,13 @@ $yearOptions = range($currentYear, $currentYear - 15);
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch';
+        $helpFieldTab = '';
+        $helpFieldName = 'year';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <button type="submit" class="dg-button"><?= AccountingUiText::e('Filtern') ?></button>
     </form>
 

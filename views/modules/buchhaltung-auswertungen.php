@@ -46,6 +46,13 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
           <option value="bilanz"<?= $type === 'bilanz' ? ' selected' : '' ?>><?= AccountingUiText::e('Bilanz') ?></option>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-auswertungen';
+        $helpFieldTab = '';
+        $helpFieldName = 'type';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>
       </div>

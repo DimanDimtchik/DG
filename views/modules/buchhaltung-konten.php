@@ -54,6 +54,13 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$chartOfAccountsConfig['sk
         >
         <small class="dg-field-hint"><?= (int) ($chartOfAccountsConfig['account_digits'] ?? 4) ?>-stellige Kontonummer</small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-konten';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-account-number';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
 
       <label class="dg-field dg-field--wide">
         <span><?= AccountingUiText::e('Kontonamen durchsuchen') ?></span>
@@ -66,6 +73,13 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$chartOfAccountsConfig['sk
         >
       <small class="dg-field-hint"><?= AccountingUiText::e('Nur direkt bebuchbare Konten — Buchungsbegriffe und DATEV-Namen (z.&nbsp;B. „Briefmarke“ → Porto). AfA, Vorsteuer und Verrechnungskonten erscheinen nicht.') ?></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-konten';
+        $helpFieldTab = '';
+        $helpFieldName = 'dg-account-search';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
 
       <div id="dg-account-search-results" class="dg-account-search-results" hidden></div>
       <p id="dg-account-status" class="dg-account-status" role="status" aria-live="polite" hidden></p>
@@ -99,6 +113,13 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$chartOfAccountsConfig['sk
               autocomplete="off"
               maxlength="80"
             >
+            <?php
+            $helpFieldPage = 'buchhaltung-konten';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-account-hint-search-input';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
             <button type="button" class="dg-btn dg-btn--secondary" id="dg-account-hint-search-add"><?= AccountingUiText::e('Hinzufügen') ?></button>
           </div>
           <div class="dg-account-search-terms__actions">

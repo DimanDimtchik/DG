@@ -66,7 +66,23 @@ foreach ($skipRows as $sr) {
             <th><?= AccountingUiText::e('Kontakt') ?></th>
             <th><?= AccountingUiText::e('Hinweis') ?></th>
             <?php if ($anyForce) : ?>
-              <th><?= AccountingUiText::e('Aktion') ?></th>
+              <th><?= AccountingUiText::e('Aktion') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-belege';
+                $helpFieldTab = '';
+                $helpFieldName = 'skip_row[][voucher_type]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              
+                <?php
+                $helpFieldPage = 'buchhaltung-belege';
+                $helpFieldTab = '';
+                $helpFieldName = 'skip_row[][action]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
             <?php endif; ?>
           </tr>
         </thead>

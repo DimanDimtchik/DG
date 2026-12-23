@@ -57,6 +57,13 @@ $csrf = Csrf::token();
         <span><?= AccountingUiText::e('SEPA-Kontoauszug (XML)') ?></span>
         <input type="file" name="camt_file" accept=".xml,text/xml,application/xml" required>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-bankabgleich';
+        $helpFieldTab = '';
+        $helpFieldName = 'camt_file';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Importieren &amp; abgleichen') ?></button>
     </form>
   </section>
@@ -69,6 +76,13 @@ $csrf = Csrf::token();
         <span><?= AccountingUiText::e('SWIFT MT940 Kontoauszug') ?></span>
         <input type="file" name="mt940_file" accept=".sta,.940,.txt,text/plain" required>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-bankabgleich';
+        $helpFieldTab = '';
+        $helpFieldName = 'mt940_file';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <button type="submit" class="dg-button"><?= AccountingUiText::e('Importieren &amp; abgleichen') ?></button>
     </form>
   </section>
@@ -145,7 +159,15 @@ $csrf = Csrf::token();
       <div class="dg-table-wrap">
         <table class="dg-table">
           <thead>
-            <tr><th><?= AccountingUiText::e('Datum') ?></th><th><?= AccountingUiText::e('Text') ?></th><th><?= AccountingUiText::e('Gegenseite') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th><th></th></tr>
+            <tr><th><?= AccountingUiText::e('Datum') ?></th><th><?= AccountingUiText::e('Text') ?></th><th><?= AccountingUiText::e('Gegenseite') ?></th><th class="dg-table__num"><?= AccountingUiText::e('Betrag') ?></th><th>
+              <?php
+              $helpFieldPage = 'buchhaltung-bankabgleich';
+              $helpFieldTab = '';
+              $helpFieldName = 'dg-bank-match-search';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th></tr>
           </thead>
           <tbody>
             <?php foreach ($open as $tx) : ?>

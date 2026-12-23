@@ -71,6 +71,13 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-belege';
+        $helpFieldTab = '';
+        $helpFieldName = 'import_review';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <?php if ($statusFilter === VoucherImportReviewService::STATUS_OPEN) : ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Lücken-Filter') ?></span>
@@ -87,6 +94,13 @@ $filterBase = '/app?page=buchhaltung-belege#dg-belege-import-review';
             <?php endforeach; ?>
           </select>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-belege';
+          $helpFieldTab = '';
+          $helpFieldName = 'import_gap';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       <?php endif; ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Filtern') ?></button>

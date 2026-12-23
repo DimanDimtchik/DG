@@ -102,6 +102,13 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-jahresabschluss';
+        $helpFieldTab = '';
+        $helpFieldName = 'year';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
     </div>
   </form>
 
@@ -112,6 +119,13 @@ $baseUrl = '/app?page=buchhaltung-jahresabschluss';
         <span class="dg-badge"><?= (int) $summary['done'] ?> / <?= (int) $summary['total'] ?> erfüllt</span>
       </h2>
       <ul>
+        <?php
+        $helpFieldPage = 'buchhaltung-jahresabschluss';
+        $helpFieldTab = '';
+        $helpFieldName = 'na_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <?php foreach ($checklist as $item) : ?>
           <?php
             $itemStatus = (string) ($item['status'] ?? '');

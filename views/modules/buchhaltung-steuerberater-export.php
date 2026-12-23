@@ -45,6 +45,13 @@ $base = '/app?page=buchhaltung-steuerberater-export&year=' . (int) $year;
         <?php endforeach; ?>
       </select>
     </label>
+      <?php
+      $helpFieldPage = 'buchhaltung-steuerberater-export';
+      $helpFieldTab = '';
+      $helpFieldName = 'year';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
   </form>
 
   <section class="dg-panel">

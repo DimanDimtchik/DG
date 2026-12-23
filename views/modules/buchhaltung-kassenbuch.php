@@ -111,14 +111,35 @@ $csrf = Csrf::token();
         <span><?= AccountingUiText::e('Soll-Bestand') ?></span>
         <input type="text" value="<?= View::escape($fmt((float) ($daySummary['expected'] ?? 0))) ?> €" readonly title="<?= AccountingUiText::e('Berechnet aus Kassenbuch — nicht änderbar') ?>">
       </label>
+      <?php
+      $helpFieldPage = 'buchhaltung-kassenbuch';
+      $helpFieldTab = '';
+      $helpFieldName = 'Berechnet aus Kassenbuch — nicht änderbar';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Gezählter Bestand') ?></span>
         <input type="number" name="counted_balance" step="0.01" min="0" required>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-kassenbuch';
+        $helpFieldTab = '';
+        $helpFieldName = 'counted_balance';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--wide">
         <span><?= AccountingUiText::e('Notiz') ?></span>
         <input type="text" name="closing_note" maxlength="500" placeholder="<?= AccountingUiText::e('Optional') ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-kassenbuch';
+        $helpFieldTab = '';
+        $helpFieldName = 'closing_note';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Tag abschließen') ?></button>
       </div>
