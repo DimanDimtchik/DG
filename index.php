@@ -12614,6 +12614,9 @@ switch ($path) {
                 header('Location: /app', true, 302);
                 exit;
             }
+            $hilfeSearch = trim((string) ($_GET['q'] ?? ''));
+            $hilfeCatalogEmpty = HelpCatalog::all() === [];
+            $hilfeEntries = HelpCatalog::search($hilfeSearch);
             $contentTemplate = 'modules/hilfe';
             $title = 'Hilfe';
             $currentPage = 'hilfe';
@@ -15125,6 +15128,9 @@ switch ($path) {
             exit;
         }
 
+        $hilfeSearch = $hilfeSearch ?? '';
+        $hilfeEntries = $hilfeEntries ?? [];
+        $hilfeCatalogEmpty = $hilfeCatalogEmpty ?? true;
         $contactSearch = $contactSearch ?? '';
         $contactRoleFilter = $contactRoleFilter ?? '';
         $contactPage = $contactPage ?? 1;
@@ -16116,6 +16122,9 @@ switch ($path) {
             'sidebarItems',
             'crmUsers',
             'contactList',
+            'hilfeSearch',
+            'hilfeEntries',
+            'hilfeCatalogEmpty',
             'contactSearch',
             'contactRoleFilter',
             'contactPage',
