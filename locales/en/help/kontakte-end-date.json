@@ -1,12 +1,12 @@
 {
     "id": "kontakte-end-date",
-    "label": "End",
+    "label": "End date",
     "bereich": "Kontakte",
     "feld": "Input",
     "typ": "Date",
     "muster": "",
-    "validierung": "The form uses the field type date.",
-    "zweck": "End belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "End date belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "Kontakte",
         "Programm",

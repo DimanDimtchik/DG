@@ -1,0 +1,21 @@
+{
+    "id": "website-kiosk-reason",
+    "label": "Grund",
+    "bereich": "Stempeluhr",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 500.",
+    "zweck": "Grund gehört zum Bereich Stempeluhr. Der Wert wird unter Stempeluhr eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

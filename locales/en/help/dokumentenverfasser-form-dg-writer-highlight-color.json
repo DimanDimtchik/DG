@@ -1,0 +1,16 @@
+{
+    "id": "dokumentenverfasser-form-dg-writer-highlight-color",
+    "label": "Highlight",
+    "bereich": "dokumentenverfasser-form",
+    "feld": "Input",
+    "typ": "Color",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Highlight belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "dokumentenverfasser-form"
+    ],
+    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_href": "\/app?page=dokumentenverfasser-form",
+    "videos": []
+}

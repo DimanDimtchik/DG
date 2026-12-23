@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-konten-dg-account-number",
+    "label": "accountnummer",
+    "bereich": "Konten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "The form checks this pattern: [0-9]*",
+    "validierung": "maxlength: 8.",
+    "zweck": "accountnummer belongs to Konten. You enter or change the value at Konten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Konten"
+    ],
+    "pflegeort_text": "Konten",
+    "pflegeort_href": "\/app?page=buchhaltung-konten",
+    "videos": []
+}

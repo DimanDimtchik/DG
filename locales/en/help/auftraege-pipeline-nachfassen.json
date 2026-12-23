@@ -1,0 +1,17 @@
+{
+    "id": "auftraege-pipeline-nachfassen",
+    "label": "Follow-up",
+    "bereich": "Vertrieb",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Follow-up belongs to Vertrieb. You enter or change the value at Vertrieb. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Vertrieb",
+        "Programm"
+    ],
+    "pflegeort_text": "Vertrieb",
+    "pflegeort_href": "\/app?page=auftraege-pipeline",
+    "videos": []
+}

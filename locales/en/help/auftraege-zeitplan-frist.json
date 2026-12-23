@@ -1,0 +1,18 @@
+{
+    "id": "auftraege-zeitplan-frist",
+    "label": "New",
+    "bereich": "Zeitplan",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "New belongs to Zeitplan. You enter or change the value at Zeitplan. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Zeitplan",
+        "Programm",
+        "auftrag"
+    ],
+    "pflegeort_text": "Zeitplan",
+    "pflegeort_href": "\/app?page=auftraege-zeitplan",
+    "videos": []
+}

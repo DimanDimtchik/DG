@@ -1,0 +1,16 @@
+{
+    "id": "website-import-freigabe-alle-w-hlen",
+    "label": "Select all",
+    "bereich": "Website-Import prüfen",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Select all belongs to Website-Import prüfen. You enter or change the value at Website-Import prüfen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Website-Import prüfen"
+    ],
+    "pflegeort_text": "Website-Import prüfen",
+    "pflegeort_href": "\/app?page=website-import-freigabe",
+    "videos": []
+}

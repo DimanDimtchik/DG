@@ -1,0 +1,21 @@
+{
+    "id": "dokumentenverfasser-form-subject",
+    "label": "Subject",
+    "bereich": "dokumentenverfasser-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 500.",
+    "zweck": "Subject belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "dokumentenverfasser-form",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Reklamation"
+    ],
+    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_href": "\/app?page=dokumentenverfasser-form",
+    "videos": []
+}

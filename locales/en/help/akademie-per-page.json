@@ -1,0 +1,21 @@
+{
+    "id": "akademie-per-page",
+    "label": "Show",
+    "bereich": "Akademie",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Show belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Reklamation",
+        "Bewerber"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

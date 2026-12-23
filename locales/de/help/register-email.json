@@ -1,0 +1,21 @@
+{
+    "id": "register-email",
+    "label": "E-Mail",
+    "bereich": "Registrierung",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp email.",
+    "zweck": "E-Mail gehört zum Bereich Registrierung. Der Wert wird unter Registrierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Registrierung",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Registrierung",
+    "pflegeort_href": "\/register",
+    "videos": []
+}

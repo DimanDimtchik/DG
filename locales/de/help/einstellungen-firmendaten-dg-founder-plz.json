@@ -1,0 +1,16 @@
+{
+    "id": "einstellungen-firmendaten-dg-founder-plz",
+    "label": "Finanzamt über Standort oder Suche ermitteln.",
+    "bereich": "Firmendaten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 5.",
+    "zweck": "Finanzamt über Standort oder Suche ermitteln. gehört zum Bereich Firmendaten. Der Wert wird unter Einstellungen, Firmendaten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Firmendaten"
+    ],
+    "pflegeort_text": "Einstellungen, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

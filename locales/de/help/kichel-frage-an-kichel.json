@@ -1,0 +1,16 @@
+{
+    "id": "kichel-frage-an-kichel",
+    "label": "Frage an Kichel",
+    "bereich": "Kichel",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Frage an Kichel gehört zum Bereich Kichel. Der Wert wird unter Kichel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kichel"
+    ],
+    "pflegeort_text": "Kichel",
+    "pflegeort_href": "\/app",
+    "videos": []
+}

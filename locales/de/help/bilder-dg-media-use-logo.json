@@ -1,0 +1,16 @@
+{
+    "id": "bilder-dg-media-use-logo",
+    "label": "dg-media-use-logo",
+    "bereich": "Media",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "dg-media-use-logo gehört zum Bereich Media. Der Wert wird unter Media eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Media"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

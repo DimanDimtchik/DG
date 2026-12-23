@@ -1,0 +1,21 @@
+{
+    "id": "website-design-text",
+    "label": "Text",
+    "bereich": "Design",
+    "feld": "Eingabe",
+    "typ": "Farbe",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Text gehört zum Bereich Design. Der Wert wird unter Design eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Design",
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Design",
+    "pflegeort_href": "\/app?page=website-design",
+    "videos": []
+}

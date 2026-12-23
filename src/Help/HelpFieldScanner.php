@@ -26,11 +26,16 @@ final class HelpFieldScanner
             $source = (string) file_get_contents($file);
             $place = self::placeForFile($file, $places);
             foreach (self::fieldsInSource($source, $file, $place) as $field) {
-                $key = $field['id'];
+                $key = (string) $field['id'];
                 if (isset($seen[$key])) {
-                    continue;
+                    $previous = $seen[$key];
+                    if (($previous['file'] ?? '') === $file && ($previous['name'] ?? '') === $field['name']) {
+                        continue;
+                    }
+                    $field['id'] = self::uniqueId($key, $file, $seen);
+                    $key = (string) $field['id'];
                 }
-                $seen[$key] = true;
+                $seen[$key] = $field;
                 $fields[] = $field;
             }
         }
@@ -76,6 +81,22 @@ final class HelpFieldScanner
     private static function viewFiles(): array
     {
         $files = [];
+        foreach ([
+            'views/login.php',
+            'views/register.php',
+            'views/forgot-password.php',
+            'views/reset-password.php',
+            'views/activate-account.php',
+            'views/mailbox-password-set.php',
+            'views/website-kiosk.php',
+            'views/website-kiosk-hr.php',
+            'views/website-kiosk-pin-set.php',
+        ] as $rel) {
+            $path = DG_ROOT . '/' . $rel;
+            if (is_file($path)) {
+                $files[] = $path;
+            }
+        }
         foreach (['views/modules', 'views/settings', 'views/partials'] as $rel) {
             $dir = DG_ROOT . '/' . $rel;
             if (!is_dir($dir)) {
@@ -113,13 +134,13 @@ final class HelpFieldScanner
             foreach ($tplMatches[1] as $i => $tplHit) {
                 $template = $tplHit[0];
                 $at = (int) $tplMatches[0][$i][1];
-                $before = substr($index, max(0, $at - 4000), min(4000, $at));
-                if (!preg_match_all("/(?:\\\$page === '([a-z0-9][a-z0-9_-]*)'|canAccess\\(\\\$user, '([a-z0-9][a-z0-9_-]*)'\\))/", $before, $pageHits)) {
+                $before = substr($index, 0, $at);
+                if (!preg_match_all("/(?:elseif|if)\\s*\\([\\s\\S]{0,220}?\\\$page === '([a-z0-9][a-z0-9_-]*)'/", $before, $pageHits)) {
                     continue;
                 }
-                $page = '';
-                foreach ($pageHits[1] as $j => $candidate) {
-                    $page = $candidate !== '' ? $candidate : (string) ($pageHits[2][$j] ?? '');
+                $page = (string) $pageHits[1][count($pageHits[1]) - 1];
+                if (str_contains($index, "\$page === '" . $template . "'")) {
+                    $page = $template;
                 }
                 if ($page === '') {
                     continue;
@@ -189,11 +210,38 @@ final class HelpFieldScanner
         }
 
         $base = basename($file, '.php');
-        if (str_starts_with($file, DG_ROOT . '/views/partials/')) {
+        $standalone = [
+            'login' => ['/login', 'Anmeldung'],
+            'register' => ['/register', 'Registrierung'],
+            'forgot-password' => ['/forgot-password', 'Passwort vergessen'],
+            'reset-password' => ['/reset-password', 'Passwort zurücksetzen'],
+            'activate-account' => ['/activate-account', 'Konto aktivieren'],
+            'mailbox-password-set' => ['/mailbox-password-set', 'Postfach-Passwort'],
+            'website-kiosk' => ['/stempeluhr', 'Stempeluhr'],
+            'website-kiosk-hr' => ['/stempeluhr', 'Stempeluhr'],
+            'website-kiosk-pin-set' => ['/stempeluhr/pin-setzen', 'Stempeluhr'],
+        ];
+        if (isset($standalone[$base]) && str_starts_with($file, DG_ROOT . '/views/') && !str_contains(substr($file, strlen(DG_ROOT . '/views/')), '/')) {
+            return [
+                'page' => $base,
+                'label' => $standalone[$base][1],
+                'href' => $standalone[$base][0],
+                'bereich' => $standalone[$base][1],
+            ];
+        }
+        if (str_starts_with($file, DG_ROOT . '/views/partials/') || str_starts_with($file, DG_ROOT . '/views/settings/partials/')) {
             $host = self::partialHost($base, $places);
             if ($host !== null) {
                 return $host;
             }
+        }
+        if ($base === 'kichel-widget') {
+            return [
+                'page' => 'kichel',
+                'label' => 'Kichel',
+                'href' => '/app',
+                'bereich' => 'Kichel',
+            ];
         }
 
         $page = $base;
@@ -279,25 +327,55 @@ final class HelpFieldScanner
             }
             $raw = substr($source, $start, $end - $start);
             $offset = $end;
+            if (self::insideTemplate($source, $start)) {
+                continue;
+            }
             $attrs = self::attributes($raw);
             $type = strtolower((string) ($attrs['type'] ?? ($tag === 'input' ? 'text' : $tag)));
-            if ($tag === 'input' && in_array($type, self::SKIP_TYPES, true)) {
+            if ($tag === 'input' && in_array($type, self::SKIP_TYPES, true) && !str_contains($raw, 'data-menu-icon-input')) {
+                continue;
+            }
+            if (self::hasHiddenAttribute($raw)) {
                 continue;
             }
             $name = trim((string) ($attrs['name'] ?? ''));
-            if ($name === '') {
+            if ($name === '' && $tag === 'input' && in_array($type, self::SKIP_TYPES, true)) {
                 continue;
             }
-            foreach (self::expandName($name, $source) as $expanded) {
+            if ($name === '') {
+                $name = trim((string) ($attrs['id'] ?? ''));
+            }
+            if ($name === '') {
+                $class = trim((string) ($attrs['class'] ?? ''));
+                $name = $class !== '' ? explode(' ', $class)[0] : self::visibleFallbackName($attrs, $source, $start, $type);
+            }
+            foreach (self::expandName($name, $source, $file) as $expanded) {
                 $labelInfo = self::labelBefore($source, $start, $expanded['name']);
+                $aria = self::plainAttr($attrs, 'aria-label');
+                if ($aria !== '') {
+                    $labelInfo = ['de' => $aria, 'key' => ''];
+                }
+                $fieldAttrs = $attrs;
+                if (str_starts_with($expanded['name'], 'property_values[') || $expanded['name'] === 'pf[]') {
+                    unset($fieldAttrs['required']);
+                }
+                $fieldType = trim((string) ($expanded['type'] ?? ''));
+                $fieldTag = $tag;
+                if ($fieldType === 'select') {
+                    $fieldTag = 'select';
+                } elseif ($fieldType === 'textarea') {
+                    $fieldTag = 'textarea';
+                } elseif ($fieldType !== '') {
+                    $fieldTag = 'input';
+                }
                 $fields[] = [
                     'id' => self::entryId($place['page'], $place['href'], $expanded['name']),
                     'name' => $expanded['name'],
-                    'tag' => $tag,
-                    'type' => $type,
-                    'attrs' => $attrs,
+                    'tag' => $fieldTag,
+                    'type' => $fieldType !== '' ? $fieldType : $type,
+                    'attrs' => $fieldAttrs,
                     'label_de' => $expanded['label'] !== '' ? $expanded['label'] : $labelInfo['de'],
-                    'label_key' => $labelInfo['key'],
+                    'label_key' => $expanded['label'] !== '' ? '' : $labelInfo['key'],
                     'place' => $place,
                     'file' => $file,
                 ];
@@ -364,32 +442,235 @@ final class HelpFieldScanner
     }
 
     /**
-     * @return list<array{name: string, label: string}>
+     * @return list<array{name: string, label: string, type?: string}>
      */
-    private static function expandName(string $name, string $source): array
+    private static function expandName(string $name, string $source, string $file): array
     {
         if (!str_contains($name, '<?')) {
             return [['name' => self::normalizeName($name), 'label' => '']];
         }
 
-        if (str_contains($source, 'socialFormKeys') && str_contains($name, '$fieldKey') && class_exists('ContactRepository')) {
-            $rows = [];
-            foreach (ContactRepository::socialFormKeys() as $key => $label) {
-                $rows[] = ['name' => (string) $key, 'label' => (string) $label];
-            }
-
-            return $rows;
+        $resolved = self::resolveDynamicName($name, $source, $file);
+        if ($resolved !== []) {
+            return $resolved;
         }
 
         $plain = preg_replace('/\[\s*<\?(?:php|=)?[\s\S]*?\?>\s*\]/', '[]', $name) ?? $name;
         $plain = preg_replace('/<\?(?:php|=)?[\s\S]*?\?>/', '', $plain) ?? $plain;
         $plain = self::normalizeName($plain);
         $plain = preg_replace("/\\[' \\+ [A-Za-z_][A-Za-z0-9_]* \\+ '\\]/", '[]', $plain) ?? $plain;
-        if ($plain === '' || $plain === '[]') {
+        if ($plain === '' || $plain === '[]' || preg_match('/^\[[a-z0-9_]+\]$/i', $plain) === 1) {
             return [];
         }
 
         return [['name' => $plain, 'label' => '']];
+    }
+
+    /**
+     * @return list<array{name: string, label: string, type?: string}>
+     */
+    private static function resolveDynamicName(string $name, string $source, string $file): array
+    {
+        $base = basename($file);
+        if (str_contains($name, '$fieldKey') && str_contains($source, 'socialFormKeys') && class_exists('ContactRepository')) {
+            return self::labeledRows(ContactRepository::socialFormKeys());
+        }
+        if ($base === 'employee-data-field-inputs.php' && str_contains($name, '$name') && class_exists('EmployeeData')) {
+            $rows = [];
+            foreach (EmployeeData::fields() as $key => $meta) {
+                $rows[] = [
+                    'name' => 'employee[' . $key . ']',
+                    'label' => (string) ($meta['label'] ?? $key),
+                    'type' => $key === 'payroll_payout_bank_index' ? 'select' : (string) ($meta['type'] ?? 'text'),
+                ];
+            }
+
+            return $rows;
+        }
+        if ($base === 'tab-crm-appearance.php' && str_contains($name, '$key') && class_exists('CrmThemeSettings')) {
+            return self::definitionRows(CrmThemeSettings::fieldDefinitions(), 'color');
+        }
+        if ($base === 'tab-calendar-appearance.php' && str_contains($name, '$key') && class_exists('CalendarAppearanceSettings')) {
+            return self::definitionRows(CalendarAppearanceSettings::fieldDefinitions(), 'color');
+        }
+        if (str_contains($name, 'footer_social_') && class_exists('EmailLayoutSettings')) {
+            $rows = [];
+            foreach (EmailLayoutSettings::socialNetworkLabels() as $key => $label) {
+                $rows[] = ['name' => 'footer_social_' . $key, 'label' => (string) $label];
+            }
+
+            return $rows;
+        }
+        if ($base === 'tab-calendar-articles.php' && str_contains($name, '$filterName')) {
+            return [['name' => 'pf[]', 'label' => 'Merkmalsfilter']];
+        }
+        if ($base === 'tab-calendar-articles.php' && str_contains($name, '$fieldName')) {
+            $suffix = str_ends_with(trim($name), '[]') || str_contains($name, '$fieldName) ?>[]') ? '[]' : '';
+
+            return [[
+                'name' => 'property_values[]' . $suffix,
+                'label' => $suffix === '[]' ? 'Merkmalswert, Mehrfachauswahl' : 'Merkmalswert',
+                'type' => 'text',
+            ]];
+        }
+        if (str_contains($name, '$prefix') && preg_match('/\[([a-z0-9_]+)\]\s*$/i', $name, $hit)) {
+            return [['name' => 'notification_templates[][' . $hit[1] . ']', 'label' => '']];
+        }
+        if (str_contains($name, '$namePrefix') && preg_match('/\[([a-z0-9_]+)\]\s*$/i', $name, $hit)) {
+            return [['name' => 'items[][children][][icon_style][' . $hit[1] . ']', 'label' => '']];
+        }
+        if ($base === 'website-menu-icon-field.php' && str_contains($name, '$name')) {
+            return [
+                ['name' => 'items[][icon]', 'label' => 'Icon'],
+                ['name' => 'items[][children][][icon]', 'label' => 'Icon im Untermenü'],
+            ];
+        }
+        if (preg_match('/([A-Za-z_][A-Za-z0-9_]*)::([A-Z][A-Z0-9_]*)/', $name, $hit) && class_exists($hit[1])) {
+            $constant = $hit[1] . '::' . $hit[2];
+            if (defined($constant) && is_string(constant($constant)) && constant($constant) !== '') {
+                return [['name' => (string) constant($constant), 'label' => '']];
+            }
+        }
+        if (preg_match('/^<\?=\s*(?:View::escape\()?\$([A-Za-z_][A-Za-z0-9_]*)\)?\s*\?>$/', trim($name), $hit)) {
+            $literals = self::literalsForVariable($source, $hit[1]);
+            if ($literals !== []) {
+                $rows = [];
+                foreach ($literals as $literal) {
+                    $rows[] = ['name' => $literal, 'label' => ''];
+                }
+
+                return $rows;
+            }
+        }
+
+        return [];
+    }
+
+    /**
+     * @param array<string, string> $labels
+     * @return list<array{name: string, label: string}>
+     */
+    private static function labeledRows(array $labels): array
+    {
+        $rows = [];
+        foreach ($labels as $key => $label) {
+            $rows[] = ['name' => (string) $key, 'label' => (string) $label];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $definitions
+     * @return list<array{name: string, label: string, type: string}>
+     */
+    private static function definitionRows(array $definitions, string $type): array
+    {
+        $rows = [];
+        foreach ($definitions as $key => $meta) {
+            $rows[] = [
+                'name' => (string) $key,
+                'label' => (string) ($meta['label'] ?? $key),
+                'type' => $type,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function literalsForVariable(string $source, string $variable): array
+    {
+        $found = [];
+        $pattern = '/\$' . preg_quote($variable, '/') . '\s*=\s*([^;]+);/';
+        if (!preg_match_all($pattern, $source, $hits)) {
+            return [];
+        }
+        foreach ($hits[1] as $expression) {
+            if (preg_match_all("/'([a-zA-Z0-9_]+)'/", (string) $expression, $literals)) {
+                foreach ($literals[1] as $literal) {
+                    $found[$literal] = true;
+                }
+            }
+        }
+
+        return array_keys($found);
+    }
+
+    /**
+     * @param array<string, string> $attrs
+     */
+    private static function visibleFallbackName(array $attrs, string $source, int $start, string $type): string
+    {
+        foreach (['aria-label', 'placeholder', 'title'] as $key) {
+            $value = self::plainAttr($attrs, $key);
+            if ($value !== '') {
+                return $value;
+            }
+        }
+        $label = self::labelBefore($source, $start, '');
+        if ($label['de'] !== '' && $label['de'] !== $type && !str_contains($label['de'], '<?')) {
+            return $label['de'];
+        }
+
+        return $type;
+    }
+
+    /**
+     * @param array<string, string> $attrs
+     */
+    private static function plainAttr(array $attrs, string $key): string
+    {
+        $raw = trim((string) ($attrs[$key] ?? ''));
+        if (preg_match("/UiLocale::text\\(\\s*'[^']+'\\s*,\\s*'((?:\\\\'|[^'])*)'/", $raw, $hit)) {
+            return stripcslashes($hit[1]);
+        }
+        if (preg_match("/[A-Za-z]+UiText::(?:e|shown)\\(\\s*'((?:\\\\'|[^'])*)'/", $raw, $hit)) {
+            return stripcslashes($hit[1]);
+        }
+        $value = preg_replace('/<\?(?:php|=)?[\s\S]*?\?>/', '', $raw) ?? $raw;
+        $value = trim(html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        if ($value === '' || str_contains($value, '$')) {
+            return '';
+        }
+
+        return $value;
+    }
+
+    private static function insideTemplate(string $source, int $start): bool
+    {
+        $before = substr($source, 0, $start);
+        $open = strripos($before, '<template');
+        $close = strripos($before, '</template>');
+
+        return $open !== false && ($close === false || $open > $close);
+    }
+
+    private static function hasHiddenAttribute(string $raw): bool
+    {
+        $plain = preg_replace('/<\?(?:php|=)?[\s\S]*?\?>/', '', $raw) ?? $raw;
+        $plain = preg_replace('/"[^"]*"|\'[^\']*\'/', '', $plain) ?? $plain;
+
+        return preg_match('/\shidden(?:\s|=|\/|>|$)/i', $plain) === 1;
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $seen
+     */
+    private static function uniqueId(string $base, string $file, array $seen): string
+    {
+        $suffix = strtolower(basename($file, '.php'));
+        $suffix = preg_replace('/[^a-z0-9]+/', '-', $suffix) ?? $suffix;
+        $candidate = trim($base . '-' . $suffix, '-');
+        $n = 2;
+        while (isset($seen[$candidate])) {
+            $candidate = trim($base . '-' . $suffix . '-' . $n, '-');
+            $n++;
+        }
+
+        return $candidate;
     }
 
     private static function normalizeName(string $name): string

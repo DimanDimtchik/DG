@@ -1,0 +1,19 @@
+{
+    "id": "kdv-kunden-block-reason",
+    "label": "Sperrgrund *",
+    "bereich": "SaaS-Kunden",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Sperrgrund * gehört zum Bereich SaaS-Kunden. Der Wert wird unter SaaS-Kunden eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "kdv-kunde-form",
+        "Übersicht"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

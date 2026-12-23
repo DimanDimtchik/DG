@@ -1,0 +1,17 @@
+{
+    "id": "kontakte-employee-daily-work-minutes",
+    "label": "Target working time per day (minutes)",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number.",
+    "zweck": "Target working time per day (minutes) belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

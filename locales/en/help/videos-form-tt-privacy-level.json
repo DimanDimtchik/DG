@@ -1,0 +1,16 @@
+{
+    "id": "videos-form-tt-privacy-level",
+    "label": "Visibility",
+    "bereich": "videos-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Visibility belongs to videos-form. You enter or change the value at videos-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "videos-form"
+    ],
+    "pflegeort_text": "videos-form",
+    "pflegeort_href": "\/app?page=videos-form",
+    "videos": []
+}

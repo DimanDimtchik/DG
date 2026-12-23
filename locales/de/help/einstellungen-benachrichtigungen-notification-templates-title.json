@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-benachrichtigungen-notification-templates-title",
+    "label": "Überschrift in der E-Mail",
+    "bereich": "Benachrichtigungen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Überschrift in der E-Mail gehört zum Bereich Benachrichtigungen. Der Wert wird unter Einstellungen, Benachrichtigungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Benachrichtigungen",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Einstellungen, Benachrichtigungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=benachrichtigungen",
+    "videos": []
+}

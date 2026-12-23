@@ -1,0 +1,18 @@
+{
+    "id": "auftraege-zeitplan-frist",
+    "label": "Neue",
+    "bereich": "Zeitplan",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Neue gehört zum Bereich Zeitplan. Der Wert wird unter Zeitplan eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Zeitplan",
+        "Programm",
+        "auftrag"
+    ],
+    "pflegeort_text": "Zeitplan",
+    "pflegeort_href": "\/app?page=auftraege-zeitplan",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "kdv-kunden-valid-to",
+    "label": "Gültig bis (optional)",
+    "bereich": "SaaS-Kunden",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "Gültig bis (optional) gehört zum Bereich SaaS-Kunden. Der Wert wird unter SaaS-Kunden eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "Einstellungen",
+        "kdv-kunde-form",
+        "kontakte-detail",
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

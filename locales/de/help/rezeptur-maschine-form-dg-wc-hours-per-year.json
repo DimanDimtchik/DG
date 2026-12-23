@@ -1,0 +1,16 @@
+{
+    "id": "rezeptur-maschine-form-dg-wc-hours-per-year",
+    "label": "Stunden pro Jahr (Betrieb)",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Schritt: 1.",
+    "zweck": "Stunden pro Jahr (Betrieb) gehört zum Bereich rezeptur-maschine-form. Der Wert wird unter rezeptur-maschine-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

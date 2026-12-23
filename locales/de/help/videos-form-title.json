@@ -1,0 +1,21 @@
+{
+    "id": "videos-form-title",
+    "label": "Titel *",
+    "bereich": "videos-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 100.",
+    "zweck": "Titel * gehört zum Bereich videos-form. Der Wert wird unter videos-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "videos-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "videos-form",
+    "pflegeort_href": "\/app?page=videos-form",
+    "videos": []
+}

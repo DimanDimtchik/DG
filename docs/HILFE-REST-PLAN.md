@@ -121,7 +121,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 
 KH2 legt noch keine Feldeinträge an. Die Liste darf leer sein und sagt dann, dass noch keine Einträge da sind.
 
-KH4 nimmt jedes sichtbare Feld der CRM-Masken auf. Label, Typ und Prüfung kommen aus der Maske. Fehlt eine Prüfung, steht das im Eintrag. Der Pflegeort ist die Seite, auf der das Feld steht.
+KH4 nimmt jedes sichtbare Feld der CRM-Masken auf, auch Felder, deren Name erst im Code entsteht. Label, Typ und Prüfung kommen aus der Maske. Fehlt eine Prüfung, steht das im Eintrag. Der Pflegeort ist die Seite, auf der das Feld steht.
 
 ---
 

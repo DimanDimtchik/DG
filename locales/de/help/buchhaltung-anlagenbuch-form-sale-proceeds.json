@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-anlagenbuch-form-sale-proceeds",
+    "label": "Verkaufserlös netto (€)",
+    "bereich": "buchhaltung-anlagenbuch-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Verkaufserlös netto (€) gehört zum Bereich buchhaltung-anlagenbuch-form. Der Wert wird unter buchhaltung-anlagenbuch-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
+    "videos": []
+}

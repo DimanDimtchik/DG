@@ -1,0 +1,16 @@
+{
+    "id": "bilder-dg-media-use-favicon",
+    "label": "dg-media-use-favicon",
+    "bereich": "Media",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "dg-media-use-favicon belongs to Media. You enter or change the value at Media. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Media"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

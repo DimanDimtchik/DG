@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-bankabgleich-dg-bank-match-search",
+    "label": "Offenen document suchen",
+    "bereich": "Bankabgleich",
+    "feld": "Input",
+    "typ": "Search",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Offenen document suchen belongs to Bankabgleich. You enter or change the value at Bankabgleich. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Bankabgleich"
+    ],
+    "pflegeort_text": "Bankabgleich",
+    "pflegeort_href": "\/app?page=buchhaltung-bankabgleich",
+    "videos": []
+}

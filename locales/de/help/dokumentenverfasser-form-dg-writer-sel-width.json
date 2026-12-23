@@ -1,0 +1,16 @@
+{
+    "id": "dokumentenverfasser-form-dg-writer-sel-width",
+    "label": "Bildbreite",
+    "bereich": "dokumentenverfasser-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bildbreite gehört zum Bereich dokumentenverfasser-form. Der Wert wird unter dokumentenverfasser-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "dokumentenverfasser-form"
+    ],
+    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_href": "\/app?page=dokumentenverfasser-form",
+    "videos": []
+}

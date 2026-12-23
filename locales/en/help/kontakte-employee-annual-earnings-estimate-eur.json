@@ -1,0 +1,17 @@
+{
+    "id": "kontakte-employee-annual-earnings-estimate-eur",
+    "label": "Annual pay estimate midi (€)",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number.",
+    "zweck": "Annual pay estimate midi (€) belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

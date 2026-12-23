@@ -1,0 +1,16 @@
+{
+    "id": "post-dg-post-voucher-search",
+    "label": "Choose a contact first…",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Input",
+    "typ": "Search",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Choose a contact first… belongs to E-Mail-Postfächer. You enter or change the value at E-Mail-Postfächer. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}

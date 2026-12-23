@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-bankabgleich-dg-bank-match-search",
+    "label": "Offenen Beleg suchen",
+    "bereich": "Bankabgleich",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Offenen Beleg suchen gehört zum Bereich Bankabgleich. Der Wert wird unter Bankabgleich eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Bankabgleich"
+    ],
+    "pflegeort_text": "Bankabgleich",
+    "pflegeort_href": "\/app?page=buchhaltung-bankabgleich",
+    "videos": []
+}

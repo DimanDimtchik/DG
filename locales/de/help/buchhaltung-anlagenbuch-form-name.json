@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-anlagenbuch-form-name",
+    "label": "Bezeichnung *",
+    "bereich": "buchhaltung-anlagenbuch-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 255.",
+    "zweck": "Bezeichnung * gehört zum Bereich buchhaltung-anlagenbuch-form. Der Wert wird unter buchhaltung-anlagenbuch-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-anlagenbuch-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
+    "videos": []
+}

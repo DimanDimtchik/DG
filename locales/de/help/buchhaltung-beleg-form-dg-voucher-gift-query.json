@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-beleg-form-dg-voucher-gift-query",
+    "label": "Gutschein \/ Bezeichnung",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Gutschein \/ Bezeichnung gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

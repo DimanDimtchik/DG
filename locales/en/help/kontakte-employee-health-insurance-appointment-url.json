@@ -1,0 +1,17 @@
+{
+    "id": "kontakte-employee-health-insurance-appointment-url",
+    "label": "Health insurer appointment (URL)",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Address",
+    "muster": "",
+    "validierung": "The form uses the field type url.",
+    "zweck": "Health insurer appointment (URL) belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

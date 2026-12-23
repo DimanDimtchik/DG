@@ -1,0 +1,16 @@
+{
+    "id": "kontakte-employee-controlling-md-rationale",
+    "label": "Reason managing director \/ social security review",
+    "bereich": "Kontakte",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Reason managing director \/ social security review belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

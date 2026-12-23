@@ -1,0 +1,17 @@
+{
+    "id": "website-menu-items-children-icon-style-badge",
+    "label": "Badge (optional)",
+    "bereich": "Menü",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 24.",
+    "zweck": "Badge (optional) belongs to Menü. You enter or change the value at Menü. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Menü",
+        "Programm"
+    ],
+    "pflegeort_text": "Menü",
+    "pflegeort_href": "\/app?page=website-menu",
+    "videos": []
+}

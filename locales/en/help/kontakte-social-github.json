@@ -1,12 +1,12 @@
 {
     "id": "kontakte-social-github",
-    "label": "Profiles on social networks (the website is under Communication).",
+    "label": "GitHub",
     "bereich": "Kontakte",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Profiles on social networks (the website is under Communication). belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "zweck": "GitHub belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "Kontakte"
     ],

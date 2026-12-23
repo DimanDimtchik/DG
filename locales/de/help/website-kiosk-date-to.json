@@ -1,0 +1,21 @@
+{
+    "id": "website-kiosk-date-to",
+    "label": "Bis",
+    "bereich": "Stempeluhr",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Bis gehört zum Bereich Stempeluhr. Der Wert wird unter Stempeluhr eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

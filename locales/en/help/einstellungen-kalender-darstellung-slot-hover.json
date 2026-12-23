@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-kalender-darstellung-slot-hover",
+    "label": "Termin-Slot Hover",
+    "bereich": "Kalender Design",
+    "feld": "Input",
+    "typ": "Color",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Termin-Slot Hover belongs to Kalender Design. You enter or change the value at Settings, Kalender Design. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Kalender Design",
+        "Programm"
+    ],
+    "pflegeort_text": "Settings, Kalender Design",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-darstellung",
+    "videos": []
+}

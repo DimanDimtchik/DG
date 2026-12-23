@@ -1,0 +1,19 @@
+{
+    "id": "dokumentenverfasser-form-greeting",
+    "label": "Vorlage übernehmen …",
+    "bereich": "dokumentenverfasser-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 255.",
+    "zweck": "Vorlage übernehmen … gehört zum Bereich dokumentenverfasser-form. Der Wert wird unter dokumentenverfasser-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "dokumentenverfasser-form",
+        "Programm",
+        "Dokumente",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_href": "\/app?page=dokumentenverfasser-form",
+    "videos": []
+}

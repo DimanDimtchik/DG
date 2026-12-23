@@ -1,12 +1,12 @@
 {
     "id": "kontakte-end-date",
-    "label": "Ende",
+    "label": "Beendigung zum",
     "bereich": "Kontakte",
     "feld": "Eingabe",
     "typ": "Datum",
     "muster": "",
-    "validierung": "Die Maske verwendet den Feldtyp date.",
-    "zweck": "Ende gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Beendigung zum gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "Kontakte",
         "Programm",

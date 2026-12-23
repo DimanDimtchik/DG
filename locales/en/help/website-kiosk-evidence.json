@@ -1,0 +1,17 @@
+{
+    "id": "website-kiosk-evidence",
+    "label": "Proof (optional) — photo\/scan\/PDF",
+    "bereich": "Stempeluhr",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Proof (optional) — photo\/scan\/PDF belongs to Stempeluhr. You enter or change the value at Stempeluhr. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Programm"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

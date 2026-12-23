@@ -1,0 +1,19 @@
+{
+    "id": "kdv-kunden-contract-start",
+    "label": "Contract start",
+    "bereich": "SaaS-Kunden",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Contract start belongs to SaaS-Kunden. You enter or change the value at SaaS-Kunden. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Kontakte",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

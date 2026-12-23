@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-konten-dg-account-search",
+    "label": "Kontonamen durchsuchen",
+    "bereich": "Konten",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kontonamen durchsuchen gehört zum Bereich Konten. Der Wert wird unter Konten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Konten"
+    ],
+    "pflegeort_text": "Konten",
+    "pflegeort_href": "\/app?page=buchhaltung-konten",
+    "videos": []
+}

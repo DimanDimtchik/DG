@@ -1,0 +1,21 @@
+{
+    "id": "videos-form-description",
+    "label": "Beschreibung",
+    "bereich": "videos-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Beschreibung gehört zum Bereich videos-form. Der Wert wird unter videos-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "videos-form",
+        "Kasse",
+        "Programm",
+        "Rechtstexte",
+        "Buchhaltung",
+        "Manuelle Buchungen"
+    ],
+    "pflegeort_text": "videos-form",
+    "pflegeort_href": "\/app?page=videos-form",
+    "videos": []
+}

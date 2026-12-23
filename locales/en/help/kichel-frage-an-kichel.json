@@ -1,0 +1,16 @@
+{
+    "id": "kichel-frage-an-kichel",
+    "label": "Question for Kichel",
+    "bereich": "Kichel",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Question for Kichel belongs to Kichel. You enter or change the value at Kichel. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kichel"
+    ],
+    "pflegeort_text": "Kichel",
+    "pflegeort_href": "\/app",
+    "videos": []
+}

@@ -1,0 +1,19 @@
+{
+    "id": "kdv-kunden-firm-slot-status",
+    "label": "Slot status",
+    "bereich": "SaaS-Kunden",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Slot status belongs to SaaS-Kunden. You enter or change the value at SaaS-Kunden. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "kdv-rumpf-wj",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

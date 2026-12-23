@@ -65,6 +65,42 @@ ok(is_array($company) && ($company['pflegeort_href'] ?? '') === '/app?page=einst
 ok(count(HelpCatalog::all('de')) === count($fields), 'Die Hilfsliste zeigt jedes gefundene Feld');
 ok(count(HelpCatalog::search('USt-IdNr.', 'de')) >= 2, 'Die Suche findet die Umsatzsteuerfelder unter den übrigen Feldern');
 
+$must = [
+    'kontakte-employee-tax-id' => 'Steuerliche Identifikationsnummer',
+    'einstellungen-crm-darstellung-menu-bg' => 'Menü & Seitenleiste (Hintergrund)',
+    'einstellungen-kalender-darstellung-primary-color' => 'Primärfarbe (Buttons)',
+    'einstellungen-benachrichtigungen-footer-social-facebook' => 'Facebook',
+    'artikel-leistungen-property-values' => 'Merkmalswert',
+    'artikel-leistungen-pf' => 'Merkmalsfilter',
+    'login-username' => '',
+    'buchhaltung-konten-dg-account-number' => '',
+    'website-menu-items-icon' => 'Icon',
+    'website-menu-items-children-icon-style-visibility' => '',
+    'buchhaltung-beleg-form-gift-lines-amount' => 'Betrag brutto',
+    'artikel-leistungen-standard-import-conflict' => 'Wahl',
+    'kichel-frage-an-kichel' => 'Frage an Kichel',
+    'buchhaltung-anlagenbuch-status' => '',
+];
+foreach ($must as $id => $label) {
+    $entry = HelpCatalog::find($id, 'de');
+    ok(is_array($entry), 'Katalog enthält ' . $id);
+    if ($label !== '') {
+        ok(($entry['label'] ?? '') === $label, $id . ' trägt das Label der Maske');
+    }
+}
+$taxId = HelpCatalog::find('kontakte-employee-tax-id', 'de');
+ok(is_array($taxId) && ($taxId['feld'] ?? '') === 'Eingabe' && ($taxId['typ'] ?? '') === 'Text', 'Steuerliche Identifikationsnummer ist ein Textfeld');
+$gender = HelpCatalog::find('kontakte-employee-gender', 'de');
+ok(is_array($gender) && ($gender['feld'] ?? '') === 'Auswahl', 'Geschlecht ist eine Auswahl');
+$property = HelpCatalog::find('artikel-leistungen-property-values', 'de');
+ok(is_array($property) && ($property['typ'] ?? '') === 'Text', 'Merkmalswert bleibt ein allgemeines Feld');
+$auftragEnde = HelpCatalog::find('auftrag-end-date', 'de');
+$personalEnde = HelpCatalog::find('kontakte-end-date', 'de');
+ok(is_array($auftragEnde) && ($auftragEnde['pflegeort_href'] ?? '') === '/app?page=auftrag', 'Auftragsfeld Ende zeigt auf den Auftrag');
+ok(is_array($personalEnde), 'Personalvorgang behält das eigene Feld Beendigung zum');
+$social = HelpCatalog::find('einstellungen-benachrichtigungen-footer-social', 'de');
+ok($social === null, 'Social-Media-Felder stehen einzeln im Katalog');
+
 UiLocale::use('en');
 $english = HelpCatalog::find('kontakte-vat-id', 'en');
 ok(is_array($english) && ($english['label'] ?? '') === 'VAT ID', 'Englische Oberfläche zeigt das Kontaktfeld als VAT ID');

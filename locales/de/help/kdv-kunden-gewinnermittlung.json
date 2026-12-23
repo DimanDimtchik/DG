@@ -1,0 +1,21 @@
+{
+    "id": "kdv-kunden-gewinnermittlung",
+    "label": "Gewinnermittlung",
+    "bereich": "SaaS-Kunden",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Gewinnermittlung gehört zum Bereich SaaS-Kunden. Der Wert wird unter SaaS-Kunden eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "Einstellungen",
+        "kdv-rumpf-wj",
+        "kdv-kunde-form",
+        "Jahresabschluss"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

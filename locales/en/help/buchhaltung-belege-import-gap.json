@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-belege-import-gap",
+    "label": "Lücken-Filter",
+    "bereich": "Belege",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Lücken-Filter belongs to Belege. You enter or change the value at Belege. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

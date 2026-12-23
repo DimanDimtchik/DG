@@ -1,0 +1,19 @@
+{
+    "id": "buchhaltung-anlagenbuch-form-useful-life-years",
+    "label": "Nutzungsdauer (Jahre) *",
+    "bereich": "buchhaltung-anlagenbuch-form",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 100.",
+    "zweck": "Nutzungsdauer (Jahre) * gehört zum Bereich buchhaltung-anlagenbuch-form. Der Wert wird unter buchhaltung-anlagenbuch-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung",
+        "Anschaffungsrechner",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
+    "videos": []
+}

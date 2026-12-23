@@ -1,0 +1,17 @@
+{
+    "id": "dokumentenverfasser-form-contact-ref",
+    "label": "Contact ID or email",
+    "bereich": "dokumentenverfasser-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Contact ID or email belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "dokumentenverfasser-form",
+        "E-Mail-Postfächer"
+    ],
+    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_href": "\/app?page=dokumentenverfasser-form",
+    "videos": []
+}

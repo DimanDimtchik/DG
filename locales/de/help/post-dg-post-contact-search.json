@@ -1,0 +1,16 @@
+{
+    "id": "post-dg-post-contact-search",
+    "label": "An (Kontakt oder manuell)",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "An (Kontakt oder manuell) gehört zum Bereich E-Mail-Postfächer. Der Wert wird unter E-Mail-Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}
