@@ -1,0 +1,8 @@
+{
+    "id": "vorankuendigung-feldhilfe",
+    "datum": "2026-12-23",
+    "titel": "Notes after sign-in and help on the field",
+    "text": "After sign-in, unread notes appear. Anyone who missed several updates sees every missing note. The oldest comes first.\n\nThe fields on the forms show the Help button. It opens the entry for that field. The short hint under the field stays.",
+    "ziel_text": "Open help",
+    "ziel_href": "/app?page=hilfe"
+}
