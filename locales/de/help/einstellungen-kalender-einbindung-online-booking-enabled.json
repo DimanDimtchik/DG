@@ -14,5 +14,10 @@
     ],
     "pflegeort_text": "Einstellungen, Einbindung",
     "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
-    "videos": []
+    "videos": [
+        {
+            "slug": "terminkalender-online-stellen",
+            "titel": "Terminkalender — Online stellen"
+        }
+    ]
 }

@@ -7,7 +7,7 @@
 > Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
 > **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · Hilfe für Kundenkonten.
 
-Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken. Als Nächstes **KH5**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
+Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken · **KH5 ✅** Akademie-Links. Als Nächstes **KH6**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
 
 ---
 
@@ -114,7 +114,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | KH2 | Katalog lesen, Liste, Suche | `src/Help/HelpCatalog.php`, `src/autoload.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh2-selftest.php` | Selftest + Guard | [x] |
 | KH3 | Detailansicht mit allen Angaben aus dem Fachziel | `src/Help/HelpCatalog.php`, `views/modules/hilfe-detail.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh3-selftest.php` | Selftest + Guard | [x] |
 | KH4 | Ein Eintrag je sichtbarem Feld der CRM-Masken, Prüfung aus der Maske | `src/Help/HelpFieldScanner.php`, `src/autoload.php`, `bin/hilfe-katalog-bauen.php`, `locales/de/help/*.json`, `locales/en/help/*.json`, `bin/hilfe-kh4-selftest.php` | Selftest vergleicht Scanner und Katalog | [x] |
-| KH5 | Akademie-Links an den Einträgen, nur vorhandene Clips | `locales/de/help/*.json`, `locales/en/help/*.json`, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [ ] |
+| KH5 | Akademie-Links an den Einträgen, nur vorhandene Clips | `locales/de/help/*.json`, `locales/en/help/*.json`, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [x] |
 | KH6 | Browser auf Dev: Menü, Suche, Liste, Detail, Pflegeort | keine Produktänderung, außer ein Befund aus der Probe | Probe auf `ganz-om.de` | [ ] |
 
 **Chat-Prompt:** `Nur Mini-ID KH1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`

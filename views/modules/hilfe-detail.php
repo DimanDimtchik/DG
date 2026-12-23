@@ -92,9 +92,22 @@ $hilfeShown = static function (string $value, string $emptyKey, string $emptyGer
                   $hilfeVideoTitle = trim((string) ($hilfeVideo['titel'] ?? ''));
                   $hilfeVideoSlug = trim((string) ($hilfeVideo['slug'] ?? ''));
                   $hilfeVideoShown = $hilfeVideoTitle !== '' ? $hilfeVideoTitle : $hilfeVideoSlug;
+                  $hilfeVideoHref = trim((string) ($hilfeVideo['href'] ?? ''));
+                  $hilfeVideoUser = ($user ?? null) instanceof User ? $user : null;
+                  $hilfeVideoLinked = $hilfeVideoHref !== '' && (
+                      $hilfeVideoUser === null
+                          ? str_starts_with($hilfeVideoHref, '/app?page=akademie&')
+                          : HelpCatalog::videoHrefAllowed($hilfeVideoHref, $hilfeVideoUser)
+                  );
                 ?>
                 <?php if ($hilfeVideoShown !== '') : ?>
-                  <li><?= View::escape($hilfeVideoShown) ?></li>
+                  <li>
+                    <?php if ($hilfeVideoLinked) : ?>
+                      <a class="dg-button dg-button--small" href="<?= View::escape($hilfeVideoHref) ?>"><?= View::escape($hilfeVideoShown) ?></a>
+                    <?php else : ?>
+                      <?= View::escape($hilfeVideoShown) ?>
+                    <?php endif; ?>
+                  </li>
                 <?php endif; ?>
               <?php endforeach; ?>
             </ul>

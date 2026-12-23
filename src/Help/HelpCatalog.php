@@ -9,9 +9,27 @@ final class HelpCatalog
 {
     private static ?string $root = null;
 
+    /** @var array<string, array{playable: bool, href: string}>|null */
+    private static ?array $videoProbe = null;
+
+    /** @var array<string, array{playable: bool, href: string}>|null */
+    private static ?array $videoIndex = null;
+
     public static function setRoot(?string $root): void
     {
         self::$root = $root !== null && $root !== '' ? rtrim(str_replace('\\', '/', $root), '/') : null;
+        self::$videoIndex = null;
+    }
+
+    /**
+     * Nur für den Selftest: Abspielbarkeit und Link je Clip setzen.
+     *
+     * @param array<string, array{playable?: bool, href?: string}>|null $probe
+     */
+    public static function setVideoProbe(?array $probe): void
+    {
+        self::$videoProbe = $probe;
+        self::$videoIndex = null;
     }
 
     public static function catalogRoot(): string
@@ -88,11 +106,30 @@ final class HelpCatalog
 
         foreach (self::all($locale) as $entry) {
             if ((string) ($entry['id'] ?? '') === $id) {
+                $videos = is_array($entry['videos'] ?? null) ? $entry['videos'] : [];
+                $entry['videos'] = self::resolveVideos($videos);
+
                 return $entry;
             }
         }
 
         return null;
+    }
+
+    /**
+     * Link nur, wenn der Clip auf dieser Instanz eine Datei hat und die Akademie erreichbar ist.
+     */
+    public static function videoHrefAllowed(string $href, ?User $user): bool
+    {
+        $href = trim($href);
+        if ($href === '' || !str_starts_with($href, '/app?page=akademie&')) {
+            return false;
+        }
+        if (!$user instanceof User) {
+            return false;
+        }
+
+        return class_exists('MenuRegistry') && MenuRegistry::canAccess($user, 'akademie');
     }
 
     /**
@@ -219,9 +256,16 @@ final class HelpCatalog
                 if ($slug === '' && $title === '') {
                     continue;
                 }
+                if ($slug !== '' && preg_match('/^[a-z0-9][a-z0-9-]*$/', $slug) !== 1) {
+                    $slug = '';
+                }
+                if ($slug === '' && $title === '') {
+                    continue;
+                }
                 $videos[] = [
                     'slug' => $slug,
                     'titel' => $title,
+                    'href' => '',
                 ];
             }
         }
@@ -240,6 +284,181 @@ final class HelpCatalog
             'pflegeort_href' => trim((string) ($data['pflegeort_href'] ?? '')),
             'videos' => $videos,
         ];
+    }
+
+    /**
+     * @param list<array<string, mixed>> $videos
+     * @return list<array{slug: string, titel: string, href: string}>
+     */
+    private static function resolveVideos(array $videos): array
+    {
+        $resolved = [];
+        foreach ($videos as $video) {
+            if (!is_array($video)) {
+                continue;
+            }
+            $slug = trim((string) ($video['slug'] ?? ''));
+            $title = trim((string) ($video['titel'] ?? ''));
+            if ($slug === '' && $title === '') {
+                continue;
+            }
+            $state = $slug !== '' ? self::videoState($slug) : ['playable' => false, 'href' => ''];
+            $href = '';
+            if (!empty($state['playable'])) {
+                $candidate = trim((string) ($state['href'] ?? ''));
+                if ($candidate !== '' && str_starts_with($candidate, '/app?page=akademie&') && !str_contains($candidate, '//')) {
+                    $href = $candidate;
+                }
+            }
+            $resolved[] = [
+                'slug' => $slug,
+                'titel' => $title,
+                'href' => $href,
+            ];
+        }
+
+        return $resolved;
+    }
+
+    /**
+     * @return array{playable: bool, href: string}
+     */
+    private static function videoState(string $slug): array
+    {
+        if (self::$videoProbe !== null) {
+            $row = self::$videoProbe[$slug] ?? null;
+            if (!is_array($row)) {
+                return ['playable' => false, 'href' => ''];
+            }
+
+            return [
+                'playable' => !empty($row['playable']),
+                'href' => trim((string) ($row['href'] ?? '')),
+            ];
+        }
+
+        $index = self::videoIndex();
+
+        return $index[$slug] ?? ['playable' => false, 'href' => ''];
+    }
+
+    /**
+     * @return array<string, array{playable: bool, href: string}>
+     */
+    private static function videoIndex(): array
+    {
+        if (self::$videoIndex !== null) {
+            return self::$videoIndex;
+        }
+
+        $index = [];
+        if (class_exists('Database') && Database::isConfigured() && class_exists('AcademyRepository') && class_exists('AcademyModulePresentation')) {
+            $index = self::videoIndexFromDatabase();
+        } else {
+            $index = self::videoIndexFromFiles();
+        }
+        self::$videoIndex = $index;
+
+        return $index;
+    }
+
+    /**
+     * Ohne Datenbank zählt die Datei im Speicher dieser Instanz. Ein Modul-Link braucht die Datenbank.
+     *
+     * @return array<string, array{playable: bool, href: string}>
+     */
+    private static function videoIndexFromFiles(): array
+    {
+        $index = [];
+        if (!class_exists('AcademyTrainingCatalog')) {
+            return $index;
+        }
+        foreach (AcademyTrainingCatalog::all() as $item) {
+            $slug = trim((string) ($item['slug'] ?? ''));
+            $path = trim((string) ($item['video_path'] ?? ''));
+            if ($slug === '' || $path === '') {
+                continue;
+            }
+            $index[$slug] = [
+                'playable' => AcademyTrainingCatalog::mp4Exists($path),
+                'href' => '',
+            ];
+        }
+
+        return $index;
+    }
+
+    /**
+     * @return array<string, array{playable: bool, href: string}>
+     */
+    private static function videoIndexFromDatabase(): array
+    {
+        $index = [];
+        try {
+            $modules = AcademyRepository::allVideos(true, false);
+        } catch (Throwable) {
+            return self::videoIndexFromFiles();
+        }
+
+        $courseByModule = self::publishedCourseByModule();
+        foreach ($modules as $module) {
+            if (!is_array($module)) {
+                continue;
+            }
+            $slug = AcademyModulePresentation::videoSlug($module);
+            if ($slug === '') {
+                continue;
+            }
+            $playable = AcademyRepository::moduleHasPlayableVideo($module);
+            $moduleId = (int) ($module['id'] ?? 0);
+            $courseSlug = $courseByModule[$moduleId] ?? '';
+            $href = '';
+            if ($playable && $moduleId > 0 && $courseSlug !== '' && preg_match('/^[a-z0-9][a-z0-9-]*$/', $courseSlug) === 1) {
+                $href = '/app?page=akademie&view=modul&slug=' . rawurlencode($courseSlug) . '&module_id=' . $moduleId;
+            }
+            $index[$slug] = [
+                'playable' => $playable,
+                'href' => $href,
+            ];
+        }
+
+        return $index;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private static function publishedCourseByModule(): array
+    {
+        $map = [];
+        try {
+            $courses = AcademyRepository::publishedCourses();
+        } catch (Throwable) {
+            return $map;
+        }
+        foreach ($courses as $course) {
+            if (!is_array($course)) {
+                continue;
+            }
+            $courseId = (int) ($course['id'] ?? 0);
+            $slug = trim((string) ($course['slug'] ?? ''));
+            if ($courseId < 1 || $slug === '') {
+                continue;
+            }
+            try {
+                $moduleIds = AcademyRepository::moduleIdsForCourse($courseId);
+            } catch (Throwable) {
+                continue;
+            }
+            foreach ($moduleIds as $moduleId) {
+                $moduleId = (int) $moduleId;
+                if ($moduleId > 0 && !isset($map[$moduleId])) {
+                    $map[$moduleId] = $slug;
+                }
+            }
+        }
+
+        return $map;
     }
 
     private static function fold(string $text): string

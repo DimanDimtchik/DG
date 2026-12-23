@@ -12,5 +12,10 @@
     ],
     "pflegeort_text": "Kichel",
     "pflegeort_href": "\/app",
-    "videos": []
+    "videos": [
+        {
+            "slug": "kichel-ueberblick",
+            "titel": "Kichel — Schnelle Hilfe im CRM"
+        }
+    ]
 }

@@ -14,5 +14,10 @@
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",
-    "videos": []
+    "videos": [
+        {
+            "slug": "kontakte-felder-kommunikation",
+            "titel": "Contacts — fields: communication"
+        }
+    ]
 }

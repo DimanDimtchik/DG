@@ -14,5 +14,10 @@
     ],
     "pflegeort_text": "Terminkalender",
     "pflegeort_href": "\/app?page=terminkalender",
-    "videos": []
+    "videos": [
+        {
+            "slug": "terminkalender-neuer-termin",
+            "titel": "Terminkalender — Neuer Termin"
+        }
+    ]
 }

@@ -12,5 +12,10 @@
     ],
     "pflegeort_text": "Bankabgleich",
     "pflegeort_href": "\/app?page=buchhaltung-bankabgleich",
-    "videos": []
+    "videos": [
+        {
+            "slug": "bankabgleich-ueberblick",
+            "titel": "Bankabgleich — Überblick"
+        }
+    ]
 }

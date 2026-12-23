@@ -16,5 +16,10 @@
     ],
     "pflegeort_text": "Einstellungen, Arbeitszeiten",
     "pflegeort_href": "\/app?page=einstellungen&tab=arbeitszeiten",
-    "videos": []
+    "videos": [
+        {
+            "slug": "einstellungen-arbeitszeiten",
+            "titel": "Einstellungen — Arbeitszeiten für Termine"
+        }
+    ]
 }

@@ -17,5 +17,10 @@
     ],
     "pflegeort_text": "Lager",
     "pflegeort_href": "\/app?page=lager",
-    "videos": []
+    "videos": [
+        {
+            "slug": "lager-ein-ausgang",
+            "titel": "Warehouse — goods in and out"
+        }
+    ]
 }

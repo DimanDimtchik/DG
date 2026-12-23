@@ -12,5 +12,10 @@
     ],
     "pflegeort_text": "Media",
     "pflegeort_href": "\/app?page=bilder",
-    "videos": []
+    "videos": [
+        {
+            "slug": "media-bearbeiten",
+            "titel": "Media — edit"
+        }
+    ]
 }

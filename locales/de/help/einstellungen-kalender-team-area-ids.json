@@ -14,5 +14,10 @@
     ],
     "pflegeort_text": "Einstellungen, Bereiche und Mitglieder",
     "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
-    "videos": []
+    "videos": [
+        {
+            "slug": "einstellungen-kalender-mitglieder",
+            "titel": "Einstellungen — Kalender-Mitglieder"
+        }
+    ]
 }

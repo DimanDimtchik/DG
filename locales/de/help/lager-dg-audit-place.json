@@ -12,5 +12,10 @@
     ],
     "pflegeort_text": "Lager",
     "pflegeort_href": "\/app?page=lager",
-    "videos": []
+    "videos": [
+        {
+            "slug": "lager-platz-check",
+            "titel": "Lager — Platz-Check"
+        }
+    ]
 }
