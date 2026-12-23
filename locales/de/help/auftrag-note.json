@@ -1,21 +1,21 @@
 {
     "id": "auftrag-note",
     "label": "Notiz",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 500.",
-    "zweck": "Notiz gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Notiz gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Programm",
         "Kontakte",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

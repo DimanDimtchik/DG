@@ -1,21 +1,21 @@
 {
     "id": "kdv-umfirmierung-domain",
     "label": "New domain *",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "New domain * belongs to kdv-umfirmierung. You enter or change the value at kdv-umfirmierung. The help entry describes the field as the form shows it.",
+    "zweck": "New domain * belongs to Kdv umfirmierung. You enter or change the value at Kdv umfirmierung. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Programm",
         "Buchhaltung",
         "Support-Freigaben",
-        "kdv-rumpf-wj",
-        "kdv-kunde-form"
+        "Kdv rumpf wj",
+        "Kdv kunde form"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

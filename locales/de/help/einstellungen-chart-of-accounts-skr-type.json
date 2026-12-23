@@ -13,7 +13,7 @@
         "Buchhaltung",
         "Programm",
         "Konten",
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
     "pflegeort_text": "Einstellungen, Kontenrahmen",
     "pflegeort_href": "\/app?page=einstellungen&tab=chart-of-accounts",

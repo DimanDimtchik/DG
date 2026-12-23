@@ -10,10 +10,10 @@
     "abhaengigkeiten": [
         "Settings, Lagerstruktur",
         "Programm",
-        "website-formular-form",
+        "Website formular form",
         "Support-Freigaben",
         "Reklamation",
-        "reklamation-form"
+        "Reklamation form"
     ],
     "pflegeort_text": "Settings, Lagerstruktur",
     "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",

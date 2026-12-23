@@ -1,21 +1,21 @@
 {
     "id": "artikel-leistungen-description",
     "label": "Beschreibung",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Beschreibung gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Beschreibung gehört zum Bereich Artikel. Der Wert wird unter Artikel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Kasse",
         "Programm",
         "Rechtstexte",
         "Buchhaltung",
         "Manuelle Buchungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

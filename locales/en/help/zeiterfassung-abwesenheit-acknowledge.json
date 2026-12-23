@@ -1,18 +1,18 @@
 {
     "id": "zeiterfassung-abwesenheit-acknowledge",
     "label": "Submit sick note",
-    "bereich": "zeiterfassung-abwesenheit",
+    "bereich": "Zeiterfassung abwesenheit",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Submit sick note belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "zweck": "Submit sick note belongs to Zeiterfassung abwesenheit. You enter or change the value at Zeiterfassung abwesenheit. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-abwesenheit",
+        "Zeiterfassung abwesenheit",
         "Programm",
-        "zeiterfassung-urlaub"
+        "Zeiterfassung urlaub"
     ],
-    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_text": "Zeiterfassung abwesenheit",
     "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
     "videos": []
 }

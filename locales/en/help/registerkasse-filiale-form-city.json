@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-filiale-form-city",
     "label": "City",
-    "bereich": "registerkasse-filiale-form",
+    "bereich": "Registerkasse filiale form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 128.",
-    "zweck": "City belongs to registerkasse-filiale-form. You enter or change the value at registerkasse-filiale-form. The help entry describes the field as the form shows it.",
+    "zweck": "City belongs to Registerkasse filiale form. You enter or change the value at Registerkasse filiale form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-filiale-form",
+        "Registerkasse filiale form",
         "Kasse",
         "Kontakte",
         "Programm",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "registerkasse-filiale-form",
+    "pflegeort_text": "Registerkasse filiale form",
     "pflegeort_href": "\/app?page=registerkasse-filiale-form",
     "videos": []
 }

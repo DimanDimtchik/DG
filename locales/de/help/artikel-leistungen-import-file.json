@@ -1,17 +1,17 @@
 {
     "id": "artikel-leistungen-import-file",
     "label": "Datei *",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Eingabe",
     "typ": "Datei",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Datei * gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Datei * gehört zum Bereich Artikel. Der Wert wird unter Artikel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-kasse-form-location-id",
     "label": "Filiale *",
-    "bereich": "registerkasse-kasse-form",
+    "bereich": "Registerkasse kasse form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Filiale * gehört zum Bereich registerkasse-kasse-form. Der Wert wird unter registerkasse-kasse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Filiale * gehört zum Bereich Registerkasse kasse form. Der Wert wird unter Registerkasse kasse form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-kasse-form",
+        "Registerkasse kasse form",
         "Kasse",
         "Programm",
         "Kassenmeldung",
         "Lager",
         "Kassen"
     ],
-    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_text": "Registerkasse kasse form",
     "pflegeort_href": "\/app?page=registerkasse-kasse-form",
     "videos": []
 }

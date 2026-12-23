@@ -1,21 +1,21 @@
 {
     "id": "dokumentenverfasser-form-closing",
     "label": "Apply template …",
-    "bereich": "dokumentenverfasser-form",
+    "bereich": "Dokumentenverfasser form",
     "feld": "Text area",
     "typ": "Long text",
     "muster": "",
     "validierung": "maxlength: 255.",
-    "zweck": "Apply template … belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "zweck": "Apply template … belongs to Dokumentenverfasser form. You enter or change the value at Dokumentenverfasser form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "dokumentenverfasser-form",
+        "Dokumentenverfasser form",
         "Kasse",
         "Programm",
         "Dokumente",
         "Buchhaltung",
         "Kontenübersicht"
     ],
-    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_text": "Dokumentenverfasser form",
     "pflegeort_href": "\/app?page=dokumentenverfasser-form",
     "videos": []
 }

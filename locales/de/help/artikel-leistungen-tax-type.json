@@ -1,20 +1,20 @@
 {
     "id": "artikel-leistungen-tax-type",
     "label": "Steuer *",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Steuer * gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Steuer * gehört zum Bereich Artikel. Der Wert wird unter Artikel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

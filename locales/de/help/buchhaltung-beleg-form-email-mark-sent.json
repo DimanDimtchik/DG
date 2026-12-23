@@ -1,16 +1,16 @@
 {
     "id": "buchhaltung-beleg-form-email-mark-sent",
     "label": "E-Mail senden",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "E-Mail senden gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "E-Mail senden gehört zum Bereich Buchhaltung beleg form. Der Wert wird unter Buchhaltung beleg form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

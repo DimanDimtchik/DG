@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-kiosk-contact-id",
     "label": "Employees",
-    "bereich": "zeiterfassung-kiosk",
+    "bereich": "Zeiterfassung kiosk",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Employees belongs to zeiterfassung-kiosk. You enter or change the value at zeiterfassung-kiosk. The help entry describes the field as the form shows it.",
+    "zweck": "Employees belongs to Zeiterfassung kiosk. You enter or change the value at Zeiterfassung kiosk. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-kiosk",
+        "Zeiterfassung kiosk",
         "Programm",
         "Kontakte",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "zeiterfassung-kiosk",
+    "pflegeort_text": "Zeiterfassung kiosk",
     "pflegeort_href": "\/app?page=zeiterfassung-kiosk",
     "videos": []
 }

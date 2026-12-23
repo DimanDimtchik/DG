@@ -12,8 +12,8 @@
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "rezeptur-maschinen",
-        "kontakte-detail"
+        "Rezeptur maschinen",
+        "Kontakte detail"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

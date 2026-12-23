@@ -1,12 +1,12 @@
 {
     "id": "buchhaltung-steuerberater-export-confirm-mismatch",
-    "label": "confirm_mismatch",
+    "label": "confirm mismatch",
     "bereich": "Steuerberater-Export",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "confirm_mismatch gehört zum Bereich Steuerberater-Export. Der Wert wird unter Steuerberater-Export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "confirm mismatch gehört zum Bereich Steuerberater-Export. Der Wert wird unter Steuerberater-Export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "Steuerberater-Export",
         "Buchhaltung",

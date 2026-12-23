@@ -1,21 +1,21 @@
 {
     "id": "kdv-umfirmierung-company-name",
     "label": "Neuer Firmenname *",
-    "bereich": "kdv-umfirmierung",
+    "bereich": "Kdv umfirmierung",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Neuer Firmenname * gehört zum Bereich kdv-umfirmierung. Der Wert wird unter kdv-umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Neuer Firmenname * gehört zum Bereich Kdv umfirmierung. Der Wert wird unter Kdv umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Programm",
         "Kontakte",
         "Buchhaltung",
         "Support-Freigaben",
         "Gutschein-Flyer"
     ],
-    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_text": "Kdv umfirmierung",
     "pflegeort_href": "\/app?page=kdv-umfirmierung",
     "videos": []
 }

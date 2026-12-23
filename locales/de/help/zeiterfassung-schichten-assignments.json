@@ -1,17 +1,17 @@
 {
     "id": "zeiterfassung-schichten-assignments",
     "label": "Mitarbeiter",
-    "bereich": "zeiterfassung-schichten",
+    "bereich": "Zeiterfassung schichten",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Mitarbeiter gehört zum Bereich zeiterfassung-schichten. Der Wert wird unter zeiterfassung-schichten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Mitarbeiter gehört zum Bereich Zeiterfassung schichten. Der Wert wird unter Zeiterfassung schichten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-schichten",
+        "Zeiterfassung schichten",
         "Kasse"
     ],
-    "pflegeort_text": "zeiterfassung-schichten",
+    "pflegeort_text": "Zeiterfassung schichten",
     "pflegeort_href": "\/app?page=zeiterfassung-schichten",
     "videos": []
 }

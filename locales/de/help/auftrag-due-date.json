@@ -1,21 +1,21 @@
 {
     "id": "auftrag-due-date",
     "label": "Eigene Frist",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Eingabe",
     "typ": "Datum",
     "muster": "",
     "validierung": "Die Maske verwendet den Feldtyp date.",
-    "zweck": "Eigene Frist gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Eigene Frist gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Buchhaltung",
         "Programm",
         "Aufträge",
         "Board",
         "Zeitplan"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

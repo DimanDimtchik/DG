@@ -1,12 +1,12 @@
 {
     "id": "einstellungen-zeiterfassung-auto-close-open-days",
-    "label": "auto_close_open_days",
+    "label": "auto close open days",
     "bereich": "Zeiterfassung",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "auto_close_open_days gehört zum Bereich Zeiterfassung. Der Wert wird unter Einstellungen, Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "auto close open days gehört zum Bereich Zeiterfassung. Der Wert wird unter Einstellungen, Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "Einstellungen, Zeiterfassung",
         "Programm",

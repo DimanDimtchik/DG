@@ -12,8 +12,8 @@
         "Programm",
         "Einstellungen",
         "Aufträge",
-        "zeiterfassung-team",
-        "auftrag"
+        "Zeiterfassung team",
+        "Auftrag"
     ],
     "pflegeort_text": "Settings, Auftragsbearbeitung",
     "pflegeort_href": "\/app?page=einstellungen&tab=auftragsbearbeitung",

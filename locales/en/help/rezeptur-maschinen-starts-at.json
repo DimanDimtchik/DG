@@ -1,17 +1,17 @@
 {
     "id": "rezeptur-maschinen-starts-at",
     "label": "Start",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Input",
     "typ": "Date and time",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Start belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "zweck": "Start belongs to Rezeptur maschinen. You enter or change the value at Rezeptur maschinen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Programm"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

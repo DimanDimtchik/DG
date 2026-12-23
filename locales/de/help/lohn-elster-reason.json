@@ -12,8 +12,8 @@
         "Kontakte",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-anlagenbuch-form",
-        "zeiterfassung-konto"
+        "Buchhaltung anlagenbuch form",
+        "Zeiterfassung konto"
     ],
     "pflegeort_text": "Lohnsteuer ELSTER",
     "pflegeort_href": "\/app?page=lohn-elster",

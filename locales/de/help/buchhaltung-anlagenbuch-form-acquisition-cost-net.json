@@ -1,18 +1,18 @@
 {
     "id": "buchhaltung-anlagenbuch-form-acquisition-cost-net",
     "label": "Anschaffungskosten netto (€) *",
-    "bereich": "buchhaltung-anlagenbuch-form",
+    "bereich": "Buchhaltung anlagenbuch form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Anschaffungskosten netto (€) * gehört zum Bereich buchhaltung-anlagenbuch-form. Der Wert wird unter buchhaltung-anlagenbuch-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Anschaffungskosten netto (€) * gehört zum Bereich Buchhaltung anlagenbuch form. Der Wert wird unter Buchhaltung anlagenbuch form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung anlagenbuch form",
         "Buchhaltung",
         "Anlagenbuch"
     ],
-    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_text": "Buchhaltung anlagenbuch form",
     "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
     "videos": []
 }

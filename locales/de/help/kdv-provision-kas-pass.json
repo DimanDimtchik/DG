@@ -1,19 +1,19 @@
 {
     "id": "kdv-provision-kas-pass",
     "label": "KAS-Passwort *",
-    "bereich": "kdv-provision",
+    "bereich": "Kdv provision",
     "feld": "Eingabe",
     "typ": "Passwort",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "KAS-Passwort * gehört zum Bereich kdv-provision. Der Wert wird unter kdv-provision eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "KAS-Passwort * gehört zum Bereich Kdv provision. Der Wert wird unter Kdv provision eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-provision",
+        "Kdv provision",
         "Programm",
-        "kdv-umfirmierung",
+        "Kdv umfirmierung",
         "Übersicht"
     ],
-    "pflegeort_text": "kdv-provision",
+    "pflegeort_text": "Kdv provision",
     "pflegeort_href": "\/app?page=kdv-provision",
     "videos": []
 }

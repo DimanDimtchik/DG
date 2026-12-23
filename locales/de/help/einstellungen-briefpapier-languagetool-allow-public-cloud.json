@@ -1,12 +1,12 @@
 {
     "id": "einstellungen-briefpapier-languagetool-allow-public-cloud",
-    "label": "languagetool_allow_public_cloud",
+    "label": "languagetool allow public cloud",
     "bereich": "Briefpapier",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "languagetool_allow_public_cloud gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "languagetool allow public cloud gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "Einstellungen, Briefpapier",
         "Dokumente",

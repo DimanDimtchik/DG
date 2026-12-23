@@ -1,19 +1,19 @@
 {
     "id": "rezeptur-maschinen-recipe-id",
     "label": "Rezeptur (optional)",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Rezeptur (optional) gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Rezeptur (optional) gehört zum Bereich Rezeptur maschinen. Der Wert wird unter Rezeptur maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Programm",
-        "rezeptur-form",
-        "auftrag"
+        "Rezeptur form",
+        "Auftrag"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

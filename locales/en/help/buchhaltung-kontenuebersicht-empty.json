@@ -11,7 +11,7 @@
         "Kontenübersicht",
         "Kontakte",
         "Programm",
-        "zeiterfassung-monat"
+        "Zeiterfassung monat"
     ],
     "pflegeort_text": "Kontenübersicht",
     "pflegeort_href": "\/app?page=buchhaltung-kontenuebersicht",

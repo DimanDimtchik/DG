@@ -1,21 +1,21 @@
 {
     "id": "buchhaltung-beleg-form-items-unit",
     "label": "Einheit",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 64.",
-    "zweck": "Einheit gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Einheit gehört zum Bereich Buchhaltung beleg form. Der Wert wird unter Buchhaltung beleg form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "rezeptur-maschinen"
+        "Rezeptur form",
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

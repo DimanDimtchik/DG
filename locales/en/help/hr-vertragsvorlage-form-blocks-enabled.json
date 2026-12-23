@@ -1,21 +1,21 @@
 {
     "id": "hr-vertragsvorlage-form-blocks-enabled",
     "label": "Active",
-    "bereich": "hr-vertragsvorlage-form",
+    "bereich": "Hr vertragsvorlage form",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Active belongs to hr-vertragsvorlage-form. You enter or change the value at hr-vertragsvorlage-form. The help entry describes the field as the form shows it.",
+    "zweck": "Active belongs to Hr vertragsvorlage form. You enter or change the value at Hr vertragsvorlage form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "hr-vertragsvorlage-form",
+        "Hr vertragsvorlage form",
         "Programm",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen",
         "Gutschein-Flyer"
     ],
-    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_text": "Hr vertragsvorlage form",
     "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
     "videos": []
 }

@@ -1,18 +1,18 @@
 {
     "id": "registerkasse-meldung-form-ers-type",
     "label": "System type *",
-    "bereich": "registerkasse-meldung-form",
+    "bereich": "Registerkasse meldung form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "System type * belongs to registerkasse-meldung-form. You enter or change the value at registerkasse-meldung-form. The help entry describes the field as the form shows it.",
+    "zweck": "System type * belongs to Registerkasse meldung form. You enter or change the value at Registerkasse meldung form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-meldung-form",
+        "Registerkasse meldung form",
         "Kasse",
         "Kassenmeldung"
     ],
-    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_text": "Registerkasse meldung form",
     "pflegeort_href": "\/app?page=registerkasse-meldung-form",
     "videos": []
 }

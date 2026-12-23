@@ -1,17 +1,17 @@
 {
     "id": "zeiterfassung-konto-evidence",
     "label": "Nachweis (Bilder \/ PDF, max. 5 × 10 MB)",
-    "bereich": "zeiterfassung-konto",
+    "bereich": "Zeiterfassung konto",
     "feld": "Eingabe",
     "typ": "Datei",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Nachweis (Bilder \/ PDF, max. 5 × 10 MB) gehört zum Bereich zeiterfassung-konto. Der Wert wird unter zeiterfassung-konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Nachweis (Bilder \/ PDF, max. 5 × 10 MB) gehört zum Bereich Zeiterfassung konto. Der Wert wird unter Zeiterfassung konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-konto",
+        "Zeiterfassung konto",
         "Programm"
     ],
-    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_text": "Zeiterfassung konto",
     "pflegeort_href": "\/app?page=zeiterfassung-konto",
     "videos": []
 }

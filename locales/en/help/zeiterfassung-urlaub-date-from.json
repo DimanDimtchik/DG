@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-urlaub-date-from",
     "label": "From",
-    "bereich": "zeiterfassung-urlaub",
+    "bereich": "Zeiterfassung urlaub",
     "feld": "Input",
     "typ": "Date",
     "muster": "",
     "validierung": "The form marks the field as required. The form uses the field type date.",
-    "zweck": "From belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "zweck": "From belongs to Zeiterfassung urlaub. You enter or change the value at Zeiterfassung urlaub. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-urlaub",
+        "Zeiterfassung urlaub",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Bon-Journal",
-        "rezeptur-maschinen"
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_text": "Zeiterfassung urlaub",
     "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
     "videos": []
 }

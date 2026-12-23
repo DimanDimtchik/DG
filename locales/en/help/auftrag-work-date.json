@@ -1,18 +1,18 @@
 {
     "id": "auftrag-work-date",
     "label": "Date",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Input",
     "typ": "Date",
     "muster": "",
     "validierung": "The form marks the field as required. The form uses the field type date.",
-    "zweck": "Date belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "zweck": "Date belongs to Auftrag. You enter or change the value at Auftrag. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Programm",
-        "zeiterfassung-konto"
+        "Zeiterfassung konto"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

@@ -1,21 +1,21 @@
 {
     "id": "artikel-leistungen-unit",
     "label": "Einheit *",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Einheit * gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Einheit * gehört zum Bereich Artikel. Der Wert wird unter Artikel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "rezeptur-maschinen"
+        "Rezeptur form",
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

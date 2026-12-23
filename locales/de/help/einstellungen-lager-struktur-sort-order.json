@@ -13,7 +13,7 @@
         "Programm",
         "Kontakte",
         "Buchhaltung",
-        "zeiterfassung-schicht-vorlagen"
+        "Zeiterfassung schicht vorlagen"
     ],
     "pflegeort_text": "Einstellungen, Lagerstruktur",
     "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",

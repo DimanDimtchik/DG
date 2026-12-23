@@ -1,21 +1,21 @@
 {
     "id": "website-seite-form-slug",
     "label": "URL",
-    "bereich": "website-seite-form",
+    "bereich": "Website seite form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "URL gehört zum Bereich website-seite-form. Der Wert wird unter website-seite-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "URL gehört zum Bereich Website seite form. Der Wert wird unter Website seite form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "website-seite-form",
+        "Website seite form",
         "Programm",
         "Rechtstexte",
         "Akademie",
         "Seiten",
-        "website-recht-variant"
+        "Website recht variant"
     ],
-    "pflegeort_text": "website-seite-form",
+    "pflegeort_text": "Website seite form",
     "pflegeort_href": "\/app?page=website-seite-form",
     "videos": []
 }

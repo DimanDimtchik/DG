@@ -1,21 +1,21 @@
 {
     "id": "buchhaltung-gutscheine-face-value-gross",
     "label": "Nennwert brutto €",
-    "bereich": "buchhaltung-gutscheine",
+    "bereich": "Buchhaltung gutscheine",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Nennwert brutto € belongs to buchhaltung-gutscheine. You enter or change the value at buchhaltung-gutscheine. The help entry describes the field as the form shows it.",
+    "zweck": "Nennwert brutto € belongs to Buchhaltung gutscheine. You enter or change the value at Buchhaltung gutscheine. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-gutscheine",
+        "Buchhaltung gutscheine",
         "Programm",
         "Buchhaltung",
         "Gutschein-Flyer",
-        "gutscheine-form",
+        "Gutscheine form",
         "Gutscheine"
     ],
-    "pflegeort_text": "buchhaltung-gutscheine",
+    "pflegeort_text": "Buchhaltung gutscheine",
     "pflegeort_href": "\/app?page=buchhaltung-gutscheine",
     "videos": []
 }

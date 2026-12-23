@@ -1,17 +1,17 @@
 {
     "id": "rezeptur-fliesslinien-current-qty",
     "label": "Ist-Menge",
-    "bereich": "rezeptur-fliesslinien",
+    "bereich": "Rezeptur fliesslinien",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Ist-Menge gehört zum Bereich rezeptur-fliesslinien. Der Wert wird unter rezeptur-fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Ist-Menge gehört zum Bereich Rezeptur fliesslinien. Der Wert wird unter Rezeptur fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-fliesslinien",
+        "Rezeptur fliesslinien",
         "Programm"
     ],
-    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_text": "Rezeptur fliesslinien",
     "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
     "videos": []
 }

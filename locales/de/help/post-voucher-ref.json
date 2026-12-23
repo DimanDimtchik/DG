@@ -9,7 +9,7 @@
     "zweck": "Beleg-ID oder Belegnummer gehört zum Bereich E-Mail-Postfächer. Der Wert wird unter E-Mail-Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "E-Mail-Postfächer",
-        "dokumentenverfasser-form"
+        "Dokumentenverfasser form"
     ],
     "pflegeort_text": "E-Mail-Postfächer",
     "pflegeort_href": "\/app?page=post",

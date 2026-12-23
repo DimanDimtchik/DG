@@ -1,20 +1,20 @@
 {
     "id": "kdv-provision-kas-login",
     "label": "KAS login *",
-    "bereich": "kdv-provision",
+    "bereich": "Kdv provision",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "KAS login * belongs to kdv-provision. You enter or change the value at kdv-provision. The help entry describes the field as the form shows it.",
+    "zweck": "KAS login * belongs to Kdv provision. You enter or change the value at Kdv provision. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "kdv-provision",
+        "Kdv provision",
         "Programm",
-        "kdv-kunde-form",
-        "kdv-umfirmierung",
+        "Kdv kunde form",
+        "Kdv umfirmierung",
         "Übersicht"
     ],
-    "pflegeort_text": "kdv-provision",
+    "pflegeort_text": "Kdv provision",
     "pflegeort_href": "\/app?page=kdv-provision",
     "videos": []
 }

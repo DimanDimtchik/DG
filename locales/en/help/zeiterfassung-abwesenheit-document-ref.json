@@ -1,17 +1,17 @@
 {
     "id": "zeiterfassung-abwesenheit-document-ref",
     "label": "Medical certificate note (optional)",
-    "bereich": "zeiterfassung-abwesenheit",
+    "bereich": "Zeiterfassung abwesenheit",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 255.",
-    "zweck": "Medical certificate note (optional) belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "zweck": "Medical certificate note (optional) belongs to Zeiterfassung abwesenheit. You enter or change the value at Zeiterfassung abwesenheit. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-abwesenheit",
+        "Zeiterfassung abwesenheit",
         "Programm"
     ],
-    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_text": "Zeiterfassung abwesenheit",
     "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
     "videos": []
 }

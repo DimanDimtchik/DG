@@ -1,20 +1,20 @@
 {
     "id": "hr-team-form-department-id",
     "label": "Department *",
-    "bereich": "hr-team-form",
+    "bereich": "Hr team form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Department * belongs to hr-team-form. You enter or change the value at hr-team-form. The help entry describes the field as the form shows it.",
+    "zweck": "Department * belongs to Hr team form. You enter or change the value at Hr team form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "hr-team-form",
+        "Hr team form",
         "Programm",
         "Akademie",
-        "hr-stelle-form",
+        "Hr stelle form",
         "Einstellungen"
     ],
-    "pflegeort_text": "hr-team-form",
+    "pflegeort_text": "Hr team form",
     "pflegeort_href": "\/app?page=hr-team-form",
     "videos": []
 }

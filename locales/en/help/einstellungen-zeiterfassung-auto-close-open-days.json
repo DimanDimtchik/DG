@@ -1,12 +1,12 @@
 {
     "id": "einstellungen-zeiterfassung-auto-close-open-days",
-    "label": "auto_close_open_days",
+    "label": "auto close open days",
     "bereich": "Zeiterfassung",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "auto_close_open_days belongs to Zeiterfassung. You enter or change the value at Settings, Zeiterfassung. The help entry describes the field as the form shows it.",
+    "zweck": "auto close open days belongs to Zeiterfassung. You enter or change the value at Settings, Zeiterfassung. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "Settings, Zeiterfassung",
         "Programm",

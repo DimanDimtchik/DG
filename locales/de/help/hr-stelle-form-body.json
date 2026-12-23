@@ -1,21 +1,21 @@
 {
     "id": "hr-stelle-form-body",
     "label": "Stellenbeschreibung",
-    "bereich": "hr-stelle-form",
+    "bereich": "Hr stelle form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Stellenbeschreibung gehört zum Bereich hr-stelle-form. Der Wert wird unter hr-stelle-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Stellenbeschreibung gehört zum Bereich Hr stelle form. Der Wert wird unter Hr stelle form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-stelle-form",
+        "Hr stelle form",
         "Programm",
         "Dokumente",
-        "reklamation-form",
-        "hr-bewerber-form",
+        "Reklamation form",
+        "Hr bewerber form",
         "E-Mail-Postfächer"
     ],
-    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_text": "Hr stelle form",
     "pflegeort_href": "\/app?page=hr-stelle-form",
     "videos": []
 }

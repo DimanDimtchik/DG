@@ -1,21 +1,21 @@
 {
     "id": "videos-form-title",
     "label": "title *",
-    "bereich": "videos-form",
+    "bereich": "Videos form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 100.",
-    "zweck": "title * belongs to videos-form. You enter or change the value at videos-form. The help entry describes the field as the form shows it.",
+    "zweck": "title * belongs to Videos form. You enter or change the value at Videos form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "videos-form",
+        "Videos form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "videos-form",
+    "pflegeort_text": "Videos form",
     "pflegeort_href": "\/app?page=videos-form",
     "videos": []
 }

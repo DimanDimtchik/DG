@@ -1,19 +1,19 @@
 {
     "id": "zeiterfassung-arbeitsplan-days-start-time",
     "label": "start time",
-    "bereich": "zeiterfassung-arbeitsplan",
+    "bereich": "Zeiterfassung arbeitsplan",
     "feld": "Input",
     "typ": "Time",
     "muster": "",
     "validierung": "step: 900.",
-    "zweck": "start time belongs to zeiterfassung-arbeitsplan. You enter or change the value at zeiterfassung-arbeitsplan. The help entry describes the field as the form shows it.",
+    "zweck": "start time belongs to Zeiterfassung arbeitsplan. You enter or change the value at Zeiterfassung arbeitsplan. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-arbeitsplan",
+        "Zeiterfassung arbeitsplan",
         "Programm",
-        "zeiterfassung-schicht-vorlagen",
+        "Zeiterfassung schicht vorlagen",
         "Einstellungen"
     ],
-    "pflegeort_text": "zeiterfassung-arbeitsplan",
+    "pflegeort_text": "Zeiterfassung arbeitsplan",
     "pflegeort_href": "\/app?page=zeiterfassung-arbeitsplan",
     "videos": []
 }

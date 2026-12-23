@@ -9,7 +9,7 @@
     "zweck": "Voucher ID or number belongs to E-Mail-Postfächer. You enter or change the value at E-Mail-Postfächer. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
         "E-Mail-Postfächer",
-        "dokumentenverfasser-form"
+        "Dokumentenverfasser form"
     ],
     "pflegeort_text": "E-Mail-Postfächer",
     "pflegeort_href": "\/app?page=post",

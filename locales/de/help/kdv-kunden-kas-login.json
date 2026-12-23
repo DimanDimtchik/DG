@@ -10,10 +10,10 @@
     "abhaengigkeiten": [
         "SaaS-Kunden",
         "Programm",
-        "kdv-kunde-form",
-        "kdv-umfirmierung",
+        "Kdv kunde form",
+        "Kdv umfirmierung",
         "Übersicht",
-        "kdv-provision"
+        "Kdv provision"
     ],
     "pflegeort_text": "SaaS-Kunden",
     "pflegeort_href": "\/app?page=kdv-kunden",

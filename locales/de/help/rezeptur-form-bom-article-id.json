@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-form-bom-article-id",
     "label": "Grundstoff",
-    "bereich": "rezeptur-form",
+    "bereich": "Rezeptur form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Grundstoff gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Grundstoff gehört zum Bereich Rezeptur form. Der Wert wird unter Rezeptur form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-form",
+        "Rezeptur form",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "reklamation-form",
-        "buchhaltung-anlagenbuch-form"
+        "Reklamation form",
+        "Buchhaltung anlagenbuch form"
     ],
-    "pflegeort_text": "rezeptur-form",
+    "pflegeort_text": "Rezeptur form",
     "pflegeort_href": "\/app?page=rezeptur-form",
     "videos": []
 }

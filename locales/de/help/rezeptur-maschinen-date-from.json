@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschinen-date-from",
     "label": "Von (bei Datumsbereich)",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Eingabe",
     "typ": "Datum",
     "muster": "",
     "validierung": "Die Maske verwendet den Feldtyp date.",
-    "zweck": "Von (bei Datumsbereich) gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Von (bei Datumsbereich) gehört zum Bereich Rezeptur maschinen. Der Wert wird unter Rezeptur maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Bon-Journal",
-        "zeiterfassung-urlaub"
+        "Zeiterfassung urlaub"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

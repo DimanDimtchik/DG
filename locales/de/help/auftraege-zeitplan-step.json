@@ -10,9 +10,9 @@
     "abhaengigkeiten": [
         "Zeitplan",
         "Programm",
-        "auftrag",
-        "kdv-kunde-form",
-        "kdv-provision"
+        "Auftrag",
+        "Kdv kunde form",
+        "Kdv provision"
     ],
     "pflegeort_text": "Zeitplan",
     "pflegeort_href": "\/app?page=auftraege-zeitplan",

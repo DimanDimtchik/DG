@@ -1,19 +1,19 @@
 {
     "id": "kdv-rumpf-wj-org-id",
     "label": "Organisation",
-    "bereich": "kdv-rumpf-wj",
+    "bereich": "Kdv rumpf wj",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Organisation gehört zum Bereich kdv-rumpf-wj. Der Wert wird unter kdv-rumpf-wj eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Organisation gehört zum Bereich Kdv rumpf wj. Der Wert wird unter Kdv rumpf wj eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "kdv-rumpf-wj",
+        "Kdv rumpf wj",
         "Programm",
-        "kdv-kunde-form",
+        "Kdv kunde form",
         "SaaS-Kunden"
     ],
-    "pflegeort_text": "kdv-rumpf-wj",
+    "pflegeort_text": "Kdv rumpf wj",
     "pflegeort_href": "\/app?page=kdv-rumpf-wj",
     "videos": []
 }

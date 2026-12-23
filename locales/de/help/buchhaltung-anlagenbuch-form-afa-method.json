@@ -1,18 +1,18 @@
 {
     "id": "buchhaltung-anlagenbuch-form-afa-method",
     "label": "Abschreibungsmethode *",
-    "bereich": "buchhaltung-anlagenbuch-form",
+    "bereich": "Buchhaltung anlagenbuch form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Abschreibungsmethode * gehört zum Bereich buchhaltung-anlagenbuch-form. Der Wert wird unter buchhaltung-anlagenbuch-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Abschreibungsmethode * gehört zum Bereich Buchhaltung anlagenbuch form. Der Wert wird unter Buchhaltung anlagenbuch form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung anlagenbuch form",
         "Buchhaltung",
         "Anlagenbuch"
     ],
-    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_text": "Buchhaltung anlagenbuch form",
     "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
     "videos": []
 }

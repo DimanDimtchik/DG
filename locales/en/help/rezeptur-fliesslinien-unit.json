@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-fliesslinien-unit",
     "label": "Unit",
-    "bereich": "rezeptur-fliesslinien",
+    "bereich": "Rezeptur fliesslinien",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 32.",
-    "zweck": "Unit belongs to rezeptur-fliesslinien. You enter or change the value at rezeptur-fliesslinien. The help entry describes the field as the form shows it.",
+    "zweck": "Unit belongs to Rezeptur fliesslinien. You enter or change the value at Rezeptur fliesslinien. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-fliesslinien",
+        "Rezeptur fliesslinien",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "rezeptur-maschinen"
+        "Rezeptur form",
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_text": "Rezeptur fliesslinien",
     "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
     "videos": []
 }

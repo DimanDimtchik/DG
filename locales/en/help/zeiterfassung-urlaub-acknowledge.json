@@ -1,18 +1,18 @@
 {
     "id": "zeiterfassung-urlaub-acknowledge",
     "label": "Submit request",
-    "bereich": "zeiterfassung-urlaub",
+    "bereich": "Zeiterfassung urlaub",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Submit request belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "zweck": "Submit request belongs to Zeiterfassung urlaub. You enter or change the value at Zeiterfassung urlaub. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-urlaub",
+        "Zeiterfassung urlaub",
         "Programm",
-        "zeiterfassung-abwesenheit"
+        "Zeiterfassung abwesenheit"
     ],
-    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_text": "Zeiterfassung urlaub",
     "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
     "videos": []
 }

@@ -1,17 +1,17 @@
 {
     "id": "buchhaltung-anlagenbuch-form-afa-preset",
     "label": "AfA-Typ (optional)",
-    "bereich": "buchhaltung-anlagenbuch-form",
+    "bereich": "Buchhaltung anlagenbuch form",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "AfA-Typ (optional) belongs to buchhaltung-anlagenbuch-form. You enter or change the value at buchhaltung-anlagenbuch-form. The help entry describes the field as the form shows it.",
+    "zweck": "AfA-Typ (optional) belongs to Buchhaltung anlagenbuch form. You enter or change the value at Buchhaltung anlagenbuch form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung anlagenbuch form",
         "Buchhaltung"
     ],
-    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_text": "Buchhaltung anlagenbuch form",
     "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
     "videos": []
 }

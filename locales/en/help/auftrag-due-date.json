@@ -1,21 +1,21 @@
 {
     "id": "auftrag-due-date",
     "label": "Own due date",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Input",
     "typ": "Date",
     "muster": "",
     "validierung": "The form uses the field type date.",
-    "zweck": "Own due date belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "zweck": "Own due date belongs to Auftrag. You enter or change the value at Auftrag. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Buchhaltung",
         "Programm",
         "Aufträge",
         "Board",
         "Zeitplan"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

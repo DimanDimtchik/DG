@@ -1,21 +1,21 @@
 {
     "id": "hr-vertragsvorlage-form-blocks-enabled",
     "label": "Aktiv",
-    "bereich": "hr-vertragsvorlage-form",
+    "bereich": "Hr vertragsvorlage form",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Aktiv gehört zum Bereich hr-vertragsvorlage-form. Der Wert wird unter hr-vertragsvorlage-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Aktiv gehört zum Bereich Hr vertragsvorlage form. Der Wert wird unter Hr vertragsvorlage form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-vertragsvorlage-form",
+        "Hr vertragsvorlage form",
         "Programm",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen",
         "Gutschein-Flyer"
     ],
-    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_text": "Hr vertragsvorlage form",
     "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
     "videos": []
 }

@@ -11,8 +11,8 @@
         "SaaS-Kunden",
         "Programm",
         "Buchhaltung",
-        "kdv-kunde-form",
-        "kdv-umfirmierung"
+        "Kdv kunde form",
+        "Kdv umfirmierung"
     ],
     "pflegeort_text": "SaaS-Kunden",
     "pflegeort_href": "\/app?page=kdv-kunden",

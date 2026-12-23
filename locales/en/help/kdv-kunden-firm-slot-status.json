@@ -10,8 +10,8 @@
     "abhaengigkeiten": [
         "SaaS-Kunden",
         "Programm",
-        "kdv-rumpf-wj",
-        "kdv-kunde-form"
+        "Kdv rumpf wj",
+        "Kdv kunde form"
     ],
     "pflegeort_text": "SaaS-Kunden",
     "pflegeort_href": "\/app?page=kdv-kunden",

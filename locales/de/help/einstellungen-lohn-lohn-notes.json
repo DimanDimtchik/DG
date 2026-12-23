@@ -13,7 +13,7 @@
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
     "pflegeort_text": "Einstellungen, Lohn & Gehalt",
     "pflegeort_href": "\/app?page=einstellungen&tab=lohn",

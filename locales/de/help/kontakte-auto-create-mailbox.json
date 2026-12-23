@@ -9,7 +9,7 @@
     "zweck": "E-Mail-Adresse \/ privates Postfach automatisch anlegen gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
         "Kontakte",
-        "kontakte-form"
+        "Kontakte form"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

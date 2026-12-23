@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-filiale-form-notes",
     "label": "Notiz",
-    "bereich": "registerkasse-filiale-form",
+    "bereich": "Registerkasse filiale form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Höchstlänge: 500.",
-    "zweck": "Notiz gehört zum Bereich registerkasse-filiale-form. Der Wert wird unter registerkasse-filiale-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Notiz gehört zum Bereich Registerkasse filiale form. Der Wert wird unter Registerkasse filiale form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-filiale-form",
+        "Registerkasse filiale form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "registerkasse-filiale-form",
+    "pflegeort_text": "Registerkasse filiale form",
     "pflegeort_href": "\/app?page=registerkasse-filiale-form",
     "videos": []
 }

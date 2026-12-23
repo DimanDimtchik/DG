@@ -1,19 +1,19 @@
 {
     "id": "rezeptur-form-material-label",
     "label": "Material",
-    "bereich": "rezeptur-form",
+    "bereich": "Rezeptur form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 191.",
-    "zweck": "Material belongs to rezeptur-form. You enter or change the value at rezeptur-form. The help entry describes the field as the form shows it.",
+    "zweck": "Material belongs to Rezeptur form. You enter or change the value at Rezeptur form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-form",
+        "Rezeptur form",
         "Programm",
-        "auftrag",
+        "Auftrag",
         "Auswertung"
     ],
-    "pflegeort_text": "rezeptur-form",
+    "pflegeort_text": "Rezeptur form",
     "pflegeort_href": "\/app?page=rezeptur-form",
     "videos": []
 }

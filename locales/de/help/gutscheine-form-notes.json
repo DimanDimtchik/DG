@@ -1,21 +1,21 @@
 {
     "id": "gutscheine-form-notes",
     "label": "Notiz",
-    "bereich": "gutscheine-form",
+    "bereich": "Gutscheine form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Notiz gehört zum Bereich gutscheine-form. Der Wert wird unter gutscheine-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Notiz gehört zum Bereich Gutscheine form. Der Wert wird unter Gutscheine form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "gutscheine-form",
+        "Gutscheine form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "gutscheine-form",
+    "pflegeort_text": "Gutscheine form",
     "pflegeort_href": "\/app?page=gutscheine-form",
     "videos": []
 }

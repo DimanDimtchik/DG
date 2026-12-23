@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-tse-form-is-active",
     "label": "Zuordnung aktiv",
-    "bereich": "registerkasse-tse-form",
+    "bereich": "Registerkasse tse form",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Zuordnung aktiv gehört zum Bereich registerkasse-tse-form. Der Wert wird unter registerkasse-tse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Zuordnung aktiv gehört zum Bereich Registerkasse tse form. Der Wert wird unter Registerkasse tse form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-tse-form",
+        "Registerkasse tse form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Akademie",
-        "rezeptur-form"
+        "Rezeptur form"
     ],
-    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_text": "Registerkasse tse form",
     "pflegeort_href": "\/app?page=registerkasse-tse-form",
     "videos": []
 }

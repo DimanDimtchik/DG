@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-kasse-form-code",
     "label": "Register ID *",
-    "bereich": "registerkasse-kasse-form",
+    "bereich": "Registerkasse kasse form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required. maxlength: 32.",
-    "zweck": "Register ID * belongs to registerkasse-kasse-form. You enter or change the value at registerkasse-kasse-form. The help entry describes the field as the form shows it.",
+    "zweck": "Register ID * belongs to Registerkasse kasse form. You enter or change the value at Registerkasse kasse form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-kasse-form",
+        "Registerkasse kasse form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Buchhaltung",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_text": "Registerkasse kasse form",
     "pflegeort_href": "\/app?page=registerkasse-kasse-form",
     "videos": []
 }

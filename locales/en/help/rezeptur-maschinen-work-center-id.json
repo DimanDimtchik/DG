@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-maschinen-work-center-id",
     "label": "Machine",
-    "bereich": "rezeptur-maschinen",
+    "bereich": "Rezeptur maschinen",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Machine belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "zweck": "Machine belongs to Rezeptur maschinen. You enter or change the value at Rezeptur maschinen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "rezeptur-maschinen",
+        "Rezeptur maschinen",
         "Programm",
-        "rezeptur-form",
-        "rezeptur-maschine-form",
-        "auftrag",
-        "rezeptur-fliesslinien"
+        "Rezeptur form",
+        "Rezeptur maschine form",
+        "Auftrag",
+        "Rezeptur fliesslinien"
     ],
-    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_text": "Rezeptur maschinen",
     "pflegeort_href": "\/app?page=rezeptur-maschinen",
     "videos": []
 }

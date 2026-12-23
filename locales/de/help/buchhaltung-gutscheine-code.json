@@ -1,21 +1,21 @@
 {
     "id": "buchhaltung-gutscheine-code",
     "label": "Code",
-    "bereich": "buchhaltung-gutscheine",
+    "bereich": "Buchhaltung gutscheine",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 64.",
-    "zweck": "Code gehört zum Bereich buchhaltung-gutscheine. Der Wert wird unter buchhaltung-gutscheine eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Code gehört zum Bereich Buchhaltung gutscheine. Der Wert wird unter Buchhaltung gutscheine eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-gutscheine",
+        "Buchhaltung gutscheine",
         "Kasse",
         "Programm",
         "Kontakte",
         "Buchhaltung",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "buchhaltung-gutscheine",
+    "pflegeort_text": "Buchhaltung gutscheine",
     "pflegeort_href": "\/app?page=buchhaltung-gutscheine",
     "videos": []
 }

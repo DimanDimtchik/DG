@@ -1,17 +1,17 @@
 {
     "id": "buchhaltung-beleg-form-discount-percent",
     "label": "Skonto %",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form uses the field type number. min: 0. max: 100. step: 1.",
-    "zweck": "Skonto % belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "zweck": "Skonto % belongs to Buchhaltung beleg form. You enter or change the value at Buchhaltung beleg form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Buchhaltung"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

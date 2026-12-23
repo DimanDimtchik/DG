@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-form-notes",
     "label": "Notizen",
-    "bereich": "rezeptur-form",
+    "bereich": "Rezeptur form",
     "feld": "Textfeld",
     "typ": "Langtext",
     "muster": "",
     "validierung": "Höchstlänge: 1000.",
-    "zweck": "Notizen gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Notizen gehört zum Bereich Rezeptur form. Der Wert wird unter Rezeptur form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-form",
+        "Rezeptur form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
-    "pflegeort_text": "rezeptur-form",
+    "pflegeort_text": "Rezeptur form",
     "pflegeort_href": "\/app?page=rezeptur-form",
     "videos": []
 }

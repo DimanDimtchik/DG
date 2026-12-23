@@ -11,7 +11,7 @@
         "Manuelle Buchungen",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
     "pflegeort_text": "Manuelle Buchungen",
     "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",

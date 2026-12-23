@@ -1,18 +1,18 @@
 {
     "id": "hr-team-form-assets-stock-place-id",
     "label": "stock place id",
-    "bereich": "hr-team-form",
+    "bereich": "Hr team form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "stock place id gehört zum Bereich hr-team-form. Der Wert wird unter hr-team-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "stock place id gehört zum Bereich Hr team form. Der Wert wird unter Hr team form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-team-form",
+        "Hr team form",
         "Programm",
         "Einstellungen"
     ],
-    "pflegeort_text": "hr-team-form",
+    "pflegeort_text": "Hr team form",
     "pflegeort_href": "\/app?page=hr-team-form",
     "videos": []
 }

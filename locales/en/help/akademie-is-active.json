@@ -12,8 +12,8 @@
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "registerkasse-kasse-form"
+        "Rezeptur form",
+        "Registerkasse kasse form"
     ],
     "pflegeort_text": "Akademie",
     "pflegeort_href": "\/app?page=akademie",

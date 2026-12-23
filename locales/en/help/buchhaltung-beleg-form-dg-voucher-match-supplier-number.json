@@ -1,16 +1,16 @@
 {
     "id": "buchhaltung-beleg-form-dg-voucher-match-supplier-number",
     "label": "CRM-supplierennummer (optional, nur for Vorschlag)",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 50.",
-    "zweck": "CRM-supplierennummer (optional, nur for Vorschlag) belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "zweck": "CRM-supplierennummer (optional, nur for Vorschlag) belongs to Buchhaltung beleg form. You enter or change the value at Buchhaltung beleg form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form"
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

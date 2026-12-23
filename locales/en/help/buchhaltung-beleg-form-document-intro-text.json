@@ -1,18 +1,18 @@
 {
     "id": "buchhaltung-beleg-form-document-intro-text",
     "label": "Text vor den Positionen",
-    "bereich": "buchhaltung-beleg-form",
+    "bereich": "Buchhaltung beleg form",
     "feld": "Text area",
     "typ": "Long text",
     "muster": "",
     "validierung": "maxlength: 4000.",
-    "zweck": "Text vor den Positionen belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "zweck": "Text vor den Positionen belongs to Buchhaltung beleg form. You enter or change the value at Buchhaltung beleg form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-beleg-form",
+        "Buchhaltung beleg form",
         "Buchhaltung",
         "Programm"
     ],
-    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_text": "Buchhaltung beleg form",
     "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
     "videos": []
 }

@@ -1,17 +1,17 @@
 {
     "id": "zeiterfassung-konto-evidence",
     "label": "Proof (images \/ PDF, max. 5 × 10 MB)",
-    "bereich": "zeiterfassung-konto",
+    "bereich": "Zeiterfassung konto",
     "feld": "Input",
     "typ": "File",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Proof (images \/ PDF, max. 5 × 10 MB) belongs to zeiterfassung-konto. You enter or change the value at zeiterfassung-konto. The help entry describes the field as the form shows it.",
+    "zweck": "Proof (images \/ PDF, max. 5 × 10 MB) belongs to Zeiterfassung konto. You enter or change the value at Zeiterfassung konto. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-konto",
+        "Zeiterfassung konto",
         "Programm"
     ],
-    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_text": "Zeiterfassung konto",
     "pflegeort_href": "\/app?page=zeiterfassung-konto",
     "videos": []
 }

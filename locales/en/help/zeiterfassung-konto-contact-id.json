@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-konto-contact-id",
     "label": "Employees",
-    "bereich": "zeiterfassung-konto",
+    "bereich": "Zeiterfassung konto",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Employees belongs to zeiterfassung-konto. You enter or change the value at zeiterfassung-konto. The help entry describes the field as the form shows it.",
+    "zweck": "Employees belongs to Zeiterfassung konto. You enter or change the value at Zeiterfassung konto. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-konto",
+        "Zeiterfassung konto",
         "Programm",
         "Kontakte",
         "Dokumente",
         "Buchhaltung",
         "Einstellungen"
     ],
-    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_text": "Zeiterfassung konto",
     "pflegeort_href": "\/app?page=zeiterfassung-konto",
     "videos": []
 }

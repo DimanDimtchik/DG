@@ -1,17 +1,17 @@
 {
     "id": "hr-bewerber-form-privacy-consent",
     "label": "Einwilligung Datenschutz erfasst",
-    "bereich": "hr-bewerber-form",
+    "bereich": "Hr bewerber form",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Einwilligung Datenschutz erfasst gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Einwilligung Datenschutz erfasst gehört zum Bereich Hr bewerber form. Der Wert wird unter Hr bewerber form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-bewerber-form",
+        "Hr bewerber form",
         "Programm"
     ],
-    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_text": "Hr bewerber form",
     "pflegeort_href": "\/app?page=hr-bewerber-form",
     "videos": []
 }

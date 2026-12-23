@@ -13,7 +13,7 @@
         "Programm",
         "Buchhaltung",
         "Einstellungen",
-        "registerkasse-sitzung-schliessen"
+        "Registerkasse sitzung schliessen"
     ],
     "pflegeort_text": "Settings, Firmendaten",
     "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",

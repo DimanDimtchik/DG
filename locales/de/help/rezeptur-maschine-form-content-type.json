@@ -1,18 +1,18 @@
 {
     "id": "rezeptur-maschine-form-content-type",
     "label": "Art",
-    "bereich": "rezeptur-maschine-form",
+    "bereich": "Rezeptur maschine form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Art gehört zum Bereich rezeptur-maschine-form. Der Wert wird unter rezeptur-maschine-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Art gehört zum Bereich Rezeptur maschine form. Der Wert wird unter Rezeptur maschine form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-maschine-form",
+        "Rezeptur maschine form",
         "Programm",
-        "rezeptur-maschinen"
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_text": "Rezeptur maschine form",
     "pflegeort_href": "\/app?page=rezeptur-maschine-form",
     "videos": []
 }

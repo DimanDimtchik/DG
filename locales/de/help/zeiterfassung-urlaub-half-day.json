@@ -1,18 +1,18 @@
 {
     "id": "zeiterfassung-urlaub-half-day",
     "label": "Begründung",
-    "bereich": "zeiterfassung-urlaub",
+    "bereich": "Zeiterfassung urlaub",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Begründung gehört zum Bereich zeiterfassung-urlaub. Der Wert wird unter zeiterfassung-urlaub eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Begründung gehört zum Bereich Zeiterfassung urlaub. Der Wert wird unter Zeiterfassung urlaub eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-urlaub",
+        "Zeiterfassung urlaub",
         "Programm",
-        "zeiterfassung-abwesenheit"
+        "Zeiterfassung abwesenheit"
     ],
-    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_text": "Zeiterfassung urlaub",
     "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
     "videos": []
 }

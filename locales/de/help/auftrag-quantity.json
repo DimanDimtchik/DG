@@ -1,21 +1,21 @@
 {
     "id": "auftrag-quantity",
     "label": "Menge",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Menge gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Menge gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form",
-        "registerkasse-bon"
+        "Buchhaltung beleg form",
+        "Registerkasse bon"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

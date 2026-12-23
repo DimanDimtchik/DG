@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-abwesenheit-date-from",
     "label": "Von",
-    "bereich": "zeiterfassung-abwesenheit",
+    "bereich": "Zeiterfassung abwesenheit",
     "feld": "Eingabe",
     "typ": "Datum",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
-    "zweck": "Von gehört zum Bereich zeiterfassung-abwesenheit. Der Wert wird unter zeiterfassung-abwesenheit eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Von gehört zum Bereich Zeiterfassung abwesenheit. Der Wert wird unter Zeiterfassung abwesenheit eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-abwesenheit",
+        "Zeiterfassung abwesenheit",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Bon-Journal",
-        "rezeptur-maschinen"
+        "Rezeptur maschinen"
     ],
-    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_text": "Zeiterfassung abwesenheit",
     "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
     "videos": []
 }

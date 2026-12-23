@@ -1,17 +1,17 @@
 {
     "id": "zeiterfassung-urlaub-days-entitled",
     "label": "Entitlement days",
-    "bereich": "zeiterfassung-urlaub",
+    "bereich": "Zeiterfassung urlaub",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form marks the field as required. The form uses the field type number. min: 0. max: 366. step: 0.5.",
-    "zweck": "Entitlement days belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "zweck": "Entitlement days belongs to Zeiterfassung urlaub. You enter or change the value at Zeiterfassung urlaub. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-urlaub",
+        "Zeiterfassung urlaub",
         "Programm"
     ],
-    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_text": "Zeiterfassung urlaub",
     "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
     "videos": []
 }

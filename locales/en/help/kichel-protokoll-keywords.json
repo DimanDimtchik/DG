@@ -1,17 +1,17 @@
 {
     "id": "kichel-protokoll-keywords",
     "label": "Keywords (comma)",
-    "bereich": "kichel-protokoll",
+    "bereich": "Kichel protokoll",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 500.",
-    "zweck": "Keywords (comma) belongs to kichel-protokoll. You enter or change the value at kichel-protokoll. The help entry describes the field as the form shows it.",
+    "zweck": "Keywords (comma) belongs to Kichel protokoll. You enter or change the value at Kichel protokoll. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "kichel-protokoll",
+        "Kichel protokoll",
         "Programm"
     ],
-    "pflegeort_text": "kichel-protokoll",
+    "pflegeort_text": "Kichel protokoll",
     "pflegeort_href": "\/app?page=kichel-protokoll",
     "videos": []
 }

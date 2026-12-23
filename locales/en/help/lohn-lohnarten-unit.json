@@ -12,8 +12,8 @@
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "rezeptur-maschinen"
+        "Rezeptur form",
+        "Rezeptur maschinen"
     ],
     "pflegeort_text": "Lohnarten",
     "pflegeort_href": "\/app?page=lohn-lohnarten",

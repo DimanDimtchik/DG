@@ -1,21 +1,21 @@
 {
     "id": "hr-vertragsvorlage-form-title",
     "label": "Titel",
-    "bereich": "hr-vertragsvorlage-form",
+    "bereich": "Hr vertragsvorlage form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 255.",
-    "zweck": "Titel gehört zum Bereich hr-vertragsvorlage-form. Der Wert wird unter hr-vertragsvorlage-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Titel gehört zum Bereich Hr vertragsvorlage form. Der Wert wird unter Hr vertragsvorlage form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-vertragsvorlage-form",
+        "Hr vertragsvorlage form",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_text": "Hr vertragsvorlage form",
     "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
     "videos": []
 }

@@ -1,17 +1,17 @@
 {
     "id": "artikel-leistungen-standard-import-confirm",
     "label": "Confirm transfer",
-    "bereich": "Leistungen",
+    "bereich": "Artikel",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Confirm transfer belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "zweck": "Confirm transfer belongs to Artikel. You enter or change the value at Artikel. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "Leistungen",
+        "Artikel",
         "Einstellungen"
     ],
-    "pflegeort_text": "Leistungen",
+    "pflegeort_text": "Artikel",
     "pflegeort_href": "\/app?page=artikel-leistungen",
     "videos": []
 }

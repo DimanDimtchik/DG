@@ -1,20 +1,20 @@
 {
     "id": "auftrag-fulfillment-status",
     "label": "New status",
-    "bereich": "auftrag",
+    "bereich": "Auftrag",
     "feld": "Selection",
     "typ": "Selection",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "New status belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "zweck": "New status belongs to Auftrag. You enter or change the value at Auftrag. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "auftrag",
+        "Auftrag",
         "Programm",
         "Einstellungen",
         "Aufträge",
         "Board"
     ],
-    "pflegeort_text": "auftrag",
+    "pflegeort_text": "Auftrag",
     "pflegeort_href": "\/app?page=auftrag",
     "videos": []
 }

@@ -1,18 +1,18 @@
 {
     "id": "buchhaltung-anlagenbuch-form-acquisition-cost-net",
     "label": "acquisition cost netto (€) *",
-    "bereich": "buchhaltung-anlagenbuch-form",
+    "bereich": "Buchhaltung anlagenbuch form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "acquisition cost netto (€) * belongs to buchhaltung-anlagenbuch-form. You enter or change the value at buchhaltung-anlagenbuch-form. The help entry describes the field as the form shows it.",
+    "zweck": "acquisition cost netto (€) * belongs to Buchhaltung anlagenbuch form. You enter or change the value at Buchhaltung anlagenbuch form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung anlagenbuch form",
         "Buchhaltung",
         "Anlagenbuch"
     ],
-    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_text": "Buchhaltung anlagenbuch form",
     "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
     "videos": []
 }

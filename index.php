@@ -10502,7 +10502,7 @@ switch ($path) {
                 exit;
             }
             $academyView = trim((string) ($_GET['view'] ?? 'meine'));
-            if (!in_array($academyView, ['meine', 'katalog', 'kurs', 'modul', 'admin', 'hr', 'video-vorschau'], true)) {
+            if (!in_array($academyView, ['meine', 'katalog', 'kurs', 'modul', 'clip', 'admin', 'hr', 'video-vorschau'], true)) {
                 $academyView = 'meine';
             }
             if ($academyView === 'admin' || $academyView === 'hr' || $academyView === 'video-vorschau') {
@@ -10586,6 +10586,16 @@ switch ($path) {
                 if ($academyModule === null) {
                     Flash::set('error', CommunicationUiText::message('Video nicht gefunden.'));
                     header('Location: /app?page=akademie&view=admin&admin_tab=videos', true, 302);
+                    exit;
+                }
+            }
+            if ($academyView === 'clip') {
+                $clipReady = $academyModule !== null
+                    && !empty($academyModule['is_active'])
+                    && AcademyRepository::moduleHasPlayableVideo($academyModule);
+                if (!$clipReady) {
+                    Flash::set('error', HrUiText::message('Video nicht gefunden.'));
+                    header('Location: /app?page=akademie', true, 302);
                     exit;
                 }
             }

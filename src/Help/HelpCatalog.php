@@ -415,6 +415,9 @@ final class HelpCatalog
             $href = '';
             if ($playable && $moduleId > 0 && $courseSlug !== '' && preg_match('/^[a-z0-9][a-z0-9-]*$/', $courseSlug) === 1) {
                 $href = '/app?page=akademie&view=modul&slug=' . rawurlencode($courseSlug) . '&module_id=' . $moduleId;
+            } elseif ($playable && $moduleId > 0) {
+                // Schulungsclips liegen oft ohne Kurs vor. Der Clip bleibt trotzdem abspielbar.
+                $href = '/app?page=akademie&view=clip&module_id=' . $moduleId;
             }
             $index[$slug] = [
                 'playable' => $playable,

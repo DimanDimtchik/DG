@@ -10,7 +10,7 @@
     "abhaengigkeiten": [
         "Zeitplan",
         "Programm",
-        "auftrag"
+        "Auftrag"
     ],
     "pflegeort_text": "Zeitplan",
     "pflegeort_href": "\/app?page=auftraege-zeitplan",

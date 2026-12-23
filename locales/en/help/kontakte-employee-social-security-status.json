@@ -10,7 +10,7 @@
     "abhaengigkeiten": [
         "Kontakte",
         "Programm",
-        "kontakte-detail"
+        "Kontakte detail"
     ],
     "pflegeort_text": "Kontakte",
     "pflegeort_href": "\/app?page=kontakte",

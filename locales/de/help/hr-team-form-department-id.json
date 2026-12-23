@@ -1,20 +1,20 @@
 {
     "id": "hr-team-form-department-id",
     "label": "Abteilung *",
-    "bereich": "hr-team-form",
+    "bereich": "Hr team form",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Abteilung * gehört zum Bereich hr-team-form. Der Wert wird unter hr-team-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Abteilung * gehört zum Bereich Hr team form. Der Wert wird unter Hr team form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "hr-team-form",
+        "Hr team form",
         "Programm",
         "Akademie",
-        "hr-stelle-form",
+        "Hr stelle form",
         "Einstellungen"
     ],
-    "pflegeort_text": "hr-team-form",
+    "pflegeort_text": "Hr team form",
     "pflegeort_href": "\/app?page=hr-team-form",
     "videos": []
 }

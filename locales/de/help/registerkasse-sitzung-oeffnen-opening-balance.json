@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-sitzung-oeffnen-opening-balance",
     "label": "Anfangsbestand (EUR) *",
-    "bereich": "registerkasse-sitzung-oeffnen",
+    "bereich": "Registerkasse sitzung oeffnen",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "Anfangsbestand (EUR) * gehört zum Bereich registerkasse-sitzung-oeffnen. Der Wert wird unter registerkasse-sitzung-oeffnen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Anfangsbestand (EUR) * gehört zum Bereich Registerkasse sitzung oeffnen. Der Wert wird unter Registerkasse sitzung oeffnen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "registerkasse-sitzung-oeffnen",
+        "Registerkasse sitzung oeffnen",
         "Kasse",
         "Buchhaltung",
         "Programm",
-        "registerkasse-sitzung-schliessen",
+        "Registerkasse sitzung schliessen",
         "Kassen"
     ],
-    "pflegeort_text": "registerkasse-sitzung-oeffnen",
+    "pflegeort_text": "Registerkasse sitzung oeffnen",
     "pflegeort_href": "\/app?page=registerkasse-sitzung-oeffnen",
     "videos": []
 }

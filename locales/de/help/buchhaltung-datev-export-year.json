@@ -1,16 +1,16 @@
 {
     "id": "buchhaltung-datev-export-year",
     "label": "Geschäftsjahr",
-    "bereich": "buchhaltung-datev-export",
+    "bereich": "Buchhaltung datev export",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Geschäftsjahr gehört zum Bereich buchhaltung-datev-export. Der Wert wird unter buchhaltung-datev-export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Geschäftsjahr gehört zum Bereich Buchhaltung datev export. Der Wert wird unter Buchhaltung datev export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "buchhaltung-datev-export"
+        "Buchhaltung datev export"
     ],
-    "pflegeort_text": "buchhaltung-datev-export",
+    "pflegeort_text": "Buchhaltung datev export",
     "pflegeort_href": "\/app?page=buchhaltung-datev-export",
     "videos": []
 }

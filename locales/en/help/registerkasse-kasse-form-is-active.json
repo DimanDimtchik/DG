@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-kasse-form-is-active",
     "label": "Active",
-    "bereich": "registerkasse-kasse-form",
+    "bereich": "Registerkasse kasse form",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Active belongs to registerkasse-kasse-form. You enter or change the value at registerkasse-kasse-form. The help entry describes the field as the form shows it.",
+    "zweck": "Active belongs to Registerkasse kasse form. You enter or change the value at Registerkasse kasse form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-kasse-form",
+        "Registerkasse kasse form",
         "Kasse",
         "Programm",
         "Buchhaltung",
         "Akademie",
-        "rezeptur-form"
+        "Rezeptur form"
     ],
-    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_text": "Registerkasse kasse form",
     "pflegeort_href": "\/app?page=registerkasse-kasse-form",
     "videos": []
 }

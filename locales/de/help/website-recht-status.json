@@ -1,21 +1,21 @@
 {
     "id": "website-recht-status",
     "label": "Status (Tab)",
-    "bereich": "website-recht",
+    "bereich": "Website recht",
     "feld": "Auswahl",
     "typ": "Auswahl",
     "muster": "",
     "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
-    "zweck": "Status (Tab) gehört zum Bereich website-recht. Der Wert wird unter website-recht eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Status (Tab) gehört zum Bereich Website recht. Der Wert wird unter Website recht eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "website-recht",
+        "Website recht",
         "Kasse",
         "Programm",
         "Kontakte",
         "Rechtstexte",
         "Dokumente"
     ],
-    "pflegeort_text": "website-recht",
+    "pflegeort_text": "Website recht",
     "pflegeort_href": "\/app?page=website-recht",
     "videos": []
 }

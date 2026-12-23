@@ -1,21 +1,21 @@
 {
     "id": "reklamation-form-article-id",
     "label": "Artikel-ID",
-    "bereich": "reklamation-form",
+    "bereich": "Reklamation form",
     "feld": "Eingabe",
     "typ": "Zahl",
     "muster": "",
     "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0.",
-    "zweck": "Artikel-ID gehört zum Bereich reklamation-form. Der Wert wird unter reklamation-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "Artikel-ID gehört zum Bereich Reklamation form. Der Wert wird unter Reklamation form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "reklamation-form",
+        "Reklamation form",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-form",
-        "buchhaltung-anlagenbuch-form"
+        "Rezeptur form",
+        "Buchhaltung anlagenbuch form"
     ],
-    "pflegeort_text": "reklamation-form",
+    "pflegeort_text": "Reklamation form",
     "pflegeort_href": "\/app?page=reklamation-form",
     "videos": []
 }

@@ -1,17 +1,17 @@
 {
     "id": "hr-bewerber-form-cover-letter",
     "label": "Cover letter \/ free text",
-    "bereich": "hr-bewerber-form",
+    "bereich": "Hr bewerber form",
     "feld": "Text area",
     "typ": "Long text",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Cover letter \/ free text belongs to hr-bewerber-form. You enter or change the value at hr-bewerber-form. The help entry describes the field as the form shows it.",
+    "zweck": "Cover letter \/ free text belongs to Hr bewerber form. You enter or change the value at Hr bewerber form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "hr-bewerber-form",
+        "Hr bewerber form",
         "Programm"
     ],
-    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_text": "Hr bewerber form",
     "pflegeort_href": "\/app?page=hr-bewerber-form",
     "videos": []
 }

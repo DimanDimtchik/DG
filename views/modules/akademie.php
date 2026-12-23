@@ -318,6 +318,38 @@ $riskClass = static function (?string $level): string {
     <?php endif; ?>
   </section>
 
+  <?php elseif ($academyView === 'clip' && $academyModule !== null) : ?>
+  <?php
+    $videoPath = trim((string) ($academyModule['video_path'] ?? ''));
+    $hasVideo = $videoPath !== '' && is_file(DG_STORAGE . '/' . ltrim($videoPath, '/'));
+    $vttPath = trim((string) ($academyModule['subtitle_vtt_path'] ?? ''));
+    $hasVtt = $vttPath !== '' && is_file(DG_STORAGE . '/' . ltrim($vttPath, '/'));
+    $academyReadingText = AcademyModulePresentation::readingText($academyModule);
+  ?>
+  <section class="dg-panel dg-academy-player-wrap">
+    <h2 class="dg-subsection-title"><?= View::escape((string) ($academyModule['title'] ?? '')) ?></h2>
+    <?php if ($hasVideo) : ?>
+    <video id="dg-academy-video" class="dg-academy-player" controls playsinline>
+      <source src="/app?page=akademie&amp;download=video&amp;module_id=<?= (int) ($academyModule['id'] ?? 0) ?>" type="video/mp4">
+      <?php if ($hasVtt) : ?>
+        <track kind="subtitles" src="/app?page=akademie&amp;download=vtt&amp;module_id=<?= (int) ($academyModule['id'] ?? 0) ?>" srclang="de" label="Deutsch" default>
+      <?php endif; ?>
+    </video>
+    <?php else : ?>
+      <p class="dg-muted"><?= HrUiText::e('Keine Videodatei hinterlegt.') ?></p>
+    <?php endif; ?>
+
+    <?php if ($academyReadingText !== '') : ?>
+    <div class="dg-academy-reading">
+      <h3 class="dg-academy-reading__title"><?= HrUiText::e('Zum Nachlesen') ?></h3>
+      <div class="dg-academy-reading__body"><?= nl2br(View::escape($academyReadingText)) ?></div>
+    </div>
+    <?php endif; ?>
+    <div class="dg-form-actions">
+      <a class="dg-button" href="/app?page=akademie"><?= HrUiText::e('Zur Akademie') ?></a>
+    </div>
+  </section>
+
   <?php elseif ($academyView === 'video-vorschau' && $canManageAcademy && $academyModule !== null) : ?>
   <?php
     $videoPath = trim((string) ($academyModule['video_path'] ?? ''));

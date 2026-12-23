@@ -1,21 +1,21 @@
 {
     "id": "registerkasse-sitzung-oeffnen-opening-balance",
     "label": "Opening balance (EUR) *",
-    "bereich": "registerkasse-sitzung-oeffnen",
+    "bereich": "Registerkasse sitzung oeffnen",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "The form marks the field as required.",
-    "zweck": "Opening balance (EUR) * belongs to registerkasse-sitzung-oeffnen. You enter or change the value at registerkasse-sitzung-oeffnen. The help entry describes the field as the form shows it.",
+    "zweck": "Opening balance (EUR) * belongs to Registerkasse sitzung oeffnen. You enter or change the value at Registerkasse sitzung oeffnen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "registerkasse-sitzung-oeffnen",
+        "Registerkasse sitzung oeffnen",
         "Kasse",
         "Buchhaltung",
         "Programm",
-        "registerkasse-sitzung-schliessen",
+        "Registerkasse sitzung schliessen",
         "Kassen"
     ],
-    "pflegeort_text": "registerkasse-sitzung-oeffnen",
+    "pflegeort_text": "Registerkasse sitzung oeffnen",
     "pflegeort_href": "\/app?page=registerkasse-sitzung-oeffnen",
     "videos": []
 }

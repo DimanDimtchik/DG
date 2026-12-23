@@ -12,8 +12,8 @@
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "buchhaltung-beleg-form",
-        "registerkasse-bon"
+        "Buchhaltung beleg form",
+        "Registerkasse bon"
     ],
     "pflegeort_text": "Belege",
     "pflegeort_href": "\/app?page=buchhaltung-belege",

@@ -1,16 +1,16 @@
 {
     "id": "zeiterfassung-rueckstellung-confirm-book",
-    "label": "confirm_book",
-    "bereich": "zeiterfassung-rueckstellung",
+    "label": "confirm book",
+    "bereich": "Zeiterfassung rueckstellung",
     "feld": "Eingabe",
     "typ": "Ja\/Nein",
     "muster": "",
     "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
-    "zweck": "confirm_book gehört zum Bereich zeiterfassung-rueckstellung. Der Wert wird unter zeiterfassung-rueckstellung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "confirm book gehört zum Bereich Zeiterfassung rueckstellung. Der Wert wird unter Zeiterfassung rueckstellung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "zeiterfassung-rueckstellung"
+        "Zeiterfassung rueckstellung"
     ],
-    "pflegeort_text": "zeiterfassung-rueckstellung",
+    "pflegeort_text": "Zeiterfassung rueckstellung",
     "pflegeort_href": "\/app?page=zeiterfassung-rueckstellung",
     "videos": []
 }

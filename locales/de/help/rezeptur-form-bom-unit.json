@@ -1,21 +1,21 @@
 {
     "id": "rezeptur-form-bom-unit",
     "label": "— keiner —",
-    "bereich": "rezeptur-form",
+    "bereich": "Rezeptur form",
     "feld": "Eingabe",
     "typ": "Text",
     "muster": "",
     "validierung": "Höchstlänge: 32.",
-    "zweck": "— keiner — gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "zweck": "— keiner — gehört zum Bereich Rezeptur form. Der Wert wird unter Rezeptur form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
     "abhaengigkeiten": [
-        "rezeptur-form",
+        "Rezeptur form",
         "Kasse",
         "Programm",
         "Buchhaltung",
-        "rezeptur-maschinen",
-        "buchhaltung-beleg-form"
+        "Rezeptur maschinen",
+        "Buchhaltung beleg form"
     ],
-    "pflegeort_text": "rezeptur-form",
+    "pflegeort_text": "Rezeptur form",
     "pflegeort_href": "\/app?page=rezeptur-form",
     "videos": []
 }

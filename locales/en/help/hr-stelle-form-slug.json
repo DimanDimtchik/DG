@@ -1,21 +1,21 @@
 {
     "id": "hr-stelle-form-slug",
     "label": "Short URL (slug)",
-    "bereich": "hr-stelle-form",
+    "bereich": "Hr stelle form",
     "feld": "Input",
     "typ": "Text",
     "muster": "",
     "validierung": "maxlength: 191.",
-    "zweck": "Short URL (slug) belongs to hr-stelle-form. You enter or change the value at hr-stelle-form. The help entry describes the field as the form shows it.",
+    "zweck": "Short URL (slug) belongs to Hr stelle form. You enter or change the value at Hr stelle form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "hr-stelle-form",
+        "Hr stelle form",
         "Programm",
         "Rechtstexte",
         "Akademie",
         "Seiten",
-        "website-seite-form"
+        "Website seite form"
     ],
-    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_text": "Hr stelle form",
     "pflegeort_href": "\/app?page=hr-stelle-form",
     "videos": []
 }

@@ -1,16 +1,16 @@
 {
     "id": "zeiterfassung-rueckstellung-year",
     "label": "Year (as of 31.12.)",
-    "bereich": "zeiterfassung-rueckstellung",
+    "bereich": "Zeiterfassung rueckstellung",
     "feld": "Input",
     "typ": "Number",
     "muster": "",
     "validierung": "The form marks the field as required. The form uses the field type number. min: 2000. max: 2100.",
-    "zweck": "Year (as of 31.12.) belongs to zeiterfassung-rueckstellung. You enter or change the value at zeiterfassung-rueckstellung. The help entry describes the field as the form shows it.",
+    "zweck": "Year (as of 31.12.) belongs to Zeiterfassung rueckstellung. You enter or change the value at Zeiterfassung rueckstellung. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-rueckstellung"
+        "Zeiterfassung rueckstellung"
     ],
-    "pflegeort_text": "zeiterfassung-rueckstellung",
+    "pflegeort_text": "Zeiterfassung rueckstellung",
     "pflegeort_href": "\/app?page=zeiterfassung-rueckstellung",
     "videos": []
 }

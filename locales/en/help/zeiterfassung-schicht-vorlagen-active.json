@@ -1,21 +1,21 @@
 {
     "id": "zeiterfassung-schicht-vorlagen-active",
     "label": "Active",
-    "bereich": "zeiterfassung-schicht-vorlagen",
+    "bereich": "Zeiterfassung schicht vorlagen",
     "feld": "Input",
     "typ": "Yes\/No",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Active belongs to zeiterfassung-schicht-vorlagen. You enter or change the value at zeiterfassung-schicht-vorlagen. The help entry describes the field as the form shows it.",
+    "zweck": "Active belongs to Zeiterfassung schicht vorlagen. You enter or change the value at Zeiterfassung schicht vorlagen. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "zeiterfassung-schicht-vorlagen",
+        "Zeiterfassung schicht vorlagen",
         "Kasse",
         "Kontakte",
         "Programm",
         "Buchhaltung",
         "Gutschein-Flyer"
     ],
-    "pflegeort_text": "zeiterfassung-schicht-vorlagen",
+    "pflegeort_text": "Zeiterfassung schicht vorlagen",
     "pflegeort_href": "\/app?page=zeiterfassung-schicht-vorlagen",
     "videos": []
 }

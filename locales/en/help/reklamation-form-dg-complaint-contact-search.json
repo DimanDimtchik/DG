@@ -1,16 +1,16 @@
 {
     "id": "reklamation-form-dg-complaint-contact-search",
     "label": "Customer \/ contact",
-    "bereich": "reklamation-form",
+    "bereich": "Reklamation form",
     "feld": "Input",
     "typ": "Search",
     "muster": "",
     "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
-    "zweck": "Customer \/ contact belongs to reklamation-form. You enter or change the value at reklamation-form. The help entry describes the field as the form shows it.",
+    "zweck": "Customer \/ contact belongs to Reklamation form. You enter or change the value at Reklamation form. The help entry describes the field as the form shows it.",
     "abhaengigkeiten": [
-        "reklamation-form"
+        "Reklamation form"
     ],
-    "pflegeort_text": "reklamation-form",
+    "pflegeort_text": "Reklamation form",
     "pflegeort_href": "\/app?page=reklamation-form",
     "videos": []
 }
