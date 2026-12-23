@@ -7,7 +7,7 @@
 > Videos bleiben die Akademie-Clips. Die Feldhilfe verlinkt den vorhandenen Hilfe-Eintrag, keinen zweiten Player.
 > **Nicht** diese Serie: phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · Hilfe für Kundenkonten · Vorankündigung in der Mitarbeiter-App · Git-Umbau.
 
-Stand: **2026-12-23** — **HV0 ✅** Plan. Als Nächstes **VA1**. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Vorankündigung braucht die nächste freie Nummer, heute `197`. Die Feldhilfe braucht keine Migration. Git: kurzer Branch von `dev`, Pull Request nach `dev`. Dev `ganz-om.de` liest `/var/www/dg-crm/dev/`.
+Stand: **2026-12-23** — **HV0–HV2 ✅** · **VA1–VA4 ✅** · **FH1–FH6 ✅**. Die Serie ist erledigt. Letzte Migration auf diesem Stand: `197_user_notice_acks.sql`. Git: kurzer Branch von `dev`, Pull Request nach `dev`. Dev `ganz-om.de` liest `/var/www/dg-crm/dev/`.
 
 ---
 
@@ -120,18 +120,18 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | ID | Aufgabe | Dateien | Prüfung | Status |
 |----|---------|---------|---------|--------|
 | HV0 | Plan | `docs/VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md`, `docs/HILFE-REST-PLAN.md`, `docs/TODOS.md` | Plan liegt vor | [x] |
-| VA1 | Meldungen lesen, Deutsch und Englisch, kaputte Datei überspringen | `src/Help/NoticeCatalog.php`, `src/autoload.php`, `bin/hilfe-va1-selftest.php` | Selftest | [ ] |
-| VA2 | Lesestand je Benutzer | `database/migrations/197_user_notice_acks.sql`, `src/Help/NoticeAckStore.php`, `src/autoload.php`, `bin/hilfe-va2-selftest.php` | Selftest. Nummer anpassen, falls `197` schon vergeben ist | [ ] |
-| VA3 | Seite nach der Anmeldung, alle ungelesenen Meldungen, Ziel danach | `views/modules/vorankuendigung.php`, `index.php`, `src/Auth/AuthService.php`, `src/Install/InstallAuthGate.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-va3-selftest.php` | Selftest + Guard. Noch keine erste Produktmeldung | [ ] |
-| VA4 | Bestätigen, Audit, Support ohne Speichern, Kundenkonto ohne Seite | `index.php`, `views/modules/vorankuendigung.php`, `src/Help/NoticeAckStore.php`, `src/Security/AuditLog.php` nur falls der Aufruf dort fehlt, `bin/hilfe-va4-selftest.php` | Selftest + Guard | [ ] |
-| FH1 | Kennung und Taste **Hilfe**, Rückweg von der Detailansicht | `src/Help/HelpCatalog.php`, `src/Help/HelpFieldScanner.php`, `views/partials/help-field.php`, `views/modules/hilfe-detail.php`, `index.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-fh1-selftest.php` | Selftest + Guard. Noch keine Maske außer der Probe im Selftest | [ ] |
-| FH2 | Taste an den 190 Feldern mit Pflegeort Kontakte | `views/modules/kontakte-form.php`, `views/modules/kontakte.php`, `views/partials/employee-data-field-inputs.php`, `views/partials/bank-account-card.php`, `views/partials/hr-personnel-events.php`, `views/partials/staff-access-invite.php`, `views/partials/employee-data-wage-assignments.php`, `views/partials/employment-contract-generate.php`, `views/partials/contact-company-employee-card.php`, `views/partials/employee-data-form.php`, `views/partials/contact-import-sonstiges-conflict.php`, `views/partials/contact-import-sonstiges-remap.php`, `views/partials/contact-import-sonstiges-identity.php`, `views/partials/contact-import-sonstiges-skipped.php`, `views/partials/contact-import-sonstiges-staff.php`, `views/partials/contact-import-soft-match.php`, `views/partials/contact-signature-history.php`, `bin/hilfe-fh2-selftest.php` | Selftest + Guard | [ ] |
-| FH3 | Taste an den Feldern der Einstellungen | `views/settings/tab-*.php`, `views/settings/partials/` nur bei Katalogfeldern, `bin/hilfe-fh3-selftest.php` | Selftest + Guard | [ ] |
-| FH4 | Taste an Buchhaltung und Belegen | Views, deren Pflegeort mit `buchhaltung` beginnt, `bin/hilfe-fh4-selftest.php` | Selftest + Guard | [ ] |
-| FH5 | Taste an den übrigen CRM-Masken mit Katalogfeldern | restliche `views/modules/` mit Pflegeort `/app?page=`, `bin/hilfe-fh5-selftest.php` | Selftest vergleicht Katalog und Masken | [ ] |
-| FH6 | Erste Meldung: Vorankündigung und Feldhilfe sind da | `locales/de/notice/*.json`, `locales/en/notice/*.json`, `bin/hilfe-fh6-selftest.php` | Selftest | [ ] |
-| HV1 | Browser auf Dev: Anmeldung mit mehreren Meldungen, Bestätigung, Feldhilfe, Kundenkonto ohne beides | Befund der Probe | Probe auf `ganz-om.de` + `php bin/hilfe-hv1-selftest.php` | [ ] |
-| HV2 | Closeout: Plan und `TODOS.md` abhaken | `docs/VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md`, `docs/TODOS.md`, `docs/HILFE-REST-PLAN.md` | Plan nennt die Serie erledigt | [ ] |
+| VA1 | Meldungen lesen, Deutsch und Englisch, kaputte Datei überspringen | `src/Help/NoticeCatalog.php`, `src/autoload.php`, `bin/hilfe-va1-selftest.php` | Selftest | [x] |
+| VA2 | Lesestand je Benutzer | `database/migrations/197_user_notice_acks.sql`, `src/Help/NoticeAckStore.php`, `src/autoload.php`, `bin/hilfe-va2-selftest.php` | Selftest. Nummer anpassen, falls `197` schon vergeben ist | [x] |
+| VA3 | Seite nach der Anmeldung, alle ungelesenen Meldungen, Ziel danach | `views/modules/vorankuendigung.php`, `index.php`, `src/Auth/AuthService.php`, `src/Install/InstallAuthGate.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-va3-selftest.php` | Selftest + Guard. Noch keine erste Produktmeldung | [x] |
+| VA4 | Bestätigen, Audit, Support ohne Speichern, Kundenkonto ohne Seite | `index.php`, `views/modules/vorankuendigung.php`, `src/Help/NoticeAckStore.php`, `src/Security/AuditLog.php` nur falls der Aufruf dort fehlt, `bin/hilfe-va4-selftest.php` | Selftest + Guard | [x] |
+| FH1 | Kennung und Taste **Hilfe**, Rückweg von der Detailansicht | `src/Help/HelpCatalog.php`, `src/Help/HelpFieldScanner.php`, `views/partials/help-field.php`, `views/modules/hilfe-detail.php`, `index.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-fh1-selftest.php` | Selftest + Guard. Noch keine Maske außer der Probe im Selftest | [x] |
+| FH2 | Taste an den 190 Feldern mit Pflegeort Kontakte | `views/modules/kontakte-form.php`, `views/modules/kontakte.php`, `views/partials/employee-data-field-inputs.php`, `views/partials/bank-account-card.php`, `views/partials/hr-personnel-events.php`, `views/partials/staff-access-invite.php`, `views/partials/employee-data-wage-assignments.php`, `views/partials/employment-contract-generate.php`, `views/partials/contact-company-employee-card.php`, `views/partials/employee-data-form.php`, `views/partials/contact-import-sonstiges-conflict.php`, `views/partials/contact-import-sonstiges-remap.php`, `views/partials/contact-import-sonstiges-identity.php`, `views/partials/contact-import-sonstiges-skipped.php`, `views/partials/contact-import-sonstiges-staff.php`, `views/partials/contact-import-soft-match.php`, `views/partials/contact-signature-history.php`, `bin/hilfe-fh2-selftest.php` | Selftest + Guard | [x] |
+| FH3 | Taste an den Feldern der Einstellungen | `views/settings/tab-*.php`, `views/settings/partials/` nur bei Katalogfeldern, `bin/hilfe-fh3-selftest.php` | Selftest + Guard | [x] |
+| FH4 | Taste an Buchhaltung und Belegen | Views, deren Pflegeort mit `buchhaltung` beginnt, `bin/hilfe-fh4-selftest.php` | Selftest + Guard | [x] |
+| FH5 | Taste an den übrigen CRM-Masken mit Katalogfeldern | restliche `views/modules/` mit Pflegeort `/app?page=`, `bin/hilfe-fh5-selftest.php` | Selftest vergleicht Katalog und Masken | [x] |
+| FH6 | Erste Meldung: Vorankündigung und Feldhilfe sind da | `locales/de/notice/*.json`, `locales/en/notice/*.json`, `bin/hilfe-fh6-selftest.php` | Selftest | [x] |
+| HV1 | Browser auf Dev: Anmeldung mit mehreren Meldungen, Bestätigung, Feldhilfe, Kundenkonto ohne beides | Befund der Probe | Probe auf `ganz-om.de` + `php bin/hilfe-hv1-selftest.php` | [x] |
+| HV2 | Closeout: Plan und `TODOS.md` abhaken | `docs/VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md`, `docs/TODOS.md`, `docs/HILFE-REST-PLAN.md` | Plan nennt die Serie erledigt | [x] |
 
 **Chat-Prompt:** `Nur Mini-ID VA1 laut docs/VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
 
@@ -144,6 +144,10 @@ FH1 liefert die Taste als Partial. Die Masken rufen das Partial erst ab **FH2** 
 FH5 nimmt jedes Katalogfeld auf einer CRM-Maske auf, das FH2 bis FH4 noch nicht gesetzt haben. Fehlt ein Feld in der Maske, schlägt der Selftest fehl.
 
 **HV0 2026-12-23:** Plan geschrieben. Hilfe-Seiten und Git-Umbau bleiben in [`HILFE-REST-PLAN.md`](HILFE-REST-PLAN.md). Als Nächstes **VA1**.
+
+**HV1 2026-12-23:** Dev-Probe auf `ganz-om.de`. Nach der Anmeldung blieb die Seite **Vorankündigung** ohne die ungelesenen Meldungen, weil der Rahmen die Liste nicht an die Ansicht reichte. `index.php` übergibt die Meldungen. Der Upload ohne `rsync` nimmt `locales/` mit. Geprüft: mehrere Meldungen, die älteste zuerst; **Gelesen und weiter**; eine weitere Meldung allein; Taste **Hilfe** an der Umsatzsteueridentifikationsnummer mit Rückweg; Kundenkonto ohne beides; Support-Session ohne Speichern. Probemeldungen `hv1-probe-aelter`, `hv1-probe-spaeter`, `hv1-probe-weitere` und Probe-Benutzer `hilfe-hv1-admin`, `hilfe-hv1-ma`, `hilfe-hv1-kunde` liegen nur auf der Dev-Instanz. Die erste echte Meldung bleibt im Katalog. Der Fix liegt auf `origin/dev` (`45ce6c1a`, PR #362).
+
+**HV2 2026-12-23:** Plan, `TODOS.md` und `HILFE-REST-PLAN.md` haken die Serie ab. **VA1–VA4**, **FH1–FH6** und **HV1** liegen auf `origin/dev` (PR #352 bis #362). Die Serie Vorankündigung und Feldhilfe ist erledigt. Spätere Arbeit bleibt die eigene Serie weiter unten.
 
 ---
 
