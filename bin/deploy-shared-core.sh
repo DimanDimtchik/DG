@@ -257,7 +257,7 @@ else
     --exclude='config/users.php' \
     --exclude='config/license.php' \
     index.php bootstrap.php .htaccess cron.php composer.json composer.lock \
-    assets config src views database bin downloads vendor "${SHARED_CORE_TEMPLATES}" 2>/dev/null \
+    assets config src views database bin downloads vendor locales "${SHARED_CORE_TEMPLATES}" 2>/dev/null \
     | "${SSH_BASE[@]}" "${USER_NAME}@${HOST_NAME}" \
       "mkdir -p '${REMOTE_PATH}' && tar -xzf - -C '${REMOTE_PATH}'"
 fi

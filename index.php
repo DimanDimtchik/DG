@@ -15223,6 +15223,8 @@ switch ($path) {
         $hilfeEntry = $hilfeEntry ?? null;
         $hilfeCareAllowed = $hilfeCareAllowed ?? false;
         $hilfeFromMask = $hilfeFromMask ?? false;
+        $noticeEntries = $noticeEntries ?? [];
+        $noticeSavesAck = $noticeSavesAck ?? true;
         $contactSearch = $contactSearch ?? '';
         $contactRoleFilter = $contactRoleFilter ?? '';
         $contactPage = $contactPage ?? 1;
@@ -16221,6 +16223,8 @@ switch ($path) {
             'hilfeEntry',
             'hilfeCareAllowed',
             'hilfeFromMask',
+            'noticeEntries',
+            'noticeSavesAck',
             'contactSearch',
             'contactRoleFilter',
             'contactPage',
