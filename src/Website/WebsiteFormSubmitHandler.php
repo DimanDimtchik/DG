@@ -205,6 +205,47 @@ final class WebsiteFormSubmitHandler
         ?string $replyTo,
         int $submissionId
     ): void {
+        $message = self::notificationMessage($form, $settings, $payload, $files, $replyTo, $submissionId);
+        $to = $message->to[0] ?? '';
+        $subject = $message->subject;
+        $html = $message->htmlBody;
+        $attachments = $message->attachments;
+
+        if (class_exists('MailService') && MailSettings::isConfigured()) {
+            MailService::send($message);
+        } else {
+            $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
+            if ($attachments === []) {
+                $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
+                    . 'From: noreply@' . $host . "\r\n";
+                if ($replyTo) {
+                    $headers .= 'Reply-To: ' . $replyTo . "\r\n";
+                }
+                if (!@mail($to, $subject, $html, $headers)) {
+                    throw new RuntimeException('E-Mail konnte nicht gesendet werden.');
+                }
+            } else {
+                self::sendFallbackWithAttachments($message, $to, $subject, $host, $replyTo);
+            }
+        }
+    }
+
+    /**
+     * Baut die Formularmail mit Textfeldern und echten Dateianhängen.
+     *
+     * @param array<string, mixed> $form
+     * @param array<string, mixed> $settings
+     * @param array<string, mixed> $payload
+     * @param list<array<string, mixed>> $files
+     */
+    private static function notificationMessage(
+        array $form,
+        array $settings,
+        array $payload,
+        array $files,
+        ?string $replyTo,
+        int $submissionId
+    ): MailMessage {
         $to = filter_var(trim((string) ($settings['recipient_email'] ?? '')), FILTER_VALIDATE_EMAIL);
         if (!$to) {
             try {
@@ -249,23 +290,78 @@ final class WebsiteFormSubmitHandler
             . '</strong>' . ($submissionId > 0 ? ' (#' . $submissionId . ')' : '') . '.</p>'
             . '<table style="border-collapse:collapse;width:100%;max-width:640px;">' . $rows . '</table>';
 
-        if (class_exists('MailService') && MailSettings::isConfigured()) {
-            MailService::send(new MailMessage(
-                subject: $subject,
-                htmlBody: $html,
-                to: [$to],
-                replyTo: $replyTo
-            ));
-        } else {
-            $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
-            $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\n"
-                . 'From: noreply@' . $host . "\r\n";
-            if ($replyTo) {
-                $headers .= 'Reply-To: ' . $replyTo . "\r\n";
+        return new MailMessage(
+            subject: $subject,
+            htmlBody: $html,
+            to: [$to],
+            replyTo: $replyTo,
+            attachments: self::notificationAttachments($files)
+        );
+    }
+
+    /**
+     * Liest die gespeicherten Uploads als echte Mail-Anhänge.
+     * Der Dateiname allein zählt nicht als Anhang.
+     *
+     * @param list<array<string, mixed>> $files
+     * @return list<array{filename: string, content: string, mime?: string}>
+     */
+    private static function notificationAttachments(array $files): array
+    {
+        $attachments = [];
+        foreach ($files as $file) {
+            if (!is_array($file)) {
+                continue;
             }
-            if (!@mail($to, $subject, $html, $headers)) {
-                throw new RuntimeException('E-Mail konnte nicht gesendet werden.');
+            $relative = (string) ($file['path'] ?? '');
+            $absolute = $relative !== '' ? WebsiteFormFileStorage::absolutePath($relative) : null;
+            if ($absolute === null) {
+                throw new RuntimeException('Anhang konnte nicht gelesen werden.');
             }
+            $filename = trim((string) ($file['original_name'] ?? ''));
+            $mime = trim((string) ($file['mime'] ?? ''));
+            $one = MailMessage::attachmentFromFile(
+                $absolute,
+                $filename !== '' ? $filename : null,
+                $mime !== '' ? $mime : null
+            );
+            if ($one === []) {
+                throw new RuntimeException('Anhang konnte nicht gelesen werden.');
+            }
+            foreach ($one as $entry) {
+                $attachments[] = $entry;
+            }
+        }
+
+        return $attachments;
+    }
+
+    /**
+     * Fallback ohne SMTP: MIME mit den Dateianhängen.
+     */
+    private static function sendFallbackWithAttachments(
+        MailMessage $message,
+        string $to,
+        string $subject,
+        string $host,
+        ?string $replyTo
+    ): void {
+        $fromEmail = 'noreply@' . $host;
+        $domain = $host !== '' ? $host : 'localhost';
+        $mime = $message->toMime($fromEmail, '', $replyTo, bin2hex(random_bytes(8)) . '@' . $domain);
+        $split = preg_split("/\r\n\r\n/", $mime, 2);
+        if (!is_array($split) || count($split) < 2) {
+            throw new RuntimeException('E-Mail konnte nicht gesendet werden.');
+        }
+        $headerLines = [];
+        foreach (preg_split("/\r\n/", $split[0]) ?: [] as $line) {
+            if (stripos($line, 'To:') === 0 || stripos($line, 'Subject:') === 0) {
+                continue;
+            }
+            $headerLines[] = $line;
+        }
+        if (!@mail($to, $subject, $split[1], implode("\r\n", $headerLines))) {
+            throw new RuntimeException('E-Mail konnte nicht gesendet werden.');
         }
     }
 
