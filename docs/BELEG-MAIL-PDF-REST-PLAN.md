@@ -4,7 +4,7 @@
 > Ziel: Rechnungsmail, Lieferschein-PDF und Terminmail auf Dev so, dass Logo, Positionen, Zahlung und Kalenderdatei beim Empfänger ankommen.  
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md). Keine Plan-Codes in Endnutzer-Texten.
 
-Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF. Als Nächstes **RM4**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
+Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode. Als Nächstes **RM5**. Befund aus den Dev-Mails vom 21.12.2026 (Rechnung 12, Lieferschein 2, Terminbestätigung, Neue Buchung).
 
 ---
 
@@ -29,7 +29,7 @@ Stand: **2026-12-22** — **RM0 ✅** Plan · **RM1 ✅** Logo · **RM2 ✅** Ta
 5. Kein Tenant-Hardcode. Firmendaten nur aus der Instanz.
 6. Agent: Commit + PR, **nicht** mergen.
 
-**Chat-Prompt:** `Nur Mini-ID RM4 laut docs/BELEG-MAIL-PDF-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
+**Chat-Prompt:** `Nur Mini-ID RM5 laut docs/BELEG-MAIL-PDF-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
 
 ---
 
@@ -43,7 +43,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | RM1 | Beleglogo in Mail und PDF | [x] |
 | RM2 | Positionen und Summen in der Belegmail als Tabelle | [x] |
 | RM3 | PDF für Dompdf: Logo, Spalten, Beträge, ohne Leerseiten | [x] |
-| RM4 | Zahlungsblock und GiroCode auf der Rechnung | [ ] |
+| RM4 | Zahlungsblock und GiroCode auf der Rechnung | [x] |
 | RM5 | `.ics` an Terminbestätigung, Absage und interne Buchungsmail | [ ] |
 | RM6 | Selftests und erneuter Versand auf Dev | [ ] |
 
@@ -78,6 +78,7 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 - Ohne IBAN kein leerer Zahlungsblock und kein QR.
 - Vor dem Dev-Versand muss eine Giro-IBAN unter Einstellungen → Firma gespeichert sein. Fehlt sie, auf Dev eine Test-IBAN eintragen und Bescheid sagen.
 - Fertig, wenn die Rechnungsmail Bankdaten und QR zeigt, sobald die IBAN gespeichert ist.
+- Selftest: `php bin/beleg-mail-pdf-rm4-selftest.php`
 
 ### RM5 — Termindatei
 

@@ -157,7 +157,12 @@ final class AccountingPrintService
   .vd-legal-clause { margin: 0 0 3mm; padding: 2mm 3mm; background: #f8f9fb; border-left: 3px solid #b8942f; font-size: 9pt; line-height: 1.4; color: #1c2330; }
   .vd-legal-clause:last-child { margin-bottom: 0; }
   .vd-footer { margin-top: 8mm; font-size: 8.5pt; color: #5c6678; border-top: 1px solid #dfe3ea; padding-top: 3mm; }
-  .vd-bank { margin-top: 5mm; font-size: 9pt; }
+  .vd-bank { margin-top: 5mm; font-size: 9pt; page-break-inside: avoid; }
+  .vd-bank__layout { width: auto; margin: 2mm 0 0; border-collapse: collapse; }
+  .vd-bank__layout td { border: none; padding: 0; vertical-align: top; }
+  .vd-bank__qr { padding-left: 5mm; width: 32mm; }
+  .vd-bank__qr img, .vd-bank__qr svg { width: 28mm; height: 28mm; }
+  .vd-bank__hint { margin: 1mm 0 0; font-size: 8pt; color: #5c6678; }
   .vd-logo { margin-bottom: 4mm; max-width: 55mm; }
   .vd-logo__img { max-width: 100%; height: auto; max-height: 22mm; }
   .vd-logo--wide .vd-logo__img { max-height: 16mm; }
@@ -381,7 +386,12 @@ HTML;
   .vd-payment-terms { margin-top: 4mm; padding: 2.5mm 3mm; background: #fafbfc; border: 1px solid #e5e8ee; font-size: 9pt; line-height: 1.4; color: #1c2330; }
   .vd-legal-clauses { margin-top: 4mm; }
   .vd-legal-clause { margin: 0 0 3mm; padding: 2mm 3mm; background: #f8f9fb; border-left: 3px solid #b8942f; font-size: 9pt; line-height: 1.4; color: #1c2330; }
-  .vd-bank { margin-top: 5mm; font-size: 9pt; }
+  .vd-bank { margin-top: 5mm; font-size: 9pt; page-break-inside: avoid; }
+  .vd-bank__layout { width: auto; margin: 2mm 0 0; border-collapse: collapse; }
+  .vd-bank__layout td { border: none; padding: 0; vertical-align: top; text-align: left; }
+  .vd-bank__qr { padding-left: 5mm; width: 32mm; }
+  .vd-bank__qr img, .vd-bank__qr svg { width: 28mm; height: 28mm; }
+  .vd-bank__hint { margin: 1mm 0 0; font-size: 8pt; color: #5c6678; }
   .vd-logo { margin: 0 0 4mm auto; max-width: 55mm; text-align: right; }
   .vd-logo__img { max-width: 55mm; height: auto; max-height: 22mm; }
   .vd-logo--wide .vd-logo__img { max-height: 16mm; }

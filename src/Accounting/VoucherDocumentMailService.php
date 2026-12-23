@@ -102,6 +102,9 @@ final class VoucherDocumentMailService
         if ($attachDocument) {
             $attachments = VoucherMailAttachmentBuilder::forVoucher($voucher);
         }
+        foreach (VoucherDocumentPrintService::emailGiroAttachments($voucher) as $inline) {
+            $attachments[] = $inline;
+        }
 
         $contactId = (int) ($voucher['contact_id'] ?? 0);
 
