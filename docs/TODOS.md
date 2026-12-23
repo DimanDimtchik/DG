@@ -47,7 +47,7 @@ Stand: **2026-12-18** — Roadmap: **[`IQ-STROM-HETZNER-TODO.md`](IQ-STROM-HETZN
 **Ops 2026-12-06:** Fremdsoftware-Regel **global** in `AGENTS.md` §5 · Cloud-ESP (Brevo/…) aus Mail-Phase-2 entfernt · Default self-host Mailcow — [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md) · Phase 1 weiter All-Inkl SMTP/IMAP.  
 **Ops 2026-12-18:** Mail Phase 2 **MG2 ✅** (Live-Auth-DNS `ganz-om.de`) · **MG3 P1–P10 ✅** · **MG4 ✅** · **MG5 Live ✅** (MX `ganz-om.de` → `mail.ganz-soft.de` · Parität · Inbound/Submission-Smoke) · **C9/C10 offen** (48 h · TTL hoch · All-Inkl stilllegen) · **php-imap PECL ✅** — [`MAIL-GEX-PHASE2.md`](MAIL-GEX-PHASE2.md).
 
-**Beleg-Mail / PDF (Dev-Abnahme 2026-12-23):** Plan [`BELEG-MAIL-PDF-REST-PLAN.md`](BELEG-MAIL-PDF-REST-PLAN.md) — **RM0 ✅** · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode · **RM5 ✅** `.ics` · als Nächstes **RM6** Dev-Versand.
+**Beleg-Mail / PDF (Dev-Abnahme 2026-12-23):** Plan [`BELEG-MAIL-PDF-REST-PLAN.md`](BELEG-MAIL-PDF-REST-PLAN.md) — **RM0 ✅** · **RM1 ✅** Logo · **RM2 ✅** Tabelle · **RM3 ✅** PDF · **RM4 ✅** Bank/GiroCode · **RM5 ✅** `.ics` · **RM6 ✅** Dev-Versand. Serie RM0–RM6 abgeschlossen.
 
 **Hausmeister-Probe (Plan 2026-12-23):** [`HAUSMEISTER-PROBE-REST-PLAN.md`](HAUSMEISTER-PROBE-REST-PLAN.md) — **HP0 ✅**. Als Nächstes **HP1** Formularmail mit Anhängen. Probe auf Dev erst nach HP1–HP8.
 
