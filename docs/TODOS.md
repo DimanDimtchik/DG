@@ -79,6 +79,7 @@ Deploy: `bash bin/deploy-via-rsync.sh` (Cloud) oder `deploy.bat` (PC) → `bash 
 
 ## Prioritäten (jetzt)
 
+> Hilfe-Seiten: [`HILFE-REST-PLAN.md`](HILFE-REST-PLAN.md) — **KH0 ✅** Plan · als Nächstes **KH1** Menü und leere Seite.
 > Offene Arbeitspakete: **IC8–IC11** · LDAP LT9b–d · ERiC/C1 später · optional **L10** · **AF0–AF10 ✅** · **SP0–SP6 ✅** · **NP0–NP11 ✅** · **IM/C2/KDV/DS ✅**.
 > **Beleg-Massenimport Staging BM\* ✅** [`BELEG-MASSENIMPORT-REST-PLAN.md`](BELEG-MASSENIMPORT-REST-PLAN.md) (**BM0–BM14**); Dev-Smoke Mensch noch offen (Checkliste im Plan). CSV/Excel → Staging → Prüflisten → Entwürfe; kein Auto-Buchen. PDF-Welle BI* und DATEV BI9 bleiben eigene Wege — Abgrenzung: [`IMPORT-FORMATE.md`](IMPORT-FORMATE.md).
 
