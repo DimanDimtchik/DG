@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-payment-terms-payment-term-tiers-index-days",
+    "label": "Zahlungsbedingungen speichern",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 365. Schritt: 1.",
+    "zweck": "Zahlungsbedingungen speichern gehört zum Bereich Zahlungsbedingungen & Mahnung. Der Wert wird unter Einstellungen, Zahlungsbedingungen & Mahnung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zahlungsbedingungen & Mahnung",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "rezeptur-maschinen",
+        "zeiterfassung-monat"
+    ],
+    "pflegeort_text": "Einstellungen, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

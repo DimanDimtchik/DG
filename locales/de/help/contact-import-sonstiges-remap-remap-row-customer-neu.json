@@ -1,0 +1,17 @@
+{
+    "id": "contact-import-sonstiges-remap-remap-row-customer-neu",
+    "label": "customer neu",
+    "bereich": "contact-import-sonstiges-remap",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "customer neu gehört zum Bereich contact-import-sonstiges-remap. Der Wert wird unter contact-import-sonstiges-remap eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "contact-import-sonstiges-remap",
+        "Kontakte"
+    ],
+    "pflegeort_text": "contact-import-sonstiges-remap",
+    "pflegeort_href": "\/app?page=contact-import-sonstiges-remap",
+    "videos": []
+}

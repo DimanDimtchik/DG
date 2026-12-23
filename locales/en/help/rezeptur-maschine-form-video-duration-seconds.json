@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschine-form-video-duration-seconds",
+    "label": "Video length (seconds, optional)",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. step: 1.",
+    "zweck": "Video length (seconds, optional) belongs to rezeptur-maschine-form. You enter or change the value at rezeptur-maschine-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

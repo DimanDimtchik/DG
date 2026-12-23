@@ -1,0 +1,18 @@
+{
+    "id": "artikel-leistungen-track-serial",
+    "label": "Seriennummer führen",
+    "bereich": "Leistungen",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Seriennummer führen gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-note",
+    "label": "Notiz",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

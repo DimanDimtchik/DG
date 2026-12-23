@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-form-title",
+    "label": "Titel",
+    "bereich": "rezeptur-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 191.",
+    "zweck": "Titel gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

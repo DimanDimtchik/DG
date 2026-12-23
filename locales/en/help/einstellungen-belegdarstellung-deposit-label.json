@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-belegdarstellung-deposit-label",
+    "label": "Label",
+    "bereich": "Belegdarstellung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Label belongs to Belegdarstellung. You enter or change the value at Settings, Belegdarstellung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Belegdarstellung",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Belegdarstellung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=belegdarstellung",
+    "videos": []
+}

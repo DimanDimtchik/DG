@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-kassenbuch-closing-note",
+    "label": "Note",
+    "bereich": "Kassenbuch",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Note belongs to Kassenbuch. You enter or change the value at Kassenbuch. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kassenbuch"
+    ],
+    "pflegeort_text": "Kassenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-kassenbuch",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-monat-month",
+    "label": "Month",
+    "bereich": "zeiterfassung-monat",
+    "feld": "Input",
+    "typ": "Month",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Month belongs to zeiterfassung-monat. You enter or change the value at zeiterfassung-monat. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-monat",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-monat",
+    "pflegeort_href": "\/app?page=zeiterfassung-monat",
+    "videos": []
+}

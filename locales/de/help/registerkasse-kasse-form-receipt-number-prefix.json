@@ -1,0 +1,18 @@
+{
+    "id": "registerkasse-kasse-form-receipt-number-prefix",
+    "label": "Bonnummer-Präfix",
+    "bereich": "registerkasse-kasse-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 16.",
+    "zweck": "Bonnummer-Präfix gehört zum Bereich registerkasse-kasse-form. Der Wert wird unter registerkasse-kasse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-kasse-form",
+        "Kasse",
+        "Kassen"
+    ],
+    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_href": "\/app?page=registerkasse-kasse-form",
+    "videos": []
+}

@@ -1,0 +1,20 @@
+{
+    "id": "artikel-leistungen-is-fixed-asset",
+    "label": "Als Anlagevermögen führen",
+    "bereich": "Leistungen",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Als Anlagevermögen führen gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Programm",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

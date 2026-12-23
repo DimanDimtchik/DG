@@ -1,0 +1,16 @@
+{
+    "id": "rezeptur-fliesslinien-station-label",
+    "label": "Bezeichnung",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 191.",
+    "zweck": "Bezeichnung gehört zum Bereich rezeptur-fliesslinien. Der Wert wird unter rezeptur-fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

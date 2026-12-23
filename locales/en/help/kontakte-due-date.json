@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-due-date",
+    "label": "Own due date",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Own due date belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Buchhaltung",
+        "Programm",
+        "Aufträge",
+        "Board",
+        "auftrag"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

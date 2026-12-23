@@ -1,0 +1,21 @@
+{
+    "id": "lohn-auswertungen-month",
+    "label": "Month",
+    "bereich": "SV-Portal \/ Auswertungen",
+    "feld": "Input",
+    "typ": "Month",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Month belongs to SV-Portal \/ Auswertungen. You enter or change the value at SV-Portal \/ Auswertungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "SV-Portal \/ Auswertungen",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "SV-Portal \/ Auswertungen",
+    "pflegeort_href": "\/app?page=lohn-auswertungen",
+    "videos": []
+}

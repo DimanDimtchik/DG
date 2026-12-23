@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-elster-elster-eric-worker-url",
+    "label": "ERiC-Worker-URL (Vorbereitung)",
+    "bereich": "ELSTER \/ ERiC",
+    "feld": "Input",
+    "typ": "Address",
+    "muster": "",
+    "validierung": "The form uses the field type url.",
+    "zweck": "ERiC-Worker-URL (Vorbereitung) belongs to ELSTER \/ ERiC. You enter or change the value at Settings, ELSTER \/ ERiC. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, ELSTER \/ ERiC",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, ELSTER \/ ERiC",
+    "pflegeort_href": "\/app?page=einstellungen&tab=elster",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-monat-month",
+    "label": "Monat",
+    "bereich": "zeiterfassung-monat",
+    "feld": "Eingabe",
+    "typ": "Monat",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Monat gehört zum Bereich zeiterfassung-monat. Der Wert wird unter zeiterfassung-monat eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-monat",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-monat",
+    "pflegeort_href": "\/app?page=zeiterfassung-monat",
+    "videos": []
+}

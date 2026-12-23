@@ -1,0 +1,17 @@
+{
+    "id": "telefon-dial",
+    "label": "Nummer wählen",
+    "bereich": "Telefon",
+    "feld": "Eingabe",
+    "typ": "Telefon",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp tel.",
+    "zweck": "Nummer wählen gehört zum Bereich Telefon. Der Wert wird unter Telefon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Telefon",
+        "Programm"
+    ],
+    "pflegeort_text": "Telefon",
+    "pflegeort_href": "\/app?page=telefon",
+    "videos": []
+}

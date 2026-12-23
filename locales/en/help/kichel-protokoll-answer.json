@@ -1,0 +1,17 @@
+{
+    "id": "kichel-protokoll-answer",
+    "label": "Answer text",
+    "bereich": "kichel-protokoll",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 65000.",
+    "zweck": "Answer text belongs to kichel-protokoll. You enter or change the value at kichel-protokoll. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kichel-protokoll",
+        "Programm"
+    ],
+    "pflegeort_text": "kichel-protokoll",
+    "pflegeort_href": "\/app?page=kichel-protokoll",
+    "videos": []
+}

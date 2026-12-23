@@ -1,0 +1,21 @@
+{
+    "id": "lohn-monatslauf-contact-id",
+    "label": "Mitarbeiter",
+    "bereich": "Monatslauf",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Mitarbeiter gehört zum Bereich Monatslauf. Der Wert wird unter Monatslauf eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Monatslauf",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

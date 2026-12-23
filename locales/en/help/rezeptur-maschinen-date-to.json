@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-maschinen-date-to",
+    "label": "To (for a date range)",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "To (for a date range) belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "zeiterfassung-urlaub"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

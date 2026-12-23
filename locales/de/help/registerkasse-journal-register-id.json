@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-journal-register-id",
+    "label": "Kasse",
+    "bereich": "Bon-Journal",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kasse gehört zum Bereich Bon-Journal. Der Wert wird unter Bon-Journal eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Bon-Journal",
+        "Kasse",
+        "Programm",
+        "registerkasse-sitzung-schliessen",
+        "Bons",
+        "registerkasse-sitzung-oeffnen"
+    ],
+    "pflegeort_text": "Bon-Journal",
+    "pflegeort_href": "\/app?page=registerkasse-journal",
+    "videos": []
+}

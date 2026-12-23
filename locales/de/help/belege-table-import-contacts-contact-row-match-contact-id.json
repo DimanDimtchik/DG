@@ -1,0 +1,17 @@
+{
+    "id": "belege-table-import-contacts-contact-row-match-contact-id",
+    "label": "— Vorschlag wählen —",
+    "bereich": "belege-table-import-contacts",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "— Vorschlag wählen — gehört zum Bereich belege-table-import-contacts. Der Wert wird unter belege-table-import-contacts eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "belege-table-import-contacts",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "belege-table-import-contacts",
+    "pflegeort_href": "\/app?page=belege-table-import-contacts",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "auftraege-zeitplan-massstab",
+    "label": "Maßstab",
+    "bereich": "Zeitplan",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Maßstab gehört zum Bereich Zeitplan. Der Wert wird unter Zeitplan eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Zeitplan",
+        "Programm",
+        "auftrag"
+    ],
+    "pflegeort_text": "Zeitplan",
+    "pflegeort_href": "\/app?page=auftraege-zeitplan",
+    "videos": []
+}

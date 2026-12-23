@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-manuelle-buchung-lines-side",
+    "label": "Text",
+    "bereich": "Manuelle Buchungen",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Text gehört zum Bereich Manuelle Buchungen. Der Wert wird unter Manuelle Buchungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Manuelle Buchungen",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "zeiterfassung-rueckstellung",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Manuelle Buchungen",
+    "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",
+    "videos": []
+}

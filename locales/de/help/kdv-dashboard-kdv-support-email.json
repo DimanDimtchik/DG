@@ -1,0 +1,16 @@
+{
+    "id": "kdv-dashboard-kdv-support-email",
+    "label": "Support-E-Mail (Entsperr-Bitten)",
+    "bereich": "Übersicht",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp email.",
+    "zweck": "Support-E-Mail (Entsperr-Bitten) gehört zum Bereich Übersicht. Der Wert wird unter Übersicht eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Übersicht"
+    ],
+    "pflegeort_text": "Übersicht",
+    "pflegeort_href": "\/app?page=kdv-dashboard",
+    "videos": []
+}

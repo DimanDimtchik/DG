@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-belegdarstellung-deposit-label",
+    "label": "Bezeichnung",
+    "bereich": "Belegdarstellung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 120.",
+    "zweck": "Bezeichnung gehört zum Bereich Belegdarstellung. Der Wert wird unter Einstellungen, Belegdarstellung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Belegdarstellung",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Belegdarstellung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=belegdarstellung",
+    "videos": []
+}

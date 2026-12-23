@@ -1,0 +1,16 @@
+{
+    "id": "kontakte-pin",
+    "label": "Einladung senden \/ erneut",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Passwort",
+    "muster": "Die Maske prüft dieses Muster: [0-9]{<?= (int) TimeKioskService::MIN_PIN_LEN ?>,<?= (int) TimeKioskService::MAX_PIN_LEN ?>}",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Einladung senden \/ erneut gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

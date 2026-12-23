@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-beleg-form-nachfassen",
+    "label": "Follow-up",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Follow-up belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Programm",
+        "Vertrieb"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

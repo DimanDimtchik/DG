@@ -1,0 +1,21 @@
+{
+    "id": "artikel-leistungen-area-id",
+    "label": "Area",
+    "bereich": "Leistungen",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Area belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Programm",
+        "Buchhaltung",
+        "buchhaltung-beleg-form",
+        "terminkalender-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

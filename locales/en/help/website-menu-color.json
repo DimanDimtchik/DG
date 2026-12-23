@@ -1,0 +1,21 @@
+{
+    "id": "website-menu-color",
+    "label": "Color",
+    "bereich": "Menü",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Color belongs to Menü. You enter or change the value at Menü. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Menü",
+        "Programm",
+        "Dokumente",
+        "Einstellungen",
+        "bilder-edit",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Menü",
+    "pflegeort_href": "\/app?page=website-menu",
+    "videos": []
+}

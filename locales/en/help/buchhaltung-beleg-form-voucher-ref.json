@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-beleg-form-voucher-ref",
+    "label": "Voucher ID or number",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Voucher ID or number belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "E-Mail-Postfächer",
+        "dokumentenverfasser-form"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

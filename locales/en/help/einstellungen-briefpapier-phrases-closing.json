@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-briefpapier-phrases-closing",
+    "label": "Grußformel (Standard)",
+    "bereich": "Briefpapier",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Grußformel (Standard) belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Briefpapier",
+        "Kasse",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Kontenübersicht"
+    ],
+    "pflegeort_text": "Settings, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

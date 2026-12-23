@@ -1,0 +1,17 @@
+{
+    "id": "superkihel-query",
+    "label": "Ihre Frage",
+    "bereich": "Super-Kichel",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Ihre Frage gehört zum Bereich Super-Kichel. Der Wert wird unter Super-Kichel eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Super-Kichel",
+        "Programm"
+    ],
+    "pflegeort_text": "Super-Kichel",
+    "pflegeort_href": "\/app?page=superkihel",
+    "videos": []
+}

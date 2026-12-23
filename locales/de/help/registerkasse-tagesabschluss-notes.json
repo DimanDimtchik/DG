@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tagesabschluss-notes",
+    "label": "Notiz",
+    "bereich": "Tagesabschluss",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich Tagesabschluss. Der Wert wird unter Tagesabschluss eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Tagesabschluss",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Tagesabschluss",
+    "pflegeort_href": "\/app?page=registerkasse-tagesabschluss",
+    "videos": []
+}

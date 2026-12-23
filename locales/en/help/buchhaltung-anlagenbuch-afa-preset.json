@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-anlagenbuch-afa-preset",
+    "label": "AfA-Typ (optional)",
+    "bereich": "Anlagenbuch",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "AfA-Typ (optional) belongs to Anlagenbuch. You enter or change the value at Anlagenbuch. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Anlagenbuch",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Anlagenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch",
+    "videos": []
+}

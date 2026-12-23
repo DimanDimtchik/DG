@@ -1,0 +1,16 @@
+{
+    "id": "kontakte-pin",
+    "label": "Send invitation \/ again",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Password",
+    "muster": "The form checks this pattern: [0-9]{<?= (int) TimeKioskService::MIN_PIN_LEN ?>,<?= (int) TimeKioskService::MAX_PIN_LEN ?>}",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Send invitation \/ again belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

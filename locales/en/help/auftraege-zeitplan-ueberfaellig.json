@@ -1,0 +1,17 @@
+{
+    "id": "auftraege-zeitplan-ueberfaellig",
+    "label": "Overdue",
+    "bereich": "Zeitplan",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Overdue belongs to Zeitplan. You enter or change the value at Zeitplan. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Zeitplan",
+        "Aufträge"
+    ],
+    "pflegeort_text": "Zeitplan",
+    "pflegeort_href": "\/app?page=auftraege-zeitplan",
+    "videos": []
+}

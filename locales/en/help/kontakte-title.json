@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-title",
+    "label": "Title",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Title belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Kasse",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

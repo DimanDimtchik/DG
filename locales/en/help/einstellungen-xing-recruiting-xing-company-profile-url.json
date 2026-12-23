@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-xing-recruiting-xing-company-profile-url",
+    "label": "Xing-Unternehmensprofil-URL (optional)",
+    "bereich": "Xing Stellenexport",
+    "feld": "Input",
+    "typ": "Address",
+    "muster": "",
+    "validierung": "The form uses the field type url. maxlength: 500.",
+    "zweck": "Xing-Unternehmensprofil-URL (optional) belongs to Xing Stellenexport. You enter or change the value at Settings, Xing Stellenexport. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Xing Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Xing Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=xing-recruiting",
+    "videos": []
+}

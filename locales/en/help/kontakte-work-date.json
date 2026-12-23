@@ -1,0 +1,19 @@
+{
+    "id": "kontakte-work-date",
+    "label": "Date",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Date belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "zeiterfassung-konto",
+        "auftrag"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

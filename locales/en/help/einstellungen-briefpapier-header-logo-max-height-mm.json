@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-briefpapier-header-logo-max-height-mm",
+    "label": "Logo-Höhe (mm)",
+    "bereich": "Briefpapier",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 5. max: 45. step: 0.5.",
+    "zweck": "Logo-Höhe (mm) belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Briefpapier",
+        "Dokumente",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "lohn-beitragstabellen-rate-csv-text",
+    "label": "oder CSV-Text einfügen",
+    "bereich": "Beitragstabellen",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "oder CSV-Text einfügen gehört zum Bereich Beitragstabellen. Der Wert wird unter Beitragstabellen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "Beitragstabellen",
+    "pflegeort_href": "\/app?page=lohn-beitragstabellen",
+    "videos": []
+}

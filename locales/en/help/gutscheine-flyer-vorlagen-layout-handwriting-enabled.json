@@ -1,0 +1,17 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-handwriting-enabled",
+    "label": "Handschrift-Zone (leer zum Beschreiben)",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Handschrift-Zone (leer zum Beschreiben) belongs to Flyer-Vorlagen. You enter or change the value at Flyer-Vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

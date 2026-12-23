@@ -1,0 +1,21 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-footer",
+    "label": "Fußzeile (Einlösen-Hinweis)",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Fußzeile (Einlösen-Hinweis) gehört zum Bereich Flyer-Vorlagen. Der Wert wird unter Flyer-Vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Gutschein-Flyer",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

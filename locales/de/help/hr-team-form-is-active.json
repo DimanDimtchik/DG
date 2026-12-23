@@ -1,0 +1,21 @@
+{
+    "id": "hr-team-form-is-active",
+    "label": "Status",
+    "bereich": "hr-team-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Status gehört zum Bereich hr-team-form. Der Wert wird unter hr-team-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-team-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Akademie",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "hr-team-form",
+    "pflegeort_href": "\/app?page=hr-team-form",
+    "videos": []
+}

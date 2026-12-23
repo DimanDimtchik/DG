@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-briefpapier-footer-columns",
+    "label": "Spalten",
+    "bereich": "Briefpapier",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. max: 4.",
+    "zweck": "Spalten belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Briefpapier",
+        "Kasse",
+        "Dokumente",
+        "Programm",
+        "Zeitplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

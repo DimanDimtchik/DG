@@ -1,0 +1,18 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-contrast-banner",
+    "label": "Kontrast-Banner hinter Überschrift (bei dunklem Bild)",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kontrast-Banner hinter Überschrift (bei dunklem Bild) gehört zum Bereich Flyer-Vorlagen. Der Wert wird unter Flyer-Vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-postfaecher-imap-username",
+    "label": "Benutzer",
+    "bereich": "Postfächer",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Benutzer gehört zum Bereich Postfächer. Der Wert wird unter Einstellungen, Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Postfächer",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Postfächer",
+    "pflegeort_href": "\/app?page=einstellungen&tab=postfaecher",
+    "videos": []
+}

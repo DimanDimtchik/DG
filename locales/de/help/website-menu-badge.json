@@ -1,0 +1,17 @@
+{
+    "id": "website-menu-badge",
+    "label": "Badge (optional)",
+    "bereich": "Menü",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 24.",
+    "zweck": "Badge (optional) gehört zum Bereich Menü. Der Wert wird unter Menü eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Menü",
+        "Programm"
+    ],
+    "pflegeort_text": "Menü",
+    "pflegeort_href": "\/app?page=website-menu",
+    "videos": []
+}

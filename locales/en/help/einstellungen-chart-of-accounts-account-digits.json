@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-chart-of-accounts-account-digits",
+    "label": "Kontonummern-Stellen",
+    "bereich": "Kontenrahmen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 4. max: 8. step: 1.",
+    "zweck": "Kontonummern-Stellen belongs to Kontenrahmen. You enter or change the value at Settings, Kontenrahmen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Kontenrahmen",
+        "Buchhaltung",
+        "Konten",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Kontenrahmen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=chart-of-accounts",
+    "videos": []
+}

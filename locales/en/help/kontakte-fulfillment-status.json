@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-fulfillment-status",
+    "label": "New status",
+    "bereich": "Kontakte",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "New status belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "Einstellungen",
+        "Aufträge",
+        "Board",
+        "auftrag"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

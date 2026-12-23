@@ -1,0 +1,16 @@
+{
+    "id": "lager-quantity-delta",
+    "label": "Quantity (+ receipt \/ − issue) *",
+    "bereich": "Lager",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Quantity (+ receipt \/ − issue) * belongs to Lager. You enter or change the value at Lager. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lager"
+    ],
+    "pflegeort_text": "Lager",
+    "pflegeort_href": "\/app?page=lager",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-maschinen-valid-from",
+    "label": "Valid from",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Valid from belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "kontakte-detail",
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

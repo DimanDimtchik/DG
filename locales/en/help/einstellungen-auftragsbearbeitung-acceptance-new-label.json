@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-auftragsbearbeitung-acceptance-new-label",
+    "label": "Pflichtkriterium",
+    "bereich": "Auftragsbearbeitung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Pflichtkriterium belongs to Auftragsbearbeitung. You enter or change the value at Settings, Auftragsbearbeitung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Auftragsbearbeitung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Auftragsbearbeitung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=auftragsbearbeitung",
+    "videos": []
+}

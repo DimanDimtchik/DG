@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-elster-elster-certificate-remove",
+    "label": "Zertifikatsdatei aus dem CRM entfernen",
+    "bereich": "ELSTER \/ ERiC",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Zertifikatsdatei aus dem CRM entfernen gehört zum Bereich ELSTER \/ ERiC. Der Wert wird unter Einstellungen, ELSTER \/ ERiC eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, ELSTER \/ ERiC",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, ELSTER \/ ERiC",
+    "pflegeort_href": "\/app?page=einstellungen&tab=elster",
+    "videos": []
+}

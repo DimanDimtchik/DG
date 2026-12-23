@@ -1,0 +1,21 @@
+{
+    "id": "lohn-monatslauf-contact-id",
+    "label": "Employees",
+    "bereich": "Monatslauf",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Employees belongs to Monatslauf. You enter or change the value at Monatslauf. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Monatslauf",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

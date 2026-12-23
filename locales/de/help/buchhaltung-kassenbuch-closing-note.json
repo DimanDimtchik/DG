@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-kassenbuch-closing-note",
+    "label": "Notiz",
+    "bereich": "Kassenbuch",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich Kassenbuch. Der Wert wird unter Kassenbuch eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kassenbuch"
+    ],
+    "pflegeort_text": "Kassenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-kassenbuch",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "website-chrome-primary",
+    "label": "Primary color",
+    "bereich": "Kopf & Fuß",
+    "feld": "Input",
+    "typ": "Color",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Primary color belongs to Kopf & Fuß. You enter or change the value at Kopf & Fuß. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kopf & Fuß",
+        "Programm",
+        "Einstellungen",
+        "Bewerber",
+        "Terminkalender",
+        "Design"
+    ],
+    "pflegeort_text": "Kopf & Fuß",
+    "pflegeort_href": "\/app?page=website-chrome",
+    "videos": []
+}

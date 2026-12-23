@@ -1,0 +1,18 @@
+{
+    "id": "registerkasse-bon-external-ref",
+    "label": "Reference (optional)",
+    "bereich": "registerkasse-bon",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 128.",
+    "zweck": "Reference (optional) belongs to registerkasse-bon. You enter or change the value at registerkasse-bon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Programm"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

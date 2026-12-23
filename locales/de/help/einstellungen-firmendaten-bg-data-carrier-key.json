@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-firmendaten-bg-data-carrier-key",
+    "label": "UV-Träger",
+    "bereich": "Firmendaten",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "UV-Träger gehört zum Bereich Firmendaten. Der Wert wird unter Einstellungen, Firmendaten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Firmendaten",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

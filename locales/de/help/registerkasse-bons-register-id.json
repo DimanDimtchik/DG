@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-bons-register-id",
+    "label": "Kasse *",
+    "bereich": "Bons",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Kasse * gehört zum Bereich Bons. Der Wert wird unter Bons eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Bons",
+        "Kasse",
+        "Programm",
+        "registerkasse-sitzung-schliessen",
+        "Bon-Journal",
+        "registerkasse-sitzung-oeffnen"
+    ],
+    "pflegeort_text": "Bons",
+    "pflegeort_href": "\/app?page=registerkasse-bons",
+    "videos": []
+}

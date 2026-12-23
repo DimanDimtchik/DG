@@ -1,0 +1,19 @@
+{
+    "id": "bilder-alt-text",
+    "label": "Alt-Text",
+    "bereich": "Media",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Alt-Text gehört zum Bereich Media. Der Wert wird unter Media eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Media",
+        "Programm",
+        "Einstellungen",
+        "bilder-edit"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

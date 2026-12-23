@@ -1,0 +1,21 @@
+{
+    "id": "belege-table-import-conflicts-conflict-row-invoice-number",
+    "label": "invoice number",
+    "bereich": "belege-table-import-conflicts",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "invoice number gehört zum Bereich belege-table-import-conflicts. Der Wert wird unter belege-table-import-conflicts eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "belege-table-import-conflicts",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "belege-table-import-conflicts",
+    "pflegeort_href": "\/app?page=belege-table-import-conflicts",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-privacy-recruiting-dsb-note",
+    "label": "Internal note (optional)",
+    "bereich": "Recruiting Datenschutz",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 2000.",
+    "zweck": "Internal note (optional) belongs to Recruiting Datenschutz. You enter or change the value at Settings, Recruiting Datenschutz. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Recruiting Datenschutz",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Recruiting Datenschutz",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-privacy",
+    "videos": []
+}

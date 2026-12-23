@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-zeiterfassung-break-after-9h-minutes",
+    "label": "Pause ab 9 h (Minuten)",
+    "bereich": "Zeiterfassung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Größtwert: 120.",
+    "zweck": "Pause ab 9 h (Minuten) gehört zum Bereich Zeiterfassung. Der Wert wird unter Einstellungen, Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zeiterfassung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zeiterfassung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=zeiterfassung",
+    "videos": []
+}

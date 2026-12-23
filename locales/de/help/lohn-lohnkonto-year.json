@@ -1,0 +1,16 @@
+{
+    "id": "lohn-lohnkonto-year",
+    "label": "Jahr",
+    "bereich": "Lohnkonto",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 2000. Größtwert: 2100.",
+    "zweck": "Jahr gehört zum Bereich Lohnkonto. Der Wert wird unter Lohnkonto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lohnkonto"
+    ],
+    "pflegeort_text": "Lohnkonto",
+    "pflegeort_href": "\/app?page=lohn-lohnkonto",
+    "videos": []
+}

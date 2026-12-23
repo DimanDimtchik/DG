@@ -1,0 +1,17 @@
+{
+    "id": "registerkasse-sitzung-oeffnen-opened-by",
+    "label": "Bediener *",
+    "bereich": "registerkasse-sitzung-oeffnen",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Bediener * gehört zum Bereich registerkasse-sitzung-oeffnen. Der Wert wird unter registerkasse-sitzung-oeffnen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-sitzung-oeffnen",
+        "Kasse"
+    ],
+    "pflegeort_text": "registerkasse-sitzung-oeffnen",
+    "pflegeort_href": "\/app?page=registerkasse-sitzung-oeffnen",
+    "videos": []
+}

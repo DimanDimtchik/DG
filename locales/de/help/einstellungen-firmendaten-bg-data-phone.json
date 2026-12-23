@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-firmendaten-bg-data-phone",
+    "label": "Telefon",
+    "bereich": "Firmendaten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Telefon gehört zum Bereich Firmendaten. Der Wert wird unter Einstellungen, Firmendaten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Firmendaten",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Einstellungen, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-auftragsbearbeitung-status-label",
+    "label": "Bezeichnung",
+    "bereich": "Auftragsbearbeitung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 80.",
+    "zweck": "Bezeichnung gehört zum Bereich Auftragsbearbeitung. Der Wert wird unter Einstellungen, Auftragsbearbeitung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Auftragsbearbeitung",
+        "Programm",
+        "Einstellungen",
+        "Aufträge",
+        "zeiterfassung-team",
+        "auftrag"
+    ],
+    "pflegeort_text": "Einstellungen, Auftragsbearbeitung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=auftragsbearbeitung",
+    "videos": []
+}

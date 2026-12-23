@@ -1,0 +1,18 @@
+{
+    "id": "hr-stelle-form-export-xing",
+    "label": "Auf Xing veröffentlichen",
+    "bereich": "hr-stelle-form",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Auf Xing veröffentlichen gehört zum Bereich hr-stelle-form. Der Wert wird unter hr-stelle-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-stelle-form",
+        "Programm",
+        "Stellen"
+    ],
+    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_href": "\/app?page=hr-stelle-form",
+    "videos": []
+}

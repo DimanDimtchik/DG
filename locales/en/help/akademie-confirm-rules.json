@@ -1,0 +1,16 @@
+{
+    "id": "akademie-confirm-rules",
+    "label": "I have read and understood the training rules.",
+    "bereich": "Akademie",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "I have read and understood the training rules. belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

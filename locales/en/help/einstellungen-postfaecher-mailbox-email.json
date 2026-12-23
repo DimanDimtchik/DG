@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-postfaecher-mailbox-email",
+    "label": "E-Mail-Adresse *",
+    "bereich": "Postfächer",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type email.",
+    "zweck": "E-Mail-Adresse * belongs to Postfächer. You enter or change the value at Settings, Postfächer. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Postfächer",
+        "Programm",
+        "kdv-kunde-form",
+        "kdv-provision",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Postfächer",
+    "pflegeort_href": "\/app?page=einstellungen&tab=postfaecher",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "lohn-lohnarten-skr03-expense-hint",
+    "label": "SKR03 expense (hint)",
+    "bereich": "Lohnarten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 16.",
+    "zweck": "SKR03 expense (hint) belongs to Lohnarten. You enter or change the value at Lohnarten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Programm"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

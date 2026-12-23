@@ -1,0 +1,16 @@
+{
+    "id": "contact-import-sonstiges-skipped-skipped-row",
+    "label": "Yes",
+    "bereich": "contact-import-sonstiges-skipped",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Yes belongs to contact-import-sonstiges-skipped. You enter or change the value at contact-import-sonstiges-skipped. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "contact-import-sonstiges-skipped"
+    ],
+    "pflegeort_text": "contact-import-sonstiges-skipped",
+    "pflegeort_href": "\/app?page=contact-import-sonstiges-skipped",
+    "videos": []
+}

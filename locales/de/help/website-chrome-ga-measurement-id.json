@@ -1,0 +1,17 @@
+{
+    "id": "website-chrome-ga-measurement-id",
+    "label": "Google Analytics 4 Mess-ID",
+    "bereich": "Kopf & Fuß",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Google Analytics 4 Mess-ID gehört zum Bereich Kopf & Fuß. Der Wert wird unter Kopf & Fuß eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kopf & Fuß",
+        "Programm"
+    ],
+    "pflegeort_text": "Kopf & Fuß",
+    "pflegeort_href": "\/app?page=website-chrome",
+    "videos": []
+}

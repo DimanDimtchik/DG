@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-beleg-form-document-footer-text",
+    "label": "Zusätzlicher Freitext (nach den Positionen)",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 4000.",
+    "zweck": "Zusätzlicher Freitext (nach den Positionen) gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Buchhaltung",
+        "Programm"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

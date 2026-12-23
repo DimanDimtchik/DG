@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-briefpapier-links",
+    "label": "left",
+    "bereich": "Briefpapier",
+    "feld": "Input",
+    "typ": "Address",
+    "muster": "",
+    "validierung": "The form uses the field type url.",
+    "zweck": "left belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Briefpapier",
+        "Dokumente",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

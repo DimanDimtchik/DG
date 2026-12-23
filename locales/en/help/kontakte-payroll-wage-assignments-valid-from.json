@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-payroll-wage-assignments-valid-from",
+    "label": "e.g. 2,500.00",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "e.g. 2,500.00 belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "rezeptur-maschinen",
+        "kontakte-detail"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

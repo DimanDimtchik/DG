@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-einheiten-unit-label",
+    "label": "name *",
+    "bereich": "Einheiten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 64.",
+    "zweck": "name * belongs to Einheiten. You enter or change the value at Settings, Einheiten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einheiten",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Einheiten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=einheiten",
+    "videos": []
+}

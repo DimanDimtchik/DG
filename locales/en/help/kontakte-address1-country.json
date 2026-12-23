@@ -1,0 +1,18 @@
+{
+    "id": "kontakte-address1-country",
+    "label": "Country",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 2.",
+    "zweck": "Country belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "kontakte-form"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

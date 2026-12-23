@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-gutscheine-notes",
+    "label": "Notiz",
+    "bereich": "buchhaltung-gutscheine",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich buchhaltung-gutscheine. Der Wert wird unter buchhaltung-gutscheine eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-gutscheine",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "buchhaltung-gutscheine",
+    "pflegeort_href": "\/app?page=buchhaltung-gutscheine",
+    "videos": []
+}

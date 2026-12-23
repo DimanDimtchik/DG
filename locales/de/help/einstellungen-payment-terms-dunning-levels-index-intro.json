@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-payment-terms-dunning-levels-index-intro",
+    "label": "E-Mail-Text",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "E-Mail-Text gehört zum Bereich Zahlungsbedingungen & Mahnung. Der Wert wird unter Einstellungen, Zahlungsbedingungen & Mahnung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zahlungsbedingungen & Mahnung",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

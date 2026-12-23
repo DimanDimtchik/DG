@@ -1,0 +1,17 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-handwriting-label",
+    "label": "Label Handschrift-Zone",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Label Handschrift-Zone belongs to Flyer-Vorlagen. You enter or change the value at Flyer-Vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

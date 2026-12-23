@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-team-is-active",
+    "label": "Bereich ist aktiv",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Bereich ist aktiv belongs to Bereiche und Mitglieder. You enter or change the value at Settings, Bereiche und Mitglieder. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Bereiche und Mitglieder",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Akademie",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Settings, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

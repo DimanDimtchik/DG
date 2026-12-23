@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-fliesslinien-min-qty",
+    "label": "Minimum quantity",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Minimum quantity belongs to rezeptur-fliesslinien. You enter or change the value at rezeptur-fliesslinien. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

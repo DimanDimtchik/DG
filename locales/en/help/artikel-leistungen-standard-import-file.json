@@ -1,0 +1,17 @@
+{
+    "id": "artikel-leistungen-standard-import-file",
+    "label": "File *",
+    "bereich": "Leistungen",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "File * belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-beleg-form-subject",
+    "label": "Betreff",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 500.",
+    "zweck": "Betreff gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Reklamation"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

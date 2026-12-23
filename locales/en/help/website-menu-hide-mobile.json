@@ -1,0 +1,17 @@
+{
+    "id": "website-menu-hide-mobile",
+    "label": "Hide icon in mobile menu",
+    "bereich": "Menü",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Hide icon in mobile menu belongs to Menü. You enter or change the value at Menü. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Menü",
+        "Programm"
+    ],
+    "pflegeort_text": "Menü",
+    "pflegeort_href": "\/app?page=website-menu",
+    "videos": []
+}

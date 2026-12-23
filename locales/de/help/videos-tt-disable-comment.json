@@ -1,0 +1,17 @@
+{
+    "id": "videos-tt-disable-comment",
+    "label": "Kommentare aus",
+    "bereich": "Social-Video",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kommentare aus gehört zum Bereich Social-Video. Der Wert wird unter Social-Video eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Social-Video",
+        "videos-form"
+    ],
+    "pflegeort_text": "Social-Video",
+    "pflegeort_href": "\/app?page=videos",
+    "videos": []
+}

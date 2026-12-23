@@ -1,0 +1,18 @@
+{
+    "id": "kontakte-phone-1",
+    "label": "Telefon 1",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Telefon",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp tel.",
+    "zweck": "Telefon 1 gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "kontakte-form"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

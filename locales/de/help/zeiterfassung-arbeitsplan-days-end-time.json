@@ -1,0 +1,19 @@
+{
+    "id": "zeiterfassung-arbeitsplan-days-end-time",
+    "label": "end time",
+    "bereich": "zeiterfassung-arbeitsplan",
+    "feld": "Eingabe",
+    "typ": "Uhrzeit",
+    "muster": "",
+    "validierung": "Schritt: 900.",
+    "zweck": "end time gehört zum Bereich zeiterfassung-arbeitsplan. Der Wert wird unter zeiterfassung-arbeitsplan eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-arbeitsplan",
+        "Programm",
+        "zeiterfassung-schicht-vorlagen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "zeiterfassung-arbeitsplan",
+    "pflegeort_href": "\/app?page=zeiterfassung-arbeitsplan",
+    "videos": []
+}

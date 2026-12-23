@@ -1,0 +1,19 @@
+{
+    "id": "rezeptur-maschinen-fiscal-year",
+    "label": "Financial year",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 2000. max: 2100.",
+    "zweck": "Financial year belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Buchhaltung",
+        "Programm",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

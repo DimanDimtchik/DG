@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-benachrichtigungen-calendar-notify-admin-email",
+    "label": "Empfänger interne Benachrichtigung",
+    "bereich": "Benachrichtigungen",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp email.",
+    "zweck": "Empfänger interne Benachrichtigung gehört zum Bereich Benachrichtigungen. Der Wert wird unter Einstellungen, Benachrichtigungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Benachrichtigungen",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Benachrichtigungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=benachrichtigungen",
+    "videos": []
+}

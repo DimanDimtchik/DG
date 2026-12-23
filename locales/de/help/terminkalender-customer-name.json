@@ -1,0 +1,20 @@
+{
+    "id": "terminkalender-customer-name",
+    "label": "Kunde *",
+    "bereich": "Terminkalender",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Kunde * gehört zum Bereich Terminkalender. Der Wert wird unter Terminkalender eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "terminkalender-form"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

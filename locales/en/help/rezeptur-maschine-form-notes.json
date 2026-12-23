@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-maschine-form-notes",
+    "label": "Note (optional)",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 1000.",
+    "zweck": "Note (optional) belongs to rezeptur-maschine-form. You enter or change the value at rezeptur-maschine-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

@@ -1,0 +1,19 @@
+{
+    "id": "email-template-card-intro",
+    "label": "Einleitungstext",
+    "bereich": "email-template-card",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Einleitungstext gehört zum Bereich email-template-card. Der Wert wird unter email-template-card eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "email-template-card",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "email-template-card",
+    "pflegeort_href": "\/app?page=email-template-card",
+    "videos": []
+}

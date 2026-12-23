@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-anschaffungsrechner-vat-rate",
+    "label": "USt-Satz (%)",
+    "bereich": "Anschaffungsrechner",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "USt-Satz (%) belongs to Anschaffungsrechner. You enter or change the value at Anschaffungsrechner. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Anschaffungsrechner",
+        "Kasse",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Anschaffungsrechner",
+    "pflegeort_href": "\/app?page=buchhaltung-anschaffungsrechner",
+    "videos": []
+}

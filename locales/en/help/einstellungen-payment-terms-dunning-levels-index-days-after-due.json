@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-payment-terms-dunning-levels-index-days-after-due",
+    "label": "Stufe entfernen",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. max: 365. step: 1.",
+    "zweck": "Stufe entfernen belongs to Zahlungsbedingungen & Mahnung. You enter or change the value at Settings, Zahlungsbedingungen & Mahnung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Zahlungsbedingungen & Mahnung",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

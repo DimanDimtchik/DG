@@ -1,0 +1,20 @@
+{
+    "id": "hr-stelle-form-employment-type",
+    "label": "Employment type",
+    "bereich": "hr-stelle-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Employment type belongs to hr-stelle-form. You enter or change the value at hr-stelle-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "hr-stelle-form",
+        "Kontakte",
+        "Programm",
+        "SV-Portal \/ Auswertungen",
+        "Stellen"
+    ],
+    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_href": "\/app?page=hr-stelle-form",
+    "videos": []
+}

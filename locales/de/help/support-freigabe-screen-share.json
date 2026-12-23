@@ -1,0 +1,16 @@
+{
+    "id": "support-freigabe-screen-share",
+    "label": "Bildschirm-Zuschauen erlauben (Support sieht Bildschirm + Maus, steuert nicht)",
+    "bereich": "Support-Freigabe",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bildschirm-Zuschauen erlauben (Support sieht Bildschirm + Maus, steuert nicht) gehört zum Bereich Support-Freigabe. Der Wert wird unter Support-Freigabe eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Support-Freigabe"
+    ],
+    "pflegeort_text": "Support-Freigabe",
+    "pflegeort_href": "\/app?page=support-freigabe",
+    "videos": []
+}

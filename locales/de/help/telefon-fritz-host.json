@@ -1,0 +1,17 @@
+{
+    "id": "telefon-fritz-host",
+    "label": "Fritz-Host (für Bridge)",
+    "bereich": "Telefon",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Fritz-Host (für Bridge) gehört zum Bereich Telefon. Der Wert wird unter Telefon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Telefon",
+        "Programm"
+    ],
+    "pflegeort_text": "Telefon",
+    "pflegeort_href": "\/app?page=telefon",
+    "videos": []
+}

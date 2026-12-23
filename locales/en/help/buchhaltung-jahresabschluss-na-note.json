@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-jahresabschluss-na-note",
+    "label": "Check",
+    "bereich": "Jahresabschluss",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Check belongs to Jahresabschluss. You enter or change the value at Jahresabschluss. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Jahresabschluss"
+    ],
+    "pflegeort_text": "Jahresabschluss",
+    "pflegeort_href": "\/app?page=buchhaltung-jahresabschluss",
+    "videos": []
+}

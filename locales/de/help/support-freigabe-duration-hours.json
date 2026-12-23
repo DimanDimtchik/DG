@@ -1,0 +1,17 @@
+{
+    "id": "support-freigabe-duration-hours",
+    "label": "Dauer",
+    "bereich": "Support-Freigabe",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Dauer gehört zum Bereich Support-Freigabe. Der Wert wird unter Support-Freigabe eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Support-Freigabe",
+        "Programm"
+    ],
+    "pflegeort_text": "Support-Freigabe",
+    "pflegeort_href": "\/app?page=support-freigabe",
+    "videos": []
+}

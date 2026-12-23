@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-email-smtp-port",
+    "label": "Port",
+    "bereich": "E-Mail \/ SMTP",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 65535.",
+    "zweck": "Port gehört zum Bereich E-Mail \/ SMTP. Der Wert wird unter Einstellungen, E-Mail \/ SMTP eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, E-Mail \/ SMTP",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, E-Mail \/ SMTP",
+    "pflegeort_href": "\/app?page=einstellungen&tab=email",
+    "videos": []
+}

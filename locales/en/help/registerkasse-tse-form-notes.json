@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tse-form-notes",
+    "label": "Note",
+    "bereich": "registerkasse-tse-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Note belongs to registerkasse-tse-form. You enter or change the value at registerkasse-tse-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-tse-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_href": "\/app?page=registerkasse-tse-form",
+    "videos": []
+}

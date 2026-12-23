@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-anlagenbuch-proceeds-account",
+    "label": "Erlös-Gegenkonto (Bank\/Kasse)",
+    "bereich": "Anlagenbuch",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 16.",
+    "zweck": "Erlös-Gegenkonto (Bank\/Kasse) gehört zum Bereich Anlagenbuch. Der Wert wird unter Anlagenbuch eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anlagenbuch",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Anlagenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch",
+    "videos": []
+}

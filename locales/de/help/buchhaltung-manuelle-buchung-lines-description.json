@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-manuelle-buchung-lines-description",
+    "label": "Haben",
+    "bereich": "Manuelle Buchungen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 120.",
+    "zweck": "Haben gehört zum Bereich Manuelle Buchungen. Der Wert wird unter Manuelle Buchungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Manuelle Buchungen",
+        "Kasse",
+        "Programm",
+        "Rechtstexte",
+        "Buchhaltung",
+        "Akademie"
+    ],
+    "pflegeort_text": "Manuelle Buchungen",
+    "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",
+    "videos": []
+}

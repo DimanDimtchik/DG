@@ -1,0 +1,21 @@
+{
+    "id": "videos-description",
+    "label": "Beschreibung",
+    "bereich": "Social-Video",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Beschreibung gehört zum Bereich Social-Video. Der Wert wird unter Social-Video eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Social-Video",
+        "Kasse",
+        "Programm",
+        "Rechtstexte",
+        "Buchhaltung",
+        "Manuelle Buchungen"
+    ],
+    "pflegeort_text": "Social-Video",
+    "pflegeort_href": "\/app?page=videos",
+    "videos": []
+}

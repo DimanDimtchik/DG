@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-payroll-wage-assignments-valid-from",
+    "label": "z. B. 2.500,00",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "z. B. 2.500,00 gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "rezeptur-maschinen",
+        "kontakte-detail"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

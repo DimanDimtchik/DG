@@ -1,0 +1,17 @@
+{
+    "id": "department-email-notification-notification-department-modes-inherit-from",
+    "label": "Vorlagen übernehmen von",
+    "bereich": "department-email-notification",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Vorlagen übernehmen von gehört zum Bereich department-email-notification. Der Wert wird unter department-email-notification eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "department-email-notification",
+        "Programm"
+    ],
+    "pflegeort_text": "department-email-notification",
+    "pflegeort_href": "\/app?page=department-email-notification",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-lohn-lohn-notes",
+    "label": "Interne Notiz",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 2000.",
+    "zweck": "Interne Notiz gehört zum Bereich Lohn & Gehalt. Der Wert wird unter Einstellungen, Lohn & Gehalt eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lohn & Gehalt",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Einstellungen, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

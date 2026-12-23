@@ -1,0 +1,18 @@
+{
+    "id": "akademie-video-file",
+    "label": "Min. watched (%)",
+    "bereich": "Akademie",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Min. watched (%) belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Programm",
+        "Social-Video"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

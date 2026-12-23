@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-flyer-headline-size",
+    "label": "Headline-Größe (pt)",
+    "bereich": "Einbindung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 12. Größtwert: 32.",
+    "zweck": "Headline-Größe (pt) gehört zum Bereich Einbindung. Der Wert wird unter Einstellungen, Einbindung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

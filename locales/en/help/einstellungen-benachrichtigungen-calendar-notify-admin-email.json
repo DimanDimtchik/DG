@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-benachrichtigungen-calendar-notify-admin-email",
+    "label": "Empfänger interne Benachrichtigung",
+    "bereich": "Benachrichtigungen",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Empfänger interne Benachrichtigung belongs to Benachrichtigungen. You enter or change the value at Settings, Benachrichtigungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Benachrichtigungen",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Benachrichtigungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=benachrichtigungen",
+    "videos": []
+}

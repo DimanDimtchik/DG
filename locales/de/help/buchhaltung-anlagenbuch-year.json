@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-anlagenbuch-year",
+    "label": "Anschaffungsjahr",
+    "bereich": "Anlagenbuch",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Anschaffungsjahr gehört zum Bereich Anlagenbuch. Der Wert wird unter Anlagenbuch eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anlagenbuch"
+    ],
+    "pflegeort_text": "Anlagenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch",
+    "videos": []
+}

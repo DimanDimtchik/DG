@@ -1,0 +1,16 @@
+{
+    "id": "rezeptur-maschinen-booking-from",
+    "label": "From",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "From belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

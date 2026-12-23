@@ -1,0 +1,16 @@
+{
+    "id": "kdv-dashboard-kdv-license-server-url",
+    "label": "Licence server URL",
+    "bereich": "Übersicht",
+    "feld": "Input",
+    "typ": "Address",
+    "muster": "",
+    "validierung": "The form uses the field type url.",
+    "zweck": "Licence server URL belongs to Übersicht. You enter or change the value at Übersicht. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Übersicht"
+    ],
+    "pflegeort_text": "Übersicht",
+    "pflegeort_href": "\/app?page=kdv-dashboard",
+    "videos": []
+}

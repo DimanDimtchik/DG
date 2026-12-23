@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-center-emoji",
+    "label": "Icon wählen",
+    "bereich": "Einbindung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 32.",
+    "zweck": "Icon wählen gehört zum Bereich Einbindung. Der Wert wird unter Einstellungen, Einbindung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

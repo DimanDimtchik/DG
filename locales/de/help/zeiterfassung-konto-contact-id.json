@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-konto-contact-id",
+    "label": "Mitarbeiter",
+    "bereich": "zeiterfassung-konto",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Mitarbeiter gehört zum Bereich zeiterfassung-konto. Der Wert wird unter zeiterfassung-konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-konto",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_href": "\/app?page=zeiterfassung-konto",
+    "videos": []
+}

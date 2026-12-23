@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-arbeitszeiten-start-time",
+    "label": "Startzeit *",
+    "bereich": "Arbeitszeiten",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Startzeit * gehört zum Bereich Arbeitszeiten. Der Wert wird unter Einstellungen, Arbeitszeiten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Arbeitszeiten",
+        "Programm",
+        "zeiterfassung-schicht-vorlagen",
+        "zeiterfassung-arbeitsplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Arbeitszeiten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=arbeitszeiten",
+    "videos": []
+}

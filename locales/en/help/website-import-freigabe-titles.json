@@ -1,0 +1,18 @@
+{
+    "id": "website-import-freigabe-titles",
+    "label": "Title",
+    "bereich": "Website-Import prüfen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Title belongs to Website-Import prüfen. You enter or change the value at Website-Import prüfen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Website-Import prüfen",
+        "Buchhaltung",
+        "Programm"
+    ],
+    "pflegeort_text": "Website-Import prüfen",
+    "pflegeort_href": "\/app?page=website-import-freigabe",
+    "videos": []
+}

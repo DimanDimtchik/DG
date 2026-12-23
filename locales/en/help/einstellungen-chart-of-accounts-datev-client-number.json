@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-chart-of-accounts-datev-client-number",
+    "label": "Mandantennummer",
+    "bereich": "Kontenrahmen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "The form checks this pattern: \\d*",
+    "validierung": "maxlength: 7.",
+    "zweck": "Mandantennummer belongs to Kontenrahmen. You enter or change the value at Settings, Kontenrahmen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Kontenrahmen",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Kontenrahmen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=chart-of-accounts",
+    "videos": []
+}

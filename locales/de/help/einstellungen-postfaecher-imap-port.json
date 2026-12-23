@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-postfaecher-imap-port",
+    "label": "Port",
+    "bereich": "Postfächer",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number.",
+    "zweck": "Port gehört zum Bereich Postfächer. Der Wert wird unter Einstellungen, Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Postfächer",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Postfächer",
+    "pflegeort_href": "\/app?page=einstellungen&tab=postfaecher",
+    "videos": []
+}

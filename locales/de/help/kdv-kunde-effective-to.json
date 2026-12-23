@@ -1,0 +1,18 @@
+{
+    "id": "kdv-kunde-effective-to",
+    "label": "Gültig bis",
+    "bereich": "kdv-kunde",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "Gültig bis gehört zum Bereich kdv-kunde. Der Wert wird unter kdv-kunde eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

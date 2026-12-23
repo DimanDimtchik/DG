@@ -1,0 +1,21 @@
+{
+    "id": "hr-bewerber-form-phone",
+    "label": "Telefon",
+    "bereich": "hr-bewerber-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 64.",
+    "zweck": "Telefon gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

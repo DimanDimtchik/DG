@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-lohn-lohn-notes",
+    "label": "Internal note",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 2000.",
+    "zweck": "Internal note belongs to Lohn & Gehalt. You enter or change the value at Settings, Lohn & Gehalt. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Lohn & Gehalt",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Settings, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

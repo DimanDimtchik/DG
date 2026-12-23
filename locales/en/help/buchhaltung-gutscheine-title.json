@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-gutscheine-title",
+    "label": "Label",
+    "bereich": "buchhaltung-gutscheine",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 191.",
+    "zweck": "Label belongs to buchhaltung-gutscheine. You enter or change the value at buchhaltung-gutscheine. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-gutscheine",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "buchhaltung-gutscheine",
+    "pflegeort_href": "\/app?page=buchhaltung-gutscheine",
+    "videos": []
+}

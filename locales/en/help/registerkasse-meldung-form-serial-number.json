@@ -1,0 +1,17 @@
+{
+    "id": "registerkasse-meldung-form-serial-number",
+    "label": "Serial number (recording system)",
+    "bereich": "registerkasse-meldung-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Serial number (recording system) belongs to registerkasse-meldung-form. You enter or change the value at registerkasse-meldung-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-meldung-form",
+        "Kasse"
+    ],
+    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_href": "\/app?page=registerkasse-meldung-form",
+    "videos": []
+}

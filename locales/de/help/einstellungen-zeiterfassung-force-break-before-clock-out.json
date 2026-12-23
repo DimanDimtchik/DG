@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-zeiterfassung-force-break-before-clock-out",
+    "label": "Zwangspause: Ausstempeln nur nach ausreichender manueller Pause",
+    "bereich": "Zeiterfassung",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Zwangspause: Ausstempeln nur nach ausreichender manueller Pause gehört zum Bereich Zeiterfassung. Der Wert wird unter Einstellungen, Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zeiterfassung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zeiterfassung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=zeiterfassung",
+    "videos": []
+}

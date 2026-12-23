@@ -1,0 +1,18 @@
+{
+    "id": "rezeptur-maschine-form-content-type",
+    "label": "Type",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Type belongs to rezeptur-maschine-form. You enter or change the value at rezeptur-maschine-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form",
+        "Programm",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

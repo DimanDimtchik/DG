@@ -1,0 +1,16 @@
+{
+    "id": "belege-table-import-voucher-table-attachments",
+    "label": "Anhänge (PDF, Bild, XML oder ZIP)",
+    "bereich": "belege-table-import",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Anhänge (PDF, Bild, XML oder ZIP) gehört zum Bereich belege-table-import. Der Wert wird unter belege-table-import eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "belege-table-import"
+    ],
+    "pflegeort_text": "belege-table-import",
+    "pflegeort_href": "\/app?page=belege-table-import",
+    "videos": []
+}

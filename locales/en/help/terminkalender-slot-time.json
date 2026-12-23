@@ -1,0 +1,18 @@
+{
+    "id": "terminkalender-slot-time",
+    "label": "Uhrzeit *",
+    "bereich": "Terminkalender",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Uhrzeit * belongs to Terminkalender. You enter or change the value at Terminkalender. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Programm",
+        "terminkalender-form"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

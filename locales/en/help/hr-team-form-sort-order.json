@@ -1,0 +1,21 @@
+{
+    "id": "hr-team-form-sort-order",
+    "label": "Order",
+    "bereich": "hr-team-form",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number.",
+    "zweck": "Order belongs to hr-team-form. You enter or change the value at hr-team-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "hr-team-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "zeiterfassung-schicht-vorlagen"
+    ],
+    "pflegeort_text": "hr-team-form",
+    "pflegeort_href": "\/app?page=hr-team-form",
+    "videos": []
+}

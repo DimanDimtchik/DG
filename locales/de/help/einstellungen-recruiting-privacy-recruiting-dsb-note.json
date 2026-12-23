@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-privacy-recruiting-dsb-note",
+    "label": "Interne Notiz (optional)",
+    "bereich": "Recruiting Datenschutz",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 2000.",
+    "zweck": "Interne Notiz (optional) gehört zum Bereich Recruiting Datenschutz. Der Wert wird unter Einstellungen, Recruiting Datenschutz eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Recruiting Datenschutz",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Recruiting Datenschutz",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-privacy",
+    "videos": []
+}

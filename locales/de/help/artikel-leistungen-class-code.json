@@ -1,0 +1,18 @@
+{
+    "id": "artikel-leistungen-class-code",
+    "label": "Klassifikationscode",
+    "bereich": "Leistungen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 64.",
+    "zweck": "Klassifikationscode gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

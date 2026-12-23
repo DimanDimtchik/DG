@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-briefpapier-phrases-greeting",
+    "label": "Anrede (Standard)",
+    "bereich": "Briefpapier",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Anrede (Standard) belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Briefpapier",
+        "Programm",
+        "Dokumente",
+        "dokumentenverfasser-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

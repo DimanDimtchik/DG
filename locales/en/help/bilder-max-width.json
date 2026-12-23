@@ -1,0 +1,18 @@
+{
+    "id": "bilder-max-width",
+    "label": "Breite (px)",
+    "bereich": "Media",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. max: 10000.",
+    "zweck": "Breite (px) belongs to Media. You enter or change the value at Media. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Media",
+        "Programm",
+        "bilder-edit"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

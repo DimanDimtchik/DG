@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-lohn-lohn-payroll-fibu-live",
+    "label": "Lohnläufe ins Journal schreiben (produktiv)",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Lohnläufe ins Journal schreiben (produktiv) belongs to Lohn & Gehalt. You enter or change the value at Settings, Lohn & Gehalt. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Lohn & Gehalt",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

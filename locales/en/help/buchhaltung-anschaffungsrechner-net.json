@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-anschaffungsrechner-net",
+    "label": "net (€)",
+    "bereich": "Anschaffungsrechner",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. step: 0.01.",
+    "zweck": "net (€) belongs to Anschaffungsrechner. You enter or change the value at Anschaffungsrechner. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Anschaffungsrechner"
+    ],
+    "pflegeort_text": "Anschaffungsrechner",
+    "pflegeort_href": "\/app?page=buchhaltung-anschaffungsrechner",
+    "videos": []
+}

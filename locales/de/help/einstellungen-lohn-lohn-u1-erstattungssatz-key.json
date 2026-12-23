@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-lohn-lohn-u1-erstattungssatz-key",
+    "label": "U1-Erstattungssatz (Schlüssel)",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 64.",
+    "zweck": "U1-Erstattungssatz (Schlüssel) gehört zum Bereich Lohn & Gehalt. Der Wert wird unter Einstellungen, Lohn & Gehalt eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lohn & Gehalt",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

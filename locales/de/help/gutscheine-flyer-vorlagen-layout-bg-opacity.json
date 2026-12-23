@@ -1,0 +1,18 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-bg-opacity",
+    "label": "Deckkraft Hintergrundbild",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0.2. Größtwert: 1. Schritt: 0.05.",
+    "zweck": "Deckkraft Hintergrundbild gehört zum Bereich Flyer-Vorlagen. Der Wert wird unter Flyer-Vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

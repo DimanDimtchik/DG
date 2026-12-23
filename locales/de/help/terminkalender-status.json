@@ -1,0 +1,21 @@
+{
+    "id": "terminkalender-status",
+    "label": "Status",
+    "bereich": "Terminkalender",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Status gehört zum Bereich Terminkalender. Der Wert wird unter Terminkalender eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-lager-struktur-function-text",
+    "label": "Funktion \/ Nutzung",
+    "bereich": "Lagerstruktur",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Funktion \/ Nutzung belongs to Lagerstruktur. You enter or change the value at Settings, Lagerstruktur. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Lagerstruktur",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

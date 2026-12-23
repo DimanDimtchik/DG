@@ -1,0 +1,18 @@
+{
+    "id": "registerkasse-meldung-form-software",
+    "label": "Software",
+    "bereich": "registerkasse-meldung-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Software belongs to registerkasse-meldung-form. You enter or change the value at registerkasse-meldung-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-meldung-form",
+        "Kasse",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_href": "\/app?page=registerkasse-meldung-form",
+    "videos": []
+}

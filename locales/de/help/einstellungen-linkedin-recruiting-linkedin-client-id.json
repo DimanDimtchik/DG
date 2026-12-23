@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-linkedin-recruiting-linkedin-client-id",
+    "label": "Client ID",
+    "bereich": "LinkedIn Stellenexport",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 255.",
+    "zweck": "Client ID gehört zum Bereich LinkedIn Stellenexport. Der Wert wird unter Einstellungen, LinkedIn Stellenexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, LinkedIn Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, LinkedIn Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-recruiting",
+    "videos": []
+}

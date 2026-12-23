@@ -1,0 +1,21 @@
+{
+    "id": "lohn-monatslauf-reason",
+    "label": "Approval reason",
+    "bereich": "Monatslauf",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. minlength: 10.",
+    "zweck": "Approval reason belongs to Monatslauf. You enter or change the value at Monatslauf. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Monatslauf",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "zeiterfassung-schichten-assignments",
+    "label": "Employees",
+    "bereich": "zeiterfassung-schichten",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Employees belongs to zeiterfassung-schichten. You enter or change the value at zeiterfassung-schichten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-schichten",
+        "Kasse"
+    ],
+    "pflegeort_text": "zeiterfassung-schichten",
+    "pflegeort_href": "\/app?page=zeiterfassung-schichten",
+    "videos": []
+}

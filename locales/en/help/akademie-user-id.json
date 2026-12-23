@@ -1,0 +1,20 @@
+{
+    "id": "akademie-user-id",
+    "label": "Employees",
+    "bereich": "Akademie",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Employees belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-lager-struktur-slots-pallets",
+    "label": "Stellplätze Paletten",
+    "bereich": "Lagerstruktur",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0.",
+    "zweck": "Stellplätze Paletten gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-fliesslinien-name",
+    "label": "Name",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 191.",
+    "zweck": "Name gehört zum Bereich rezeptur-fliesslinien. Der Wert wird unter rezeptur-fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "terminkalender-customer-phone",
+    "label": "Phone",
+    "bereich": "Terminkalender",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Phone belongs to Terminkalender. You enter or change the value at Terminkalender. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Programm",
+        "terminkalender-form"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

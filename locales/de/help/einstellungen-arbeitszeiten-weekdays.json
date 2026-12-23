@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-arbeitszeiten-weekdays",
+    "label": "Nur an angehakten Tagen werden Termine angeboten.",
+    "bereich": "Arbeitszeiten",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Nur an angehakten Tagen werden Termine angeboten. gehört zum Bereich Arbeitszeiten. Der Wert wird unter Einstellungen, Arbeitszeiten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Arbeitszeiten",
+        "Programm"
+    ],
+    "pflegeort_text": "Einstellungen, Arbeitszeiten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=arbeitszeiten",
+    "videos": []
+}

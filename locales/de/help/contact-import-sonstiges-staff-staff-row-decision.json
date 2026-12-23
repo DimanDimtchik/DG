@@ -1,0 +1,19 @@
+{
+    "id": "contact-import-sonstiges-staff-staff-row-decision",
+    "label": "Nein",
+    "bereich": "contact-import-sonstiges-staff",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Nein gehört zum Bereich contact-import-sonstiges-staff. Der Wert wird unter contact-import-sonstiges-staff eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "contact-import-sonstiges-staff",
+        "Kontakte",
+        "zeiterfassung-kiosk",
+        "Programm"
+    ],
+    "pflegeort_text": "contact-import-sonstiges-staff",
+    "pflegeort_href": "\/app?page=contact-import-sonstiges-staff",
+    "videos": []
+}

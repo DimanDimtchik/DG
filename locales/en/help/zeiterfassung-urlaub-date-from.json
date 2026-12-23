@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-urlaub-date-from",
+    "label": "From",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "From belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

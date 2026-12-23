@@ -1,0 +1,21 @@
+{
+    "id": "post-contact",
+    "label": "Kontakt-ID",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1.",
+    "zweck": "Kontakt-ID gehört zum Bereich E-Mail-Postfächer. Der Wert wird unter E-Mail-Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer",
+        "Dokumente",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "Dokumentenverfasser"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}

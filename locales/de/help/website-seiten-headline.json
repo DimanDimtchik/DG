@@ -1,0 +1,20 @@
+{
+    "id": "website-seiten-headline",
+    "label": "Überschrift",
+    "bereich": "Seiten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 160.",
+    "zweck": "Überschrift gehört zum Bereich Seiten. Der Wert wird unter Seiten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Seiten",
+        "Programm",
+        "Gutschein-Flyer",
+        "Flyer-Vorlagen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Seiten",
+    "pflegeort_href": "\/app?page=website-seiten",
+    "videos": []
+}

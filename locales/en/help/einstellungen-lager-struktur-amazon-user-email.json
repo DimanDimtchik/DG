@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-lager-struktur-amazon-user-email",
+    "label": "Amazon-Nutzer-E-Mail (x-amz-user-email)",
+    "bereich": "Lagerstruktur",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Amazon-Nutzer-E-Mail (x-amz-user-email) belongs to Lagerstruktur. You enter or change the value at Settings, Lagerstruktur. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Lagerstruktur",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

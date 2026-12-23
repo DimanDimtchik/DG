@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-schicht-vorlagen-sort-order",
+    "label": "Sortierung",
+    "bereich": "zeiterfassung-schicht-vorlagen",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Schritt: 1.",
+    "zweck": "Sortierung gehört zum Bereich zeiterfassung-schicht-vorlagen. Der Wert wird unter zeiterfassung-schicht-vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-schicht-vorlagen",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Flyer-Vorlagen"
+    ],
+    "pflegeort_text": "zeiterfassung-schicht-vorlagen",
+    "pflegeort_href": "\/app?page=zeiterfassung-schicht-vorlagen",
+    "videos": []
+}

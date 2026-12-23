@@ -1,0 +1,19 @@
+{
+    "id": "kontakte-import-source",
+    "label": "Source system",
+    "bereich": "Kontakte",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Source system belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Buchhaltung",
+        "Programm",
+        "zeiterfassung-stundenimport"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

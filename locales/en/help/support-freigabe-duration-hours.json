@@ -1,0 +1,17 @@
+{
+    "id": "support-freigabe-duration-hours",
+    "label": "Duration",
+    "bereich": "Support-Freigabe",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Duration belongs to Support-Freigabe. You enter or change the value at Support-Freigabe. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Support-Freigabe",
+        "Programm"
+    ],
+    "pflegeort_text": "Support-Freigabe",
+    "pflegeort_href": "\/app?page=support-freigabe",
+    "videos": []
+}

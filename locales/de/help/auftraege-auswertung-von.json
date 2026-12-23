@@ -1,0 +1,16 @@
+{
+    "id": "auftraege-auswertung-von",
+    "label": "Von",
+    "bereich": "Auswertung",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "Von gehört zum Bereich Auswertung. Der Wert wird unter Auswertung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Auswertung"
+    ],
+    "pflegeort_text": "Auswertung",
+    "pflegeort_href": "\/app?page=auftraege-auswertung",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-belege-amount-min",
+    "label": "Betrag von",
+    "bereich": "Belege",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Schritt: 0.01.",
+    "zweck": "Betrag von gehört zum Bereich Belege. Der Wert wird unter Belege eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

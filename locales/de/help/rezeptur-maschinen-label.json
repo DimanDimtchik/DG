@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-maschinen-label",
+    "label": "Bezeichnung (optional)",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 191.",
+    "zweck": "Bezeichnung (optional) gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

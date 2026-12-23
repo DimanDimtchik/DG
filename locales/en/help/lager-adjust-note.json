@@ -1,0 +1,16 @@
+{
+    "id": "lager-adjust-note",
+    "label": "Reason *",
+    "bereich": "Lager",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 500.",
+    "zweck": "Reason * belongs to Lager. You enter or change the value at Lager. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lager"
+    ],
+    "pflegeort_text": "Lager",
+    "pflegeort_href": "\/app?page=lager",
+    "videos": []
+}

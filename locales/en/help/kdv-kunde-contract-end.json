@@ -1,0 +1,19 @@
+{
+    "id": "kdv-kunde-contract-end",
+    "label": "Contract end",
+    "bereich": "kdv-kunde",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Contract end belongs to kdv-kunde. You enter or change the value at kdv-kunde. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Kontakte",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "zeiterfassung-rueckstellung-confirm-book",
+    "label": "confirm_book",
+    "bereich": "zeiterfassung-rueckstellung",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "confirm_book belongs to zeiterfassung-rueckstellung. You enter or change the value at zeiterfassung-rueckstellung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-rueckstellung"
+    ],
+    "pflegeort_text": "zeiterfassung-rueckstellung",
+    "pflegeort_href": "\/app?page=zeiterfassung-rueckstellung",
+    "videos": []
+}

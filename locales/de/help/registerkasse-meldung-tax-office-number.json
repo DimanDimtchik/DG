@@ -1,0 +1,17 @@
+{
+    "id": "registerkasse-meldung-tax-office-number",
+    "label": "Bundesfinanzamt-Nr. (4 Ziffern)",
+    "bereich": "Kassenmeldung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 4.",
+    "zweck": "Bundesfinanzamt-Nr. (4 Ziffern) gehört zum Bereich Kassenmeldung. Der Wert wird unter Kassenmeldung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kassenmeldung",
+        "Kasse"
+    ],
+    "pflegeort_text": "Kassenmeldung",
+    "pflegeort_href": "\/app?page=registerkasse-meldung",
+    "videos": []
+}

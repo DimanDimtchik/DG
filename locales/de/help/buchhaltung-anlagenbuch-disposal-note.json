@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-anlagenbuch-disposal-note",
+    "label": "Hinweis (optional)",
+    "bereich": "Anlagenbuch",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Hinweis (optional) gehört zum Bereich Anlagenbuch. Der Wert wird unter Anlagenbuch eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anlagenbuch",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Anlagenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch",
+    "videos": []
+}

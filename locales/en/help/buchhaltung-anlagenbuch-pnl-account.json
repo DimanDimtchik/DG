@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-anlagenbuch-pnl-account",
+    "label": "GuV-account (book value\/Differenz)",
+    "bereich": "Anlagenbuch",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 16.",
+    "zweck": "GuV-account (book value\/Differenz) belongs to Anlagenbuch. You enter or change the value at Anlagenbuch. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Anlagenbuch",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Anlagenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch",
+    "videos": []
+}

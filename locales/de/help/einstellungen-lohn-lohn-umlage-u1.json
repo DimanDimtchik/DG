@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-lohn-lohn-umlage-u1",
+    "label": "U1 (Krankheit \/ Ausgleichsverfahren)",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "U1 (Krankheit \/ Ausgleichsverfahren) gehört zum Bereich Lohn & Gehalt. Der Wert wird unter Einstellungen, Lohn & Gehalt eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lohn & Gehalt",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

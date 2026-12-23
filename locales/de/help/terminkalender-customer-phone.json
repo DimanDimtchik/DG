@@ -1,0 +1,18 @@
+{
+    "id": "terminkalender-customer-phone",
+    "label": "Telefon",
+    "bereich": "Terminkalender",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Telefon gehört zum Bereich Terminkalender. Der Wert wird unter Terminkalender eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Programm",
+        "terminkalender-form"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "lohn-lohnkonto-drafts",
+    "label": "Show drafts (calculated)",
+    "bereich": "Lohnkonto",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Show drafts (calculated) belongs to Lohnkonto. You enter or change the value at Lohnkonto. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnkonto",
+        "Buchhaltung",
+        "Belege"
+    ],
+    "pflegeort_text": "Lohnkonto",
+    "pflegeort_href": "\/app?page=lohn-lohnkonto",
+    "videos": []
+}

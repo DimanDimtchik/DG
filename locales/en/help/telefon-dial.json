@@ -1,0 +1,17 @@
+{
+    "id": "telefon-dial",
+    "label": "Choose number",
+    "bereich": "Telefon",
+    "feld": "Input",
+    "typ": "Phone",
+    "muster": "",
+    "validierung": "The form uses the field type tel.",
+    "zweck": "Choose number belongs to Telefon. You enter or change the value at Telefon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Telefon",
+        "Programm"
+    ],
+    "pflegeort_text": "Telefon",
+    "pflegeort_href": "\/app?page=telefon",
+    "videos": []
+}

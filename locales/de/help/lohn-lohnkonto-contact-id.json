@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnkonto-contact-id",
+    "label": "Mitarbeiter",
+    "bereich": "Lohnkonto",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Mitarbeiter gehört zum Bereich Lohnkonto. Der Wert wird unter Lohnkonto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lohnkonto",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Lohnkonto",
+    "pflegeort_href": "\/app?page=lohn-lohnkonto",
+    "videos": []
+}

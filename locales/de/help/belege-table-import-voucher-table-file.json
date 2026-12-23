@@ -1,0 +1,17 @@
+{
+    "id": "belege-table-import-voucher-table-file",
+    "label": "CSV- oder Excel-Datei",
+    "bereich": "belege-table-import",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "CSV- oder Excel-Datei gehört zum Bereich belege-table-import. Der Wert wird unter belege-table-import eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "belege-table-import",
+        "Programm"
+    ],
+    "pflegeort_text": "belege-table-import",
+    "pflegeort_href": "\/app?page=belege-table-import",
+    "videos": []
+}

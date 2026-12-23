@@ -1,0 +1,21 @@
+{
+    "id": "belege-table-import-contacts-contact-row-contact-id",
+    "label": "contact id",
+    "bereich": "belege-table-import-contacts",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. step: 1.",
+    "zweck": "contact id belongs to belege-table-import-contacts. You enter or change the value at belege-table-import-contacts. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "belege-table-import-contacts",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "belege-table-import-contacts",
+    "pflegeort_href": "\/app?page=belege-table-import-contacts",
+    "videos": []
+}

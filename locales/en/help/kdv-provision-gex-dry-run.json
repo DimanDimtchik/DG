@@ -1,0 +1,17 @@
+{
+    "id": "kdv-provision-gex-dry-run",
+    "label": "Plan only (do not create on the server)",
+    "bereich": "kdv-provision",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Plan only (do not create on the server) belongs to kdv-provision. You enter or change the value at kdv-provision. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kdv-provision",
+        "Programm"
+    ],
+    "pflegeort_text": "kdv-provision",
+    "pflegeort_href": "\/app?page=kdv-provision",
+    "videos": []
+}

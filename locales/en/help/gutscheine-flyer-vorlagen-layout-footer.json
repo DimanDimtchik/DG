@@ -1,0 +1,21 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-footer",
+    "label": "Fußzeile (Einlösen-note)",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Fußzeile (Einlösen-note) belongs to Flyer-Vorlagen. You enter or change the value at Flyer-Vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Gutschein-Flyer",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

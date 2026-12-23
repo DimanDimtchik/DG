@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-nummernkreise-number-range-number-pad",
+    "label": "Mindestlänge (Dezimal, führende Nullen)",
+    "bereich": "Nummernkreise",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Größtwert: 12. Schritt: 1.",
+    "zweck": "Mindestlänge (Dezimal, führende Nullen) gehört zum Bereich Nummernkreise. Der Wert wird unter Einstellungen, Nummernkreise eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Nummernkreise",
+        "Kontakte",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Nummernkreise",
+    "pflegeort_href": "\/app?page=einstellungen&tab=nummernkreise",
+    "videos": []
+}

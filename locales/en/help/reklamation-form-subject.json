@@ -1,0 +1,21 @@
+{
+    "id": "reklamation-form-subject",
+    "label": "Subject *",
+    "bereich": "reklamation-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 255.",
+    "zweck": "Subject * belongs to reklamation-form. You enter or change the value at reklamation-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "reklamation-form",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Reklamation"
+    ],
+    "pflegeort_text": "reklamation-form",
+    "pflegeort_href": "\/app?page=reklamation-form",
+    "videos": []
+}

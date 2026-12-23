@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-belege-beleg-files",
+    "label": "Dateien",
+    "bereich": "Belege",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Dateien gehört zum Bereich Belege. Der Wert wird unter Belege eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

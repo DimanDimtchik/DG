@@ -1,0 +1,21 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-format",
+    "label": "Format",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Format belongs to Flyer-Vorlagen. You enter or change the value at Flyer-Vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Gutschein-Flyer",
+        "zeiterfassung-lohnexport"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

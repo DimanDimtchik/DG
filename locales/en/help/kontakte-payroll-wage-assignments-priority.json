@@ -1,0 +1,18 @@
+{
+    "id": "kontakte-payroll-wage-assignments-priority",
+    "label": "e.g. 2,500.00",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. step: 1.",
+    "zweck": "e.g. 2,500.00 belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "kontakte-detail"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-filiale-form-is-active",
+    "label": "Aktiv (für neue Kassen nutzbar)",
+    "bereich": "registerkasse-filiale-form",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Aktiv (für neue Kassen nutzbar) gehört zum Bereich registerkasse-filiale-form. Der Wert wird unter registerkasse-filiale-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-filiale-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Akademie",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "registerkasse-filiale-form",
+    "pflegeort_href": "\/app?page=registerkasse-filiale-form",
+    "videos": []
+}

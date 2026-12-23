@@ -1,0 +1,21 @@
+{
+    "id": "lager-voucher-id",
+    "label": "Beleg (Lieferschein \/ Auftrag)",
+    "bereich": "Lager",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Beleg (Lieferschein \/ Auftrag) gehört zum Bereich Lager. Der Wert wird unter Lager eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lager",
+        "Kasse",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Bons"
+    ],
+    "pflegeort_text": "Lager",
+    "pflegeort_href": "\/app?page=lager",
+    "videos": []
+}

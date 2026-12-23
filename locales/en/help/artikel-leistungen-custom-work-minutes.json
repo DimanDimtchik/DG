@@ -1,0 +1,18 @@
+{
+    "id": "artikel-leistungen-custom-work-minutes",
+    "label": "Custom duration (minutes)",
+    "bereich": "Leistungen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. max: 1440. step: 1.",
+    "zweck": "Custom duration (minutes) belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

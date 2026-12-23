@@ -1,0 +1,16 @@
+{
+    "id": "auftraege-zeitplan-von",
+    "label": "From",
+    "bereich": "Zeitplan",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "From belongs to Zeitplan. You enter or change the value at Zeitplan. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Zeitplan"
+    ],
+    "pflegeort_text": "Zeitplan",
+    "pflegeort_href": "\/app?page=auftraege-zeitplan",
+    "videos": []
+}

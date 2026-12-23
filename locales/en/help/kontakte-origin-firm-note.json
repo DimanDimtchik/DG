@@ -1,0 +1,18 @@
+{
+    "id": "kontakte-origin-firm-note",
+    "label": "Origin company (multi-company)",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 191.",
+    "zweck": "Origin company (multi-company) belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "kontakte-form"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

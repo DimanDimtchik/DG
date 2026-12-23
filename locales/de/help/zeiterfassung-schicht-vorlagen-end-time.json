@@ -1,0 +1,19 @@
+{
+    "id": "zeiterfassung-schicht-vorlagen-end-time",
+    "label": "Ende",
+    "bereich": "zeiterfassung-schicht-vorlagen",
+    "feld": "Eingabe",
+    "typ": "Uhrzeit",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Ende gehört zum Bereich zeiterfassung-schicht-vorlagen. Der Wert wird unter zeiterfassung-schicht-vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-schicht-vorlagen",
+        "Programm",
+        "zeiterfassung-arbeitsplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "zeiterfassung-schicht-vorlagen",
+    "pflegeort_href": "\/app?page=zeiterfassung-schicht-vorlagen",
+    "videos": []
+}

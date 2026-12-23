@@ -1,0 +1,21 @@
+{
+    "id": "lager-article-id",
+    "label": "Artikel",
+    "bereich": "Lager",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Artikel gehört zum Bereich Lager. Der Wert wird unter Lager eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lager",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "reklamation-form",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Lager",
+    "pflegeort_href": "\/app?page=lager",
+    "videos": []
+}

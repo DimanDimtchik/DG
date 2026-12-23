@@ -1,0 +1,18 @@
+{
+    "id": "zeiterfassung-kiosk-pin-confirm",
+    "label": "PIN wiederholen",
+    "bereich": "zeiterfassung-kiosk",
+    "feld": "Eingabe",
+    "typ": "Passwort",
+    "muster": "Die Maske prüft dieses Muster: [0-9]*",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 8. Mindestlänge: 4.",
+    "zweck": "PIN wiederholen gehört zum Bereich zeiterfassung-kiosk. Der Wert wird unter zeiterfassung-kiosk eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-kiosk",
+        "Programm",
+        "Zeiterfassung"
+    ],
+    "pflegeort_text": "zeiterfassung-kiosk",
+    "pflegeort_href": "\/app?page=zeiterfassung-kiosk",
+    "videos": []
+}

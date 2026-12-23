@@ -1,0 +1,21 @@
+{
+    "id": "kdv-kunde-company-name",
+    "label": "Firmenname *",
+    "bereich": "kdv-kunde",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Firmenname * gehört zum Bereich kdv-kunde. Der Wert wird unter kdv-kunde eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Support-Freigaben",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

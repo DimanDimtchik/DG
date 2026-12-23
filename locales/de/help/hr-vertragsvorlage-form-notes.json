@@ -1,0 +1,21 @@
+{
+    "id": "hr-vertragsvorlage-form-notes",
+    "label": "Interne Notiz",
+    "bereich": "hr-vertragsvorlage-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 5000.",
+    "zweck": "Interne Notiz gehört zum Bereich hr-vertragsvorlage-form. Der Wert wird unter hr-vertragsvorlage-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-vertragsvorlage-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
+    "videos": []
+}

@@ -1,0 +1,20 @@
+{
+    "id": "kdv-kunde-contact-email",
+    "label": "Email",
+    "bereich": "kdv-kunde",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Email belongs to kdv-kunde. You enter or change the value at kdv-kunde. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Programm",
+        "Buchhaltung",
+        "kdv-kunde-form",
+        "kdv-umfirmierung"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "contact-import-sonstiges-conflict-conflict-bulk-action",
+    "label": "Aktion für markierte Zeilen",
+    "bereich": "contact-import-sonstiges-conflict",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Aktion für markierte Zeilen gehört zum Bereich contact-import-sonstiges-conflict. Der Wert wird unter contact-import-sonstiges-conflict eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "contact-import-sonstiges-conflict",
+        "Programm"
+    ],
+    "pflegeort_text": "contact-import-sonstiges-conflict",
+    "pflegeort_href": "\/app?page=contact-import-sonstiges-conflict",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-firmendaten-tax-rates-gewst-hebesatz",
+    "label": "GewSt-Hebesatz (%)",
+    "bereich": "Firmendaten",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. max: 900. step: 1.",
+    "zweck": "GewSt-Hebesatz (%) belongs to Firmendaten. You enter or change the value at Settings, Firmendaten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Firmendaten",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

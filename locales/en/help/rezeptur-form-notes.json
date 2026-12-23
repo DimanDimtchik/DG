@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-form-notes",
+    "label": "Notes",
+    "bereich": "rezeptur-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 1000.",
+    "zweck": "Notes belongs to rezeptur-form. You enter or change the value at rezeptur-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

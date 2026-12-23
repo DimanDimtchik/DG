@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-payment-terms-payment-term-tiers-index-adjustment-percent",
+    "label": "Zahlungsbedingungen speichern",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Zahlungsbedingungen speichern belongs to Zahlungsbedingungen & Mahnung. You enter or change the value at Settings, Zahlungsbedingungen & Mahnung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Zahlungsbedingungen & Mahnung",
+        "Buchhaltung",
+        "buchhaltung-beleg-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

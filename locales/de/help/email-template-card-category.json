@@ -1,0 +1,19 @@
+{
+    "id": "email-template-card-category",
+    "label": "Bereich",
+    "bereich": "email-template-card",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bereich gehört zum Bereich email-template-card. Der Wert wird unter email-template-card eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "email-template-card",
+        "Programm",
+        "Buchhaltung",
+        "Lohnarten"
+    ],
+    "pflegeort_text": "email-template-card",
+    "pflegeort_href": "\/app?page=email-template-card",
+    "videos": []
+}

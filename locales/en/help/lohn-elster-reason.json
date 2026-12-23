@@ -1,0 +1,21 @@
+{
+    "id": "lohn-elster-reason",
+    "label": "Reason (≥10)",
+    "bereich": "Lohnsteuer ELSTER",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. minlength: 10.",
+    "zweck": "Reason (≥10) belongs to Lohnsteuer ELSTER. You enter or change the value at Lohnsteuer ELSTER. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnsteuer ELSTER",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form",
+        "zeiterfassung-konto"
+    ],
+    "pflegeort_text": "Lohnsteuer ELSTER",
+    "pflegeort_href": "\/app?page=lohn-elster",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-opos-s",
+    "label": "Search",
+    "bereich": "Offene Posten",
+    "feld": "Input",
+    "typ": "Search",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Search belongs to Offene Posten. You enter or change the value at Offene Posten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Offene Posten"
+    ],
+    "pflegeort_text": "Offene Posten",
+    "pflegeort_href": "\/app?page=buchhaltung-opos",
+    "videos": []
+}

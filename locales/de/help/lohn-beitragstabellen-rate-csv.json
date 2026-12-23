@@ -1,0 +1,16 @@
+{
+    "id": "lohn-beitragstabellen-rate-csv",
+    "label": "CSV-Datei",
+    "bereich": "Beitragstabellen",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "CSV-Datei gehört zum Bereich Beitragstabellen. Der Wert wird unter Beitragstabellen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "Beitragstabellen",
+    "pflegeort_href": "\/app?page=lohn-beitragstabellen",
+    "videos": []
+}

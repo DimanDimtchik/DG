@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-arbeitszeiten-end-time",
+    "label": "Endzeit *",
+    "bereich": "Arbeitszeiten",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Endzeit * belongs to Arbeitszeiten. You enter or change the value at Settings, Arbeitszeiten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Arbeitszeiten",
+        "Programm",
+        "zeiterfassung-schicht-vorlagen",
+        "zeiterfassung-arbeitsplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Arbeitszeiten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=arbeitszeiten",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-beleg-form-arap-current-year-percent",
+    "label": "Anteil in % for das financial year des documentdatums.",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. max: 100. step: 1.",
+    "zweck": "Anteil in % for das financial year des documentdatums. belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

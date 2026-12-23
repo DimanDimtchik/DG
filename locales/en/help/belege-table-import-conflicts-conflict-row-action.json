@@ -1,0 +1,16 @@
+{
+    "id": "belege-table-import-conflicts-conflict-row-action",
+    "label": "— please choose —",
+    "bereich": "belege-table-import-conflicts",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "— please choose — belongs to belege-table-import-conflicts. You enter or change the value at belege-table-import-conflicts. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "belege-table-import-conflicts"
+    ],
+    "pflegeort_text": "belege-table-import-conflicts",
+    "pflegeort_href": "\/app?page=belege-table-import-conflicts",
+    "videos": []
+}

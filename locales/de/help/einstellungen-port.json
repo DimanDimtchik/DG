@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-port",
+    "label": "Port",
+    "bereich": "Einstellungen",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 65535.",
+    "zweck": "Port gehört zum Bereich Einstellungen. Der Wert wird unter Einstellungen, system eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, system",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, system",
+    "pflegeort_href": "\/app?page=einstellungen",
+    "videos": []
+}

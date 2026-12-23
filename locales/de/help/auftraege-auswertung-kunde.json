@@ -1,0 +1,19 @@
+{
+    "id": "auftraege-auswertung-kunde",
+    "label": "Kunde",
+    "bereich": "Auswertung",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kunde gehört zum Bereich Auswertung. Der Wert wird unter Auswertung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Auswertung",
+        "Kontakte",
+        "Buchhaltung",
+        "Programm"
+    ],
+    "pflegeort_text": "Auswertung",
+    "pflegeort_href": "\/app?page=auftraege-auswertung",
+    "videos": []
+}

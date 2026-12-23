@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-maschinen-valid-from",
+    "label": "Gültig ab",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "Gültig ab gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "kontakte-detail",
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

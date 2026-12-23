@@ -1,0 +1,17 @@
+{
+    "id": "ui-locale-ui-locale",
+    "label": "ui_locale",
+    "bereich": "ui-locale",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "ui_locale gehört zum Bereich ui-locale. Der Wert wird unter ui-locale eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "ui-locale",
+        "Programm"
+    ],
+    "pflegeort_text": "ui-locale",
+    "pflegeort_href": "\/app?page=ui-locale",
+    "videos": []
+}

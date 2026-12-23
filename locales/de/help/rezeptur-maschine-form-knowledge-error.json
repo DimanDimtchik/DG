@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschine-form-knowledge-error",
+    "label": "Fehlercode suchen",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Fehlercode suchen gehört zum Bereich rezeptur-maschine-form. Der Wert wird unter rezeptur-maschine-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

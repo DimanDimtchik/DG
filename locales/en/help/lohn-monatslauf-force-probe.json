@@ -1,0 +1,16 @@
+{
+    "id": "lohn-monatslauf-force-probe",
+    "label": "Trial posting as admin (without production approval)",
+    "bereich": "Monatslauf",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Trial posting as admin (without production approval) belongs to Monatslauf. You enter or change the value at Monatslauf. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Monatslauf"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

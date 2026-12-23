@@ -1,0 +1,16 @@
+{
+    "id": "kdv-dashboard-kdv-shop-public-url",
+    "label": "Shop-URL (Passwort-Reset-Links)",
+    "bereich": "Übersicht",
+    "feld": "Eingabe",
+    "typ": "Adresse",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp url.",
+    "zweck": "Shop-URL (Passwort-Reset-Links) gehört zum Bereich Übersicht. Der Wert wird unter Übersicht eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Übersicht"
+    ],
+    "pflegeort_text": "Übersicht",
+    "pflegeort_href": "\/app?page=kdv-dashboard",
+    "videos": []
+}

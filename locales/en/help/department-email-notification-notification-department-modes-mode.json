@@ -1,0 +1,21 @@
+{
+    "id": "department-email-notification-notification-department-modes-mode",
+    "label": "Abteilungsvorlagen",
+    "bereich": "department-email-notification",
+    "feld": "Input",
+    "typ": "Choice",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Abteilungsvorlagen belongs to department-email-notification. You enter or change the value at department-email-notification. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "department-email-notification",
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "department-email-notification",
+    "pflegeort_href": "\/app?page=department-email-notification",
+    "videos": []
+}

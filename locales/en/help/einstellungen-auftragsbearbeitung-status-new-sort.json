@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-auftragsbearbeitung-status-new-sort",
+    "label": "Order",
+    "bereich": "Auftragsbearbeitung",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. max: 99.",
+    "zweck": "Order belongs to Auftragsbearbeitung. You enter or change the value at Settings, Auftragsbearbeitung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Auftragsbearbeitung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Auftragsbearbeitung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=auftragsbearbeitung",
+    "videos": []
+}

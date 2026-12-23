@@ -1,0 +1,18 @@
+{
+    "id": "videos-video-file",
+    "label": "Datei (MP4, WebM, MOV)",
+    "bereich": "Social-Video",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Datei (MP4, WebM, MOV) gehört zum Bereich Social-Video. Der Wert wird unter Social-Video eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Social-Video",
+        "Programm",
+        "Akademie"
+    ],
+    "pflegeort_text": "Social-Video",
+    "pflegeort_href": "\/app?page=videos",
+    "videos": []
+}

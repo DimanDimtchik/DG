@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-postfaecher-messages-per-page",
+    "label": "Nachrichten pro Seite",
+    "bereich": "Postfächer",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type number. min: <?= (int) PostUiSettings::MIN_PER_PAGE ?>. max: <?= (int) PostUiSettings::MAX_PER_PAGE ?>. step: 1.",
+    "zweck": "Nachrichten pro Seite belongs to Postfächer. You enter or change the value at Settings, Postfächer. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Postfächer",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Postfächer",
+    "pflegeort_href": "\/app?page=einstellungen&tab=postfaecher",
+    "videos": []
+}

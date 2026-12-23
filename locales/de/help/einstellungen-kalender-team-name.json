@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-team-name",
+    "label": "Bezeichnung *",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Bezeichnung * gehört zum Bereich Bereiche und Mitglieder. Der Wert wird unter Einstellungen, Bereiche und Mitglieder eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Bereiche und Mitglieder",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Einstellungen, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

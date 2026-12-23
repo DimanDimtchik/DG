@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-anlagenbuch-article-q",
+    "label": "Artikel suchen",
+    "bereich": "Anlagenbuch",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Artikel suchen gehört zum Bereich Anlagenbuch. Der Wert wird unter Anlagenbuch eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anlagenbuch",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Anlagenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "auftraege-zeitplan-status",
+    "label": "Status",
+    "bereich": "Zeitplan",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Status belongs to Zeitplan. You enter or change the value at Zeitplan. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Zeitplan",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Zeitplan",
+    "pflegeort_href": "\/app?page=auftraege-zeitplan",
+    "videos": []
+}

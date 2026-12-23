@@ -1,0 +1,20 @@
+{
+    "id": "kontakte-bank-accounts-bank-name",
+    "label": "Bank \/ institution",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Bank \/ institution belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Dokumente",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

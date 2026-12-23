@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnarten-code",
+    "label": "Code",
+    "bereich": "Lohnarten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 32.",
+    "zweck": "Code belongs to Lohnarten. You enter or change the value at Lohnarten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

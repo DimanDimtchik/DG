@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-nummernkreise-payment-reference-formula",
+    "label": "Formel",
+    "bereich": "Nummernkreise",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Formel belongs to Nummernkreise. You enter or change the value at Settings, Nummernkreise. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Nummernkreise",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Nummernkreise",
+    "pflegeort_href": "\/app?page=einstellungen&tab=nummernkreise",
+    "videos": []
+}

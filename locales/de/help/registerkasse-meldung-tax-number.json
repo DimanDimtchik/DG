@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-meldung-tax-number",
+    "label": "Steuernummer (13 Ziffern)",
+    "bereich": "Kassenmeldung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 13.",
+    "zweck": "Steuernummer (13 Ziffern) gehört zum Bereich Kassenmeldung. Der Wert wird unter Kassenmeldung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kassenmeldung",
+        "Kasse",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Programm"
+    ],
+    "pflegeort_text": "Kassenmeldung",
+    "pflegeort_href": "\/app?page=registerkasse-meldung",
+    "videos": []
+}

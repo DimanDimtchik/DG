@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-lohnexport-month",
+    "label": "Monat",
+    "bereich": "zeiterfassung-lohnexport",
+    "feld": "Eingabe",
+    "typ": "Monat",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Monat gehört zum Bereich zeiterfassung-lohnexport. Der Wert wird unter zeiterfassung-lohnexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-lohnexport",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-lohnexport",
+    "pflegeort_href": "\/app?page=zeiterfassung-lohnexport",
+    "videos": []
+}

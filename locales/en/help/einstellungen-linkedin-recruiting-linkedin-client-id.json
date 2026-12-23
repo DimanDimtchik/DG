@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-linkedin-recruiting-linkedin-client-id",
+    "label": "Client ID",
+    "bereich": "LinkedIn Stellenexport",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Client ID belongs to LinkedIn Stellenexport. You enter or change the value at Settings, LinkedIn Stellenexport. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, LinkedIn Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, LinkedIn Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-recruiting",
+    "videos": []
+}

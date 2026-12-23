@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-team-user-id",
+    "label": "CRM-Benutzer",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "CRM-Benutzer belongs to Bereiche und Mitglieder. You enter or change the value at Settings, Bereiche und Mitglieder. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Bereiche und Mitglieder",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "Akademie"
+    ],
+    "pflegeort_text": "Settings, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

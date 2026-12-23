@@ -1,0 +1,21 @@
+{
+    "id": "terminkalender-employee-id",
+    "label": "Employees",
+    "bereich": "Terminkalender",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Employees belongs to Terminkalender. You enter or change the value at Terminkalender. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Kontakte",
+        "Programm",
+        "zeiterfassung-arbeitsplan",
+        "terminkalender-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

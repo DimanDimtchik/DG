@@ -1,0 +1,21 @@
+{
+    "id": "belege-table-import-contacts-contact-row-contact-id",
+    "label": "contact id",
+    "bereich": "belege-table-import-contacts",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Schritt: 1.",
+    "zweck": "contact id gehört zum Bereich belege-table-import-contacts. Der Wert wird unter belege-table-import-contacts eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "belege-table-import-contacts",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "belege-table-import-contacts",
+    "pflegeort_href": "\/app?page=belege-table-import-contacts",
+    "videos": []
+}

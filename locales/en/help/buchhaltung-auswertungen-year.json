@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-auswertungen-year",
+    "label": "Year",
+    "bereich": "Bilanz & GuV",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Year belongs to Bilanz & GuV. You enter or change the value at Bilanz & GuV. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Bilanz & GuV"
+    ],
+    "pflegeort_text": "Bilanz & GuV",
+    "pflegeort_href": "\/app?page=buchhaltung-auswertungen",
+    "videos": []
+}

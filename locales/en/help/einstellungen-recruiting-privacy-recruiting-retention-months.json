@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-privacy-recruiting-retention-months",
+    "label": "Monate bis zur automatischen Löschung",
+    "bereich": "Recruiting Datenschutz",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type number. min: 1. max: 24.",
+    "zweck": "Monate bis zur automatischen Löschung belongs to Recruiting Datenschutz. You enter or change the value at Settings, Recruiting Datenschutz. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Recruiting Datenschutz",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Recruiting Datenschutz",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-privacy",
+    "videos": []
+}

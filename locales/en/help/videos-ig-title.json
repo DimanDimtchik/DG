@@ -1,0 +1,17 @@
+{
+    "id": "videos-ig-title",
+    "label": "Internal title",
+    "bereich": "Social-Video",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 200.",
+    "zweck": "Internal title belongs to Social-Video. You enter or change the value at Social-Video. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Social-Video",
+        "videos-form"
+    ],
+    "pflegeort_text": "Social-Video",
+    "pflegeort_href": "\/app?page=videos",
+    "videos": []
+}

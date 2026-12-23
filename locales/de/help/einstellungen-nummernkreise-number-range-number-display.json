@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-nummernkreise-number-range-number-display",
+    "label": "Zähler-Darstellung für",
+    "bereich": "Nummernkreise",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Zähler-Darstellung für gehört zum Bereich Nummernkreise. Der Wert wird unter Einstellungen, Nummernkreise eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Nummernkreise",
+        "Kontakte",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Nummernkreise",
+    "pflegeort_href": "\/app?page=einstellungen&tab=nummernkreise",
+    "videos": []
+}

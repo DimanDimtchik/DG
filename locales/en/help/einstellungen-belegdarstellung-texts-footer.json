@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-belegdarstellung-texts-footer",
+    "label": "Text nach den Positionen",
+    "bereich": "Belegdarstellung",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Text nach den Positionen belongs to Belegdarstellung. You enter or change the value at Settings, Belegdarstellung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Belegdarstellung",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Gutschein-Flyer",
+        "Flyer-Vorlagen"
+    ],
+    "pflegeort_text": "Settings, Belegdarstellung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=belegdarstellung",
+    "videos": []
+}

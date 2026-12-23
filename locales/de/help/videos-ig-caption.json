@@ -1,0 +1,17 @@
+{
+    "id": "videos-ig-caption",
+    "label": "Caption",
+    "bereich": "Social-Video",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 2200.",
+    "zweck": "Caption gehört zum Bereich Social-Video. Der Wert wird unter Social-Video eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Social-Video",
+        "videos-form"
+    ],
+    "pflegeort_text": "Social-Video",
+    "pflegeort_href": "\/app?page=videos",
+    "videos": []
+}

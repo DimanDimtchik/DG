@@ -1,0 +1,21 @@
+{
+    "id": "gutscheine-form-notes",
+    "label": "Note",
+    "bereich": "gutscheine-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Note belongs to gutscheine-form. You enter or change the value at gutscheine-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "gutscheine-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "gutscheine-form",
+    "pflegeort_href": "\/app?page=gutscheine-form",
+    "videos": []
+}

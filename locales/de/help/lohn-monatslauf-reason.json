@@ -1,0 +1,21 @@
+{
+    "id": "lohn-monatslauf-reason",
+    "label": "Begründung Freigabe",
+    "bereich": "Monatslauf",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Mindestlänge: 10.",
+    "zweck": "Begründung Freigabe gehört zum Bereich Monatslauf. Der Wert wird unter Monatslauf eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Monatslauf",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

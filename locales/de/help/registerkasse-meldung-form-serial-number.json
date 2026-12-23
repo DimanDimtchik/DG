@@ -1,0 +1,17 @@
+{
+    "id": "registerkasse-meldung-form-serial-number",
+    "label": "Seriennummer (Aufzeichnungssystem)",
+    "bereich": "registerkasse-meldung-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 120.",
+    "zweck": "Seriennummer (Aufzeichnungssystem) gehört zum Bereich registerkasse-meldung-form. Der Wert wird unter registerkasse-meldung-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-meldung-form",
+        "Kasse"
+    ],
+    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_href": "\/app?page=registerkasse-meldung-form",
+    "videos": []
+}

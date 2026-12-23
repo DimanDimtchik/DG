@@ -1,0 +1,21 @@
+{
+    "id": "hr-stelle-form-title",
+    "label": "title *",
+    "bereich": "hr-stelle-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 191.",
+    "zweck": "title * belongs to hr-stelle-form. You enter or change the value at hr-stelle-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "hr-stelle-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_href": "\/app?page=hr-stelle-form",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "lohn-monatslauf-seed-assignments",
+    "label": "Take pay types from master data",
+    "bereich": "Monatslauf",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Take pay types from master data belongs to Monatslauf. You enter or change the value at Monatslauf. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Monatslauf"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

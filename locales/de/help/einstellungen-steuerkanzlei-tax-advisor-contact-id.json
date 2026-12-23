@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-steuerkanzlei-tax-advisor-contact-id",
+    "label": "Steuerkanzlei (Firma aus Kontakten)",
+    "bereich": "Steuerkanzlei",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Steuerkanzlei (Firma aus Kontakten) gehört zum Bereich Steuerkanzlei. Der Wert wird unter Einstellungen, Steuerkanzlei eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Steuerkanzlei",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Steuerkanzlei",
+    "pflegeort_href": "\/app?page=einstellungen&tab=steuerkanzlei",
+    "videos": []
+}

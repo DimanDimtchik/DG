@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-briefpapier-header-show-logo",
+    "label": "Logo anzeigen",
+    "bereich": "Briefpapier",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Logo anzeigen gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Briefpapier",
+        "Programm",
+        "Dokumente",
+        "Gutschein-Flyer",
+        "Flyer-Vorlagen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

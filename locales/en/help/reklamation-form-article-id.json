@@ -1,0 +1,21 @@
+{
+    "id": "reklamation-form-article-id",
+    "label": "Item ID",
+    "bereich": "reklamation-form",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0.",
+    "zweck": "Item ID belongs to reklamation-form. You enter or change the value at reklamation-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "reklamation-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "rezeptur-form",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "reklamation-form",
+    "pflegeort_href": "\/app?page=reklamation-form",
+    "videos": []
+}

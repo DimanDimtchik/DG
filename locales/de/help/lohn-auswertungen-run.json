@@ -1,0 +1,16 @@
+{
+    "id": "lohn-auswertungen-run",
+    "label": "Gesperrter Lauf",
+    "bereich": "SV-Portal \/ Auswertungen",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Gesperrter Lauf gehört zum Bereich SV-Portal \/ Auswertungen. Der Wert wird unter SV-Portal \/ Auswertungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SV-Portal \/ Auswertungen"
+    ],
+    "pflegeort_text": "SV-Portal \/ Auswertungen",
+    "pflegeort_href": "\/app?page=lohn-auswertungen",
+    "videos": []
+}

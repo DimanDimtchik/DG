@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-due-date",
+    "label": "Eigene Frist",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "Eigene Frist gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Buchhaltung",
+        "Programm",
+        "Aufträge",
+        "Board",
+        "auftrag"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

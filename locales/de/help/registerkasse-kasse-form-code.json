@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-kasse-form-code",
+    "label": "Kassen-ID *",
+    "bereich": "registerkasse-kasse-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 32.",
+    "zweck": "Kassen-ID * gehört zum Bereich registerkasse-kasse-form. Der Wert wird unter registerkasse-kasse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-kasse-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_href": "\/app?page=registerkasse-kasse-form",
+    "videos": []
+}

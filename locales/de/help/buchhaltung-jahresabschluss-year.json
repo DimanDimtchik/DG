@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-jahresabschluss-year",
+    "label": "Geschäftsjahr",
+    "bereich": "Jahresabschluss",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Geschäftsjahr gehört zum Bereich Jahresabschluss. Der Wert wird unter Jahresabschluss eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Jahresabschluss"
+    ],
+    "pflegeort_text": "Jahresabschluss",
+    "pflegeort_href": "\/app?page=buchhaltung-jahresabschluss",
+    "videos": []
+}

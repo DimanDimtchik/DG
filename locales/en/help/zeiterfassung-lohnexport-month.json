@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-lohnexport-month",
+    "label": "Month",
+    "bereich": "zeiterfassung-lohnexport",
+    "feld": "Input",
+    "typ": "Month",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Month belongs to zeiterfassung-lohnexport. You enter or change the value at zeiterfassung-lohnexport. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-lohnexport",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-lohnexport",
+    "pflegeort_href": "\/app?page=zeiterfassung-lohnexport",
+    "videos": []
+}

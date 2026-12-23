@@ -1,0 +1,21 @@
+{
+    "id": "kdv-kunde-status",
+    "label": "Status",
+    "bereich": "kdv-kunde",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Status gehört zum Bereich kdv-kunde. Der Wert wird unter kdv-kunde eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

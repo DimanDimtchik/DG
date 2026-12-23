@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-elster-elster-certificate-reminder-enabled",
+    "label": "Erinnerungen",
+    "bereich": "ELSTER \/ ERiC",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Erinnerungen belongs to ELSTER \/ ERiC. You enter or change the value at Settings, ELSTER \/ ERiC. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, ELSTER \/ ERiC",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, ELSTER \/ ERiC",
+    "pflegeort_href": "\/app?page=einstellungen&tab=elster",
+    "videos": []
+}

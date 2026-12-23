@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-firmendaten-bg-data-company-number",
+    "label": "Unternehmensnummer (15-stellig)",
+    "bereich": "Firmendaten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 15.",
+    "zweck": "Unternehmensnummer (15-stellig) gehört zum Bereich Firmendaten. Der Wert wird unter Einstellungen, Firmendaten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Firmendaten",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "kontakte-bank-accounts-card-bin",
+    "label": "BIN (6–8 Ziffern)",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 8.",
+    "zweck": "BIN (6–8 Ziffern) gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

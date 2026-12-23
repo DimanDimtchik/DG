@@ -1,0 +1,17 @@
+{
+    "id": "contact-import-sonstiges-remap-remap-row-customer-neu",
+    "label": "customer neu",
+    "bereich": "contact-import-sonstiges-remap",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "customer neu belongs to contact-import-sonstiges-remap. You enter or change the value at contact-import-sonstiges-remap. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "contact-import-sonstiges-remap",
+        "Kontakte"
+    ],
+    "pflegeort_text": "contact-import-sonstiges-remap",
+    "pflegeort_href": "\/app?page=contact-import-sonstiges-remap",
+    "videos": []
+}

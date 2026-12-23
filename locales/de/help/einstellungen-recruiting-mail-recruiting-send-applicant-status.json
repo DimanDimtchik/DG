@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-mail-recruiting-send-applicant-status",
+    "label": "Bei Statuswechsel Gespräch, Angebot, Zusage oder Absage informieren",
+    "bereich": "Recruiting E-Mail",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bei Statuswechsel Gespräch, Angebot, Zusage oder Absage informieren gehört zum Bereich Recruiting E-Mail. Der Wert wird unter Einstellungen, Recruiting E-Mail eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Recruiting E-Mail",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Recruiting E-Mail",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-mail",
+    "videos": []
+}

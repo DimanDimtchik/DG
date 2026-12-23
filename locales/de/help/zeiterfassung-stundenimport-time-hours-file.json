@@ -1,0 +1,16 @@
+{
+    "id": "zeiterfassung-stundenimport-time-hours-file",
+    "label": "Datei",
+    "bereich": "zeiterfassung-stundenimport",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Datei gehört zum Bereich zeiterfassung-stundenimport. Der Wert wird unter zeiterfassung-stundenimport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-stundenimport"
+    ],
+    "pflegeort_text": "zeiterfassung-stundenimport",
+    "pflegeort_href": "\/app?page=zeiterfassung-stundenimport",
+    "videos": []
+}

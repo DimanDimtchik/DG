@@ -1,0 +1,18 @@
+{
+    "id": "kontakte-payroll-wage-assignments-priority",
+    "label": "z. B. 2.500,00",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Schritt: 1.",
+    "zweck": "z. B. 2.500,00 gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "kontakte-detail"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

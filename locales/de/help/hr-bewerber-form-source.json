@@ -1,0 +1,21 @@
+{
+    "id": "hr-bewerber-form-source",
+    "label": "Quelle",
+    "bereich": "hr-bewerber-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Quelle gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "rezeptur-maschinen",
+        "auftrag"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

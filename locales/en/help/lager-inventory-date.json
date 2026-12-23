@@ -1,0 +1,17 @@
+{
+    "id": "lager-inventory-date",
+    "label": "Cut-off date *",
+    "bereich": "Lager",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Cut-off date * belongs to Lager. You enter or change the value at Lager. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lager",
+        "Programm"
+    ],
+    "pflegeort_text": "Lager",
+    "pflegeort_href": "\/app?page=lager",
+    "videos": []
+}

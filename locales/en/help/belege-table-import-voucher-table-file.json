@@ -1,0 +1,17 @@
+{
+    "id": "belege-table-import-voucher-table-file",
+    "label": "CSV- or Excel-Datei",
+    "bereich": "belege-table-import",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "CSV- or Excel-Datei belongs to belege-table-import. You enter or change the value at belege-table-import. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "belege-table-import",
+        "Programm"
+    ],
+    "pflegeort_text": "belege-table-import",
+    "pflegeort_href": "\/app?page=belege-table-import",
+    "videos": []
+}

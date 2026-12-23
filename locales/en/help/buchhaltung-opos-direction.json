@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-opos-direction",
+    "label": "Direction",
+    "bereich": "Offene Posten",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Direction belongs to Offene Posten. You enter or change the value at Offene Posten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Offene Posten",
+        "Programm",
+        "Buchhaltung",
+        "E-Mail-Postfächer",
+        "buchhaltung-beleg-form",
+        "Telefon"
+    ],
+    "pflegeort_text": "Offene Posten",
+    "pflegeort_href": "\/app?page=buchhaltung-opos",
+    "videos": []
+}

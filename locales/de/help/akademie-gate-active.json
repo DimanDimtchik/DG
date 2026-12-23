@@ -1,0 +1,16 @@
+{
+    "id": "akademie-gate-active",
+    "label": "Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“)",
+    "bereich": "Akademie",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Lager-Modul sperren bis Schulung abgeschlossen (hart, wenn Modus „hart“) gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

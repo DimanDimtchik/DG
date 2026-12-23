@@ -1,0 +1,17 @@
+{
+    "id": "website-formular-form-definition",
+    "label": "Eingänge",
+    "bereich": "website-formular-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Eingänge gehört zum Bereich website-formular-form. Der Wert wird unter website-formular-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "website-formular-form",
+        "Programm"
+    ],
+    "pflegeort_text": "website-formular-form",
+    "pflegeort_href": "\/app?page=website-formular-form",
+    "videos": []
+}

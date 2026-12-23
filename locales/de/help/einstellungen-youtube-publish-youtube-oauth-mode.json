@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-youtube-publish-youtube-oauth-mode",
+    "label": "OAuth-Modus",
+    "bereich": "YouTube Publish",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "OAuth-Modus gehört zum Bereich YouTube Publish. Der Wert wird unter Einstellungen, YouTube Publish eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, YouTube Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, YouTube Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=youtube-publish",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-form-version",
+    "label": "Version",
+    "bereich": "rezeptur-form",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Schritt: 1.",
+    "zweck": "Version gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-form",
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Akademie"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

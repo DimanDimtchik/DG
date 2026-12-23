@@ -1,0 +1,20 @@
+{
+    "id": "kdv-kunde-license-key",
+    "label": "Bestehenden Key zuweisen",
+    "bereich": "kdv-kunde",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bestehenden Key zuweisen gehört zum Bereich kdv-kunde. Der Wert wird unter kdv-kunde eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Programm",
+        "kdv-kunde-form",
+        "SaaS-Kunden",
+        "Übersicht"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

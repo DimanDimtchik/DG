@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-firmendaten-addresses-postal-code",
+    "label": "ZIP",
+    "bereich": "Firmendaten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "ZIP belongs to Firmendaten. You enter or change the value at Settings, Firmendaten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Firmendaten",
+        "Kontakte",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

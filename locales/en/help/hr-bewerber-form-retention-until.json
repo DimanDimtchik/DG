@@ -1,0 +1,19 @@
+{
+    "id": "hr-bewerber-form-retention-until",
+    "label": "Delete from (date)",
+    "bereich": "hr-bewerber-form",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Delete from (date) belongs to hr-bewerber-form. You enter or change the value at hr-bewerber-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Kontakte",
+        "Programm",
+        "kontakte-detail"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

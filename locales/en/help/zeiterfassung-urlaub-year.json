@@ -1,0 +1,16 @@
+{
+    "id": "zeiterfassung-urlaub-year",
+    "label": "Year",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 2000. max: 2100.",
+    "zweck": "Year belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

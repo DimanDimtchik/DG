@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-email-mail-separator",
+    "label": "Trennzeichen {TRENNER}",
+    "bereich": "E-Mail \/ SMTP",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 3.",
+    "zweck": "Trennzeichen {TRENNER} gehört zum Bereich E-Mail \/ SMTP. Der Wert wird unter Einstellungen, E-Mail \/ SMTP eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, E-Mail \/ SMTP",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, E-Mail \/ SMTP",
+    "pflegeort_href": "\/app?page=einstellungen&tab=email",
+    "videos": []
+}

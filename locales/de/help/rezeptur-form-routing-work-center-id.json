@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-form-routing-work-center-id",
+    "label": "z. B. Mischen",
+    "bereich": "rezeptur-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "z. B. Mischen gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-form",
+        "Programm",
+        "rezeptur-maschine-form",
+        "rezeptur-maschinen",
+        "auftrag",
+        "rezeptur-fliesslinien"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

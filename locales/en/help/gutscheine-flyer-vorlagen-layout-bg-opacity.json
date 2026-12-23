@@ -1,0 +1,18 @@
+{
+    "id": "gutscheine-flyer-vorlagen-layout-bg-opacity",
+    "label": "Deckkraft Hintergrandbild",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0.2. max: 1. step: 0.05.",
+    "zweck": "Deckkraft Hintergrandbild belongs to Flyer-Vorlagen. You enter or change the value at Flyer-Vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Programm",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

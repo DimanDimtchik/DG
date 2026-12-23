@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-ldap-ldap-jit-provision",
+    "label": "Neue LDAP-Benutzer anlegen (JIT)",
+    "bereich": "Anmeldung",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Neue LDAP-Benutzer anlegen (JIT) belongs to Anmeldung. You enter or change the value at Settings, Anmeldung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Anmeldung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Anmeldung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=ldap",
+    "videos": []
+}

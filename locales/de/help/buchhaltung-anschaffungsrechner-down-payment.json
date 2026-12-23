@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-anschaffungsrechner-down-payment",
+    "label": "Anzahlung Ratenkauf (€)",
+    "bereich": "Anschaffungsrechner",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Schritt: 0.01.",
+    "zweck": "Anzahlung Ratenkauf (€) gehört zum Bereich Anschaffungsrechner. Der Wert wird unter Anschaffungsrechner eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anschaffungsrechner",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Anschaffungsrechner",
+    "pflegeort_href": "\/app?page=buchhaltung-anschaffungsrechner",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "website-seiten-bootstrap-overwrite",
+    "label": "Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte)",
+    "bereich": "Seiten",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bestehende Seiten überschreiben (Startseite, Kontakt, Rechtstexte) gehört zum Bereich Seiten. Der Wert wird unter Seiten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Seiten"
+    ],
+    "pflegeort_text": "Seiten",
+    "pflegeort_href": "\/app?page=website-seiten",
+    "videos": []
+}

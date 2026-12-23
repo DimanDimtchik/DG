@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-postfaecher-smtp-port",
+    "label": "Port",
+    "bereich": "Postfächer",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number.",
+    "zweck": "Port belongs to Postfächer. You enter or change the value at Settings, Postfächer. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Postfächer",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Postfächer",
+    "pflegeort_href": "\/app?page=einstellungen&tab=postfaecher",
+    "videos": []
+}

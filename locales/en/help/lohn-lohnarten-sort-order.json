@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnarten-sort-order",
+    "label": "Sorting",
+    "bereich": "Lohnarten",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number.",
+    "zweck": "Sorting belongs to Lohnarten. You enter or change the value at Lohnarten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "zeiterfassung-schicht-vorlagen"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

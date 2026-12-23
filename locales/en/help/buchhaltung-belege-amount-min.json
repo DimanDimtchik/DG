@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-belege-amount-min",
+    "label": "Amount from",
+    "bereich": "Belege",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. step: 0.01.",
+    "zweck": "Amount from belongs to Belege. You enter or change the value at Belege. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

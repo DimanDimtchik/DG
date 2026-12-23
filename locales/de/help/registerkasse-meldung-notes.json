@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-meldung-notes",
+    "label": "Notiz",
+    "bereich": "Kassenmeldung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich Kassenmeldung. Der Wert wird unter Kassenmeldung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kassenmeldung",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Kassenmeldung",
+    "pflegeort_href": "\/app?page=registerkasse-meldung",
+    "videos": []
+}

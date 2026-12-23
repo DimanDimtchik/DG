@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-briefpapier-page-margin-top-mm",
+    "label": "Rand oben (mm)",
+    "bereich": "Briefpapier",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 5. Größtwert: 40. Schritt: 0.1.",
+    "zweck": "Rand oben (mm) gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Briefpapier",
+        "Dokumente",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

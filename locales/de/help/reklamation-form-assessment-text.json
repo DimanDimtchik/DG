@@ -1,0 +1,17 @@
+{
+    "id": "reklamation-form-assessment-text",
+    "label": "2. Beurteilung",
+    "bereich": "reklamation-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "2. Beurteilung gehört zum Bereich reklamation-form. Der Wert wird unter reklamation-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "reklamation-form",
+        "Programm"
+    ],
+    "pflegeort_text": "reklamation-form",
+    "pflegeort_href": "\/app?page=reklamation-form",
+    "videos": []
+}

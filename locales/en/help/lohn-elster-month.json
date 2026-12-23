@@ -1,0 +1,21 @@
+{
+    "id": "lohn-elster-month",
+    "label": "Month (wage tax filing)",
+    "bereich": "Lohnsteuer ELSTER",
+    "feld": "Input",
+    "typ": "Month",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Month (wage tax filing) belongs to Lohnsteuer ELSTER. You enter or change the value at Lohnsteuer ELSTER. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnsteuer ELSTER",
+        "Programm",
+        "Buchhaltung",
+        "UStVA",
+        "rezeptur-maschinen",
+        "zeiterfassung-lohnexport"
+    ],
+    "pflegeort_text": "Lohnsteuer ELSTER",
+    "pflegeort_href": "\/app?page=lohn-elster",
+    "videos": []
+}

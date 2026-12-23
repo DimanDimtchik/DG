@@ -1,0 +1,19 @@
+{
+    "id": "zeiterfassung-arbeitsplan-week",
+    "label": "Woche (beliebiges Datum)",
+    "bereich": "zeiterfassung-arbeitsplan",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Woche (beliebiges Datum) gehört zum Bereich zeiterfassung-arbeitsplan. Der Wert wird unter zeiterfassung-arbeitsplan eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-arbeitsplan",
+        "Programm",
+        "rezeptur-maschinen",
+        "zeiterfassung-schichten"
+    ],
+    "pflegeort_text": "zeiterfassung-arbeitsplan",
+    "pflegeort_href": "\/app?page=zeiterfassung-arbeitsplan",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "website-gutschein-flyer-id",
+    "label": "Gutschein wählen",
+    "bereich": "Gutschein-Flyer",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Gutschein wählen gehört zum Bereich Gutschein-Flyer. Der Wert wird unter Gutschein-Flyer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Gutschein-Flyer",
+    "pflegeort_href": "\/app?page=website-gutschein-flyer",
+    "videos": []
+}

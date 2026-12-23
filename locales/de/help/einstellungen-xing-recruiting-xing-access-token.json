@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-xing-recruiting-xing-access-token",
+    "label": "Consumer Key",
+    "bereich": "Xing Stellenexport",
+    "feld": "Eingabe",
+    "typ": "Passwort",
+    "muster": "",
+    "validierung": "Höchstlänge: 255.",
+    "zweck": "Consumer Key gehört zum Bereich Xing Stellenexport. Der Wert wird unter Einstellungen, Xing Stellenexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Xing Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Xing Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=xing-recruiting",
+    "videos": []
+}

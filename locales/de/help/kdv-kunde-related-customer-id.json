@@ -1,0 +1,18 @@
+{
+    "id": "kdv-kunde-related-customer-id",
+    "label": "Verknüpfte Firma",
+    "bereich": "kdv-kunde",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Verknüpfte Firma gehört zum Bereich kdv-kunde. Der Wert wird unter kdv-kunde eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-kunde",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "kdv-kunde",
+    "pflegeort_href": "\/app?page=kdv-kunde",
+    "videos": []
+}

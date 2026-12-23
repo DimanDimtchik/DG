@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-datev-export-year",
+    "label": "Financial year",
+    "bereich": "buchhaltung-datev-export",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Financial year belongs to buchhaltung-datev-export. You enter or change the value at buchhaltung-datev-export. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-datev-export"
+    ],
+    "pflegeort_text": "buchhaltung-datev-export",
+    "pflegeort_href": "\/app?page=buchhaltung-datev-export",
+    "videos": []
+}
