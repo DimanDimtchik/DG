@@ -148,6 +148,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                  placeholder="<?= AccountingUiText::e('0,00 — leer = Ausbuchung') ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'sale_proceeds';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Erlös-Gegenkonto (Bank/Kasse)') ?></span>
           <input type="text" name="proceeds_account" maxlength="16"
@@ -155,6 +162,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                  placeholder="<?= AccountingUiText::e('nur bei Verkaufserlös') ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'proceeds_account';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('GuV-Konto (Restbuchwert/Differenz)') ?></span>
           <input type="text" name="pnl_account" maxlength="16"
@@ -162,12 +176,26 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                  placeholder="<?= AccountingUiText::e('z. B. Aufwandskonto der Karte') ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'pnl_account';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Hinweis (optional)') ?></span>
           <input type="text" name="disposal_note" maxlength="500"
                  value="<?= View::escape($disposalNoteValue) ?>"
                  <?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'disposal_note';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <div class="dg-form-actions">
           <button type="submit" class="dg-button"<?= !$dbConnected || !$canEdit ? ' disabled' : '' ?>><?= AccountingUiText::e('Vorschau laden') ?></button>
         </div>
@@ -263,6 +291,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                placeholder="<?= AccountingUiText::e('Nummer oder Bezeichnung') ?>"
                <?= !$dbConnected ? ' disabled' : '' ?>>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'article_q';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <button type="submit" class="dg-button"<?= !$dbConnected ? ' disabled' : '' ?>><?= AccountingUiText::e('Suchen') ?></button>
     </form>
 
@@ -327,6 +362,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         </select>
         <span class="dg-field-hint"><?= AccountingUiText::e('Auswahl speichern verknüpft den Stamm — ohne Abschreibungsbuchung.') ?></span>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'article_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Anlagennummer *') ?></span>
         <input type="text" name="asset_number" maxlength="32" required
@@ -334,6 +376,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                placeholder="z. B. AN-2026-001"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'asset_number';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--wide">
         <span><?= AccountingUiText::e('Bezeichnung *') ?></span>
         <input type="text" name="name" maxlength="255" required
@@ -341,6 +390,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                placeholder="z. B. Notebook Buchhaltung"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'name';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Anschaffungsdatum *') ?></span>
         <?= View::dateInputDe('acquisition_date', (string) ($form['acquisition_date'] ?? date('Y-m-d')), [
@@ -359,12 +415,26 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                placeholder="0,00"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'acquisition_cost_net';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Nutzungsdauer (Jahre) *') ?></span>
         <input type="number" name="useful_life_years" min="1" max="100" required
                value="<?= View::escape((string) ($form['useful_life_years'] ?? '3')) ?>"
                <?= $disabled ? ' disabled' : '' ?>>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'useful_life_years';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Abschreibungsmethode *') ?></span>
         <select name="afa_method" required<?= $disabled ? ' disabled' : '' ?>>
@@ -379,6 +449,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         </select>
         <span class="dg-field-hint">GWG nur bis <?= View::escape(number_format(AfaCatalog::GWG_NETTO_LIMIT, 0, ',', '.')) ?> € netto.</span>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'afa_method';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--wide">
         <span><?= AccountingUiText::e('AfA-Typ (optional)') ?></span>
         <select name="afa_preset"<?= $disabled ? ' disabled' : '' ?>>
@@ -399,6 +476,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
         </select>
         <span class="dg-field-hint"><?= AccountingUiText::e('Orientierung aus dem Anschaffungsrechner — ändert die Methode nicht automatisch.') ?></span>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'afa_preset';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('Bestandskonto *') ?></span>
         <input type="text" name="asset_account" maxlength="16" required
@@ -407,6 +491,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                <?= $disabled ? ' disabled' : '' ?>>
         <span class="dg-field-hint"><?= AccountingUiText::e('Konto aus dem Kontenplan der Instanz (Bestand / Anlage).') ?></span>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'asset_account';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field">
         <span><?= AccountingUiText::e('AfA-Aufwandskonto *') ?></span>
         <input type="text" name="expense_account" maxlength="16" required
@@ -415,6 +506,13 @@ $disposalNoteValue = (string) ($disposalForm['disposal_note'] ?? '');
                <?= $disabled ? ' disabled' : '' ?>>
         <span class="dg-field-hint"><?= AccountingUiText::e('Aufwandskonto für spätere Abschreibungsbuchungen.') ?></span>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-anlagenbuch-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'expense_account';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
     </div>
 
     <div class="dg-form-actions">

@@ -66,6 +66,13 @@ $formatMoney = static function ($value): string {
           required
         >
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-steuerberater-export';
+        $helpFieldTab = '';
+        $helpFieldName = 'datev_extf_file';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
     </div>
     <p class="dg-field-hint">
       Berater-Nr. Einstellung: <?= View::escape((string) ($expected['consultant_number'] ?? '')) ?: '—' ?>
@@ -230,6 +237,13 @@ $formatMoney = static function ($value): string {
                   Berater-/Mandantennummer weicht ab — trotzdem übernehmen
                 </label>
               </label>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-steuerberater-export';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'confirm_mismatch';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
             <?php endif; ?>
             <?php if ($needDuplicate) : ?>
               <label class="dg-field dg-field--checkbox">
@@ -238,6 +252,13 @@ $formatMoney = static function ($value): string {
                   Gleicher Stapel wurde schon übernommen — trotzdem erneut übernehmen
                 </label>
               </label>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-steuerberater-export';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'confirm_duplicate';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
             <?php endif; ?>
             <p class="dg-field-hint">
               <?= View::escape(DatevExtfBookingImportService::userHintMissingReceipts()) ?>

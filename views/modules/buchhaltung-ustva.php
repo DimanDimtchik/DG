@@ -95,6 +95,13 @@ $baseUrl = '/app?page=buchhaltung-ustva';
         <span><?= AccountingUiText::e('Berichtigung') ?></span>
         <input type="checkbox" name="berichtigung" value="1"<?= $berichtigung ? ' checked' : '' ?>>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-ustva';
+        $helpFieldTab = '';
+        $helpFieldName = 'berichtigung';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Anzeigen') ?></button>
       </div>

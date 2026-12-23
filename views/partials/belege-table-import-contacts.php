@@ -45,8 +45,32 @@ $reasonLabels = [
             <th><?= AccountingUiText::e('Grund') ?></th>
             <th><?= AccountingUiText::e('Beleg') ?></th>
             <th><?= AccountingUiText::e('Name in Datei') ?></th>
-            <th><?= AccountingUiText::e('Vorschlag / Kontakt-Nr.') ?></th>
-            <th><?= AccountingUiText::e('Aktion') ?></th>
+            <th><?= AccountingUiText::e('Vorschlag / Kontakt-Nr.') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'contact_row[][match_contact_id]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'contact_row[][contact_id]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
+            <th><?= AccountingUiText::e('Aktion') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'contact_row[][action]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
           </tr>
         </thead>
         <tbody>

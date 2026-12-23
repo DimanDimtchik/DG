@@ -42,6 +42,13 @@ $configured = DatevExportSettings::isConfigured();
           <?php endforeach; ?>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-datev-export';
+        $helpFieldTab = '';
+        $helpFieldName = 'year';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" name="download" value="1" class="dg-button dg-button--primary"<?= !$configured || !$dbConnected ? ' disabled' : '' ?>>
           EXTF CSV herunterladen

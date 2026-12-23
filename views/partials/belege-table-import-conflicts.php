@@ -43,10 +43,26 @@ $kindLabels = [
             <th><?= AccountingUiText::e('Zeile') ?></th>
             <th><?= AccountingUiText::e('Konflikt') ?></th>
             <th><?= AccountingUiText::e('Belegart') ?></th>
-            <th><?= AccountingUiText::e('Belegnummer') ?></th>
+            <th><?= AccountingUiText::e('Belegnummer') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'conflict_row[][invoice_number]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
             <th><?= AccountingUiText::e('Hinweis') ?></th>
             <th><?= AccountingUiText::e('Kontakt') ?></th>
-            <th><?= AccountingUiText::e('Aktion') ?></th>
+            <th><?= AccountingUiText::e('Aktion') ?>
+              <?php
+              $helpFieldPage = 'buchhaltung-belege';
+              $helpFieldTab = '';
+              $helpFieldName = 'conflict_row[][action]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </th>
           </tr>
         </thead>
         <tbody>

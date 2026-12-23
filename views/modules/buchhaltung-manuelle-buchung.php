@@ -44,6 +44,13 @@ $csrf = Csrf::token();
         <?php endforeach; ?>
       </select>
     </label>
+      <?php
+      $helpFieldPage = 'buchhaltung-manuelle-buchung';
+      $helpFieldTab = '';
+      $helpFieldName = 'year';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
     <button type="submit" class="dg-button"><?= AccountingUiText::e('Anzeigen') ?></button>
   </form>
 
@@ -62,17 +69,72 @@ $csrf = Csrf::token();
           <span><?= AccountingUiText::e('Beschreibung') ?></span>
           <input type="text" name="batch_description" maxlength="500" placeholder="<?= AccountingUiText::e('z. B. Umbuchung, Korrektur …') ?>">
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-manuelle-buchung';
+          $helpFieldTab = '';
+          $helpFieldName = 'batch_description';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       </div>
       <div class="dg-table-wrap">
         <table class="dg-table" id="dg-manual-lines">
           <thead>
             <tr>
-              <th><?= AccountingUiText::e('Konto') ?></th>
-              <th><?= AccountingUiText::e('Gegenkonto') ?></th>
-              <th>S/H</th>
-              <th><?= AccountingUiText::e('Betrag') ?></th>
-              <th>BU</th>
-              <th><?= AccountingUiText::e('Text') ?></th>
+              <th><?= AccountingUiText::e('Konto') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-manuelle-buchung';
+                $helpFieldTab = '';
+                $helpFieldName = 'lines[][account_number]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Gegenkonto') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-manuelle-buchung';
+                $helpFieldTab = '';
+                $helpFieldName = 'lines[][contra_account]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th>S/H
+                <?php
+                $helpFieldPage = 'buchhaltung-manuelle-buchung';
+                $helpFieldTab = '';
+                $helpFieldName = 'lines[][side]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Betrag') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-manuelle-buchung';
+                $helpFieldTab = '';
+                $helpFieldName = 'lines[][amount]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th>BU
+                <?php
+                $helpFieldPage = 'buchhaltung-manuelle-buchung';
+                $helpFieldTab = '';
+                $helpFieldName = 'lines[][tax_key]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Text') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-manuelle-buchung';
+                $helpFieldTab = '';
+                $helpFieldName = 'lines[][description]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
             </tr>
           </thead>
           <tbody>

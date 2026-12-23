@@ -63,10 +63,24 @@ $fmt = static fn (float $v): string => number_format($v, 2, ',', '.');
           <option value="payable"<?= $direction === 'payable' ? ' selected' : '' ?>><?= AccountingUiText::e('Verbindlichkeiten') ?></option>
         </select>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-opos';
+        $helpFieldTab = '';
+        $helpFieldName = 'direction';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <label class="dg-field dg-field--wide">
         <span><?= AccountingUiText::e('Suche') ?></span>
         <input type="search" name="s" value="<?= View::escape($search) ?>" placeholder="<?= AccountingUiText::e('Rechnungsnr., Kontakt, Personenkonto …') ?>">
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-opos';
+        $helpFieldTab = '';
+        $helpFieldName = 's';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <div class="dg-field dg-field--actions">
         <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('Filtern') ?></button>
       </div>

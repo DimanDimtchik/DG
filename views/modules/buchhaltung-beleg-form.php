@@ -381,24 +381,59 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <span><?= AccountingUiText::e('Empfänger *') ?></span>
             <input type="email" name="email_to" required value="<?= View::escape((string) ($voucherMailTo ?? '')) ?>" placeholder="kunde@example.com">
           </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'email_to';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <label class="dg-field dg-field--wide">
             <span><?= AccountingUiText::e('Betreff') ?></span>
             <input type="text" name="email_subject" maxlength="191" value="<?= View::escape((string) ($voucherMailSubject ?? '')) ?>">
           </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'email_subject';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <label class="dg-field dg-field--wide">
             <span><?= AccountingUiText::e('Anschreiben') ?></span>
             <textarea name="email_intro" rows="5"><?= View::escape((string) ($voucherMailIntro ?? '')) ?></textarea>
           </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'email_intro';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         </div>
         <p class="dg-form-actions">
           <label class="dg-checkbox">
             <input type="checkbox" name="email_attach_document" value="1" checked>
             Dokument als HTML-Datei anhängen (Druck → PDF im Browser)
           </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'email_attach_document';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <label class="dg-checkbox">
             <input type="checkbox" name="email_mark_sent" value="1" checked>
             Nach Versand als „Versendet“ markieren
           </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'email_mark_sent';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
           <button type="submit" class="dg-button dg-button--primary"><?= AccountingUiText::e('E-Mail senden') ?></button>
           <a class="dg-button" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= (int) $voucherId ?>&amp;download=print" target="_blank" rel="noopener"><?= AccountingUiText::e('Vorschau Druck/PDF') ?></a>
         </p>
@@ -463,6 +498,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
       <div class="dg-voucher-files__dropzone" id="dg-voucher-file-dropzone">
         <input type="file" name="voucher_files[]" id="dg-voucher-file-input"
                accept="<?= View::escape(VoucherFileStorage::acceptAttribute()) ?>" multiple>
+        <?php
+        $helpFieldPage = 'buchhaltung-beleg-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'voucher_files[]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
         <p class="dg-field-hint">
           PDF, JPG, PNG, WEBP oder E-Rechnung (ZUGFeRD/XRechnung). Die Datei wird beim Hochladen sofort am Beleg gespeichert.
           Bei E-Rechnungen und digitalen PDFs werden die Felder automatisch vorgeschlagen.
@@ -504,6 +546,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                 <input type="checkbox" id="dg-voucher-extract-contact-sync" checked>
                 Erkannte Stammdaten auch beim Kontakt speichern (nur leere Felder)
               </label>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-voucher-extract-contact-sync';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
               <button type="button" class="dg-button dg-button--primary" id="dg-voucher-extract-apply"><?= AccountingUiText::e('Vorschläge übernehmen') ?></button>
               <button type="button" class="dg-button dg-button--ghost" id="dg-voucher-extract-dismiss"><?= AccountingUiText::e('Verwerfen') ?></button>
             </div>
@@ -531,6 +580,20 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <small class="dg-field-hint" id="dg-voucher-type-hint"><?= View::escape($typeHint) ?></small>
           <?php endif; ?>
         </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'voucher_type';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'dg-input--computed';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         <label class="dg-field" id="dg-voucher-document-kind-field"<?= $showDocumentKindField ? '' : ' hidden' ?>>
           <span><?= AccountingUiText::e('Dokumentart') ?></span>
           <?php if ($documentKindReadOnly) : ?>
@@ -552,6 +615,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               : 'Nur bei Belegart <strong>Einnahmen</strong> — steuert Nummernkreis und Buchung (Angebot/Auftrag/AB/Lieferschein ohne Buchung).' ?></small>
           <?php endif; ?>
         </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'document_kind';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         <label class="dg-field" id="dg-voucher-document-status-field"<?= $showDocumentKindField && $documentStatusOptionsForKind !== [] ? '' : ' hidden' ?>>
           <span><?= AccountingUiText::e('Dokumentstatus') ?></span>
           <?php
@@ -583,6 +653,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <small class="dg-field-hint"><?= AccountingUiText::e('Workflow: z. B. Angebot versendet → angenommen. Abgelaufen wird automatisch nach „gültig bis“.') ?></small>
           <?php endif; ?>
         </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'document_status';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         <?php
           $showDocumentLocale = in_array($selectedType, ['income', 'credit'], true);
           $documentLocaleLocked = $readOnly
@@ -610,6 +687,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <small class="dg-field-hint"><?= AccountingUiText::e('Gilt für Druck, PDF und Begleitmail. Nach der Ausgabe nicht mehr änderbar.') ?></small>
           <?php endif; ?>
         </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'document_locale';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Belegdatum *') ?></span>
           <?= View::dateInputDe('voucher_date', (string) ($form['voucher_date'] ?? ''), [
@@ -656,6 +740,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             </small>
           <?php endif; ?>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'invoice_number';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Zahlungsstatus') ?></span>
           <select name="payment_status" id="dg-voucher-payment-status"<?= $readOnly ? ' disabled' : '' ?>>
@@ -681,6 +772,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             </p>
           <?php endif; ?>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'payment_status';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       </div>
       <?php if ($isEdit && !$readOnly && $statusNextActions !== []) : ?>
         <div class="dg-form-actions dg-voucher-status-actions dg-mt-3">
@@ -699,11 +797,25 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <input type="number" name="discount_percent" min="0" max="100" step="1"
                  value="<?= View::escape((string) ($form['discount_percent'] ?? '0')) ?>"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'discount_percent';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Skontobetrag') ?></span>
           <input type="text" name="discount_amount" inputmode="decimal"
                  value="<?= View::escape((string) ($form['discount_amount'] ?? '')) ?>" placeholder="0,00"<?= $readOnly ? ' readonly' : '' ?>>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'discount_amount';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= $voucherPayments !== [] ? 'Gezahlt gesamt' : 'Gezahlt (Brutto − Skonto)' ?></span>
           <input type="text" name="paid_amount" id="dg-voucher-paid-amount" inputmode="decimal"
@@ -712,6 +824,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <small class="dg-field-hint"><?= AccountingUiText::e('Summe aus Zahlungshistorie — neue Zahlungen unten erfassen.') ?></small>
           <?php endif; ?>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'paid_amount';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Zahlungsdatum') ?></span>
           <?= View::dateInputDe('paid_at', (string) ($form['paid_at'] ?? ''), [
@@ -807,6 +926,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                     <span><?= AccountingUiText::e('Betrag') ?></span>
                     <input type="text" name="payment_new_amount" form="dg-voucher-payment-add" inputmode="decimal" placeholder="0,00" required>
                   </label>
+                    <?php
+                    $helpFieldPage = 'buchhaltung-beleg-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payment_new_amount';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   <label class="dg-field">
                     <span><?= AccountingUiText::e('Datum') ?></span>
                     <?= View::dateInputDe('payment_new_date', date('Y-m-d'), [
@@ -822,6 +948,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       <?php endforeach; ?>
                     </select>
                   </label>
+                    <?php
+                    $helpFieldPage = 'buchhaltung-beleg-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payment_new_method';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                   <?php if ($cashRegisterOptions !== []) : ?>
                     <label class="dg-field" id="dg-voucher-payment-register-field">
                       <span><?= AccountingUiText::e('Kasse (bei Bar)') ?></span>
@@ -836,11 +969,25 @@ $paymentTermsPreview = PaymentTermsService::composeText(
                       </select>
                       <small class="dg-field-hint"><?= AccountingUiText::e('Pflicht bei Barzahlung.') ?></small>
                     </label>
+                      <?php
+                      $helpFieldPage = 'buchhaltung-beleg-form';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'payment_new_cash_register_id';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                      ?>
                   <?php endif; ?>
                   <label class="dg-field dg-field--wide">
                     <span><?= AccountingUiText::e('Verwendungszweck / Notiz') ?></span>
                     <input type="text" name="payment_new_reference" form="dg-voucher-payment-add" maxlength="255" placeholder="optional">
                   </label>
+                    <?php
+                    $helpFieldPage = 'buchhaltung-beleg-form';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'payment_new_reference';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
                 </div>
                 <div class="dg-form-actions">
                   <button type="submit" class="dg-button dg-button--primary dg-button--small" form="dg-voucher-payment-add"><?= AccountingUiText::e('Zahlung buchen') ?></button>
@@ -858,9 +1005,33 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <table class="dg-table" id="dg-voucher-payment-tiers-table">
             <thead>
               <tr>
-                <th><?= AccountingUiText::e('Tage') ?></th>
-                <th><?= AccountingUiText::e('Änderung %') ?></th>
-                <th><?= AccountingUiText::e('Bezeichnung') ?></th>
+                <th><?= AccountingUiText::e('Tage') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'payment_term_tiers[][days]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th><?= AccountingUiText::e('Änderung %') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'payment_term_tiers[][adjustment_percent]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th><?= AccountingUiText::e('Bezeichnung') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'payment_term_tiers[][label]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
               </tr>
             </thead>
             <tbody id="dg-voucher-payment-tiers-body">
@@ -897,6 +1068,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               <input type="text" value="<?= (int) ($form['dunning_level'] ?? 0) ?>" readonly class="dg-input--readonly">
               <small class="dg-field-hint">Mahngebühren gesamt: <?= View::escape(VoucherRepository::formatMoney((float) ($form['dunning_fee_total'] ?? 0))) ?> €</small>
             </label>
+              <?php
+              $helpFieldPage = 'buchhaltung-beleg-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'dg-input--readonly';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
           <?php endif; ?>
         </div>
         <pre class="dg-voucher-payment-terms-preview" id="dg-voucher-payment-terms-preview"><?= View::escape($paymentTermsPreview) ?></pre>
@@ -924,11 +1102,25 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <small class="dg-field-hint" id="dg-voucher-contact-hint"><?= AccountingUiText::e('Pflicht: einen gespeicherten Kontakt aus der Liste wählen.') ?></small>
           <div id="dg-voucher-contact-results" class="dg-voucher-contact-results" hidden></div>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-voucher-contact-search';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field dg-field--wide">
           <span><?= AccountingUiText::e('Lieferantenname (Freitext)') ?></span>
           <input type="text" name="supplier_name" id="dg-voucher-supplier-name" value="<?= View::escape($form['supplier_name'] ?? '') ?>" maxlength="191" translate="no"<?= $readOnly ? ' readonly' : '' ?>>
           <small class="dg-field-hint"><?= AccountingUiText::e('Wird vom gewählten Kontakt übernommen, kann bei Bedarf angepasst werden.') ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'supplier_name';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <?php if (!$readOnly) : ?>
         <input type="hidden" id="dg-voucher-match-vat-id" value="" autocomplete="off">
         <label class="dg-field dg-field--wide">
@@ -936,6 +1128,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <input type="text" id="dg-voucher-match-supplier-number" value="" maxlength="50" autocomplete="off">
           <small class="dg-field-hint"><?= AccountingUiText::e('Nicht die Kundennummer beim Lieferanten — nur Ihre interne Lieferantennummer im CRM.') ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'dg-voucher-match-supplier-number';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <div class="dg-field dg-field--wide dg-field--actions">
           <button type="button" class="dg-button dg-button--small" id="dg-voucher-contact-match-run"><?= AccountingUiText::e('Kontaktvorschlag prüfen') ?></button>
         </div>
@@ -964,6 +1163,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           ><?= View::escape((string) ($form['document_intro_text'] ?? '')) ?></textarea>
           <small class="dg-field-hint"><?= AccountingUiText::e('Erscheint auf Rechnung, PDF und in der E-Mail vor der Positionstabelle.') ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'document_intro_text';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       </div>
       <p class="dg-field-hint" id="dg-voucher-invoice-items-hint">
         <?php if ($selectedType === 'credit') : ?>
@@ -979,14 +1185,78 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         <table class="dg-table dg-voucher-items__table">
           <thead>
             <tr>
-              <th><?= AccountingUiText::e('Artikel / Leistung') ?></th>
-              <th><?= AccountingUiText::e('Charge / Serie') ?></th>
-              <th><?= AccountingUiText::e('Leistungsbereich') ?></th>
-              <th><?= AccountingUiText::e('Menge') ?></th>
-              <th><?= AccountingUiText::e('Einheit') ?></th>
-              <th><?= AccountingUiText::e('Einzelpreis brutto') ?></th>
-              <th><?= AccountingUiText::e('USt %') ?></th>
-              <th><?= AccountingUiText::e('Summe') ?></th>
+              <th><?= AccountingUiText::e('Artikel / Leistung') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'dg-voucher-items-article-query';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Charge / Serie') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][lot_code]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Leistungsbereich') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][area_id]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Menge') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][quantity]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Einheit') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][unit]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Einzelpreis brutto') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][unit_price_gross]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('USt %') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][tax_rate]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
+              <th><?= AccountingUiText::e('Summe') ?>
+                <?php
+                $helpFieldPage = 'buchhaltung-beleg-form';
+                $helpFieldTab = '';
+                $helpFieldName = 'items[][gross_amount]';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </th>
               <?php if (!$readOnly) : ?><th></th><?php endif; ?>
             </tr>
           </thead>
@@ -1141,10 +1411,50 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <table class="dg-table dg-voucher-gift__table">
             <thead>
               <tr>
-                <th><?= AccountingUiText::e('Art') ?></th>
-                <th><?= AccountingUiText::e('Gutschein / Bezeichnung') ?></th>
-                <th><?= AccountingUiText::e('Restwert') ?></th>
-                <th><?= AccountingUiText::e('Betrag brutto') ?></th>
+                <th><?= AccountingUiText::e('Art') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'gift_lines[][line_kind]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th><?= AccountingUiText::e('Gutschein / Bezeichnung') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'gift_lines[][title]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'dg-voucher-gift-query';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th><?= AccountingUiText::e('Restwert') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'dg-voucher-gift-remaining';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th><?= AccountingUiText::e('Betrag brutto') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'gift_lines[][amount]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
                 <?php if (!$readOnly) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -1262,7 +1572,15 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               <tr>
                 <th><?= AccountingUiText::e('Gutschein') ?></th>
                 <th><?= AccountingUiText::e('Restwert') ?></th>
-                <th><?= AccountingUiText::e('Abzug brutto') ?></th>
+                <th><?= AccountingUiText::e('Abzug brutto') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'gift_redemptions[][amount_gross]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
                 <?php if (!$readOnly) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -1343,9 +1661,23 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           ><?= View::escape((string) ($form['document_footer_text'] ?? '')) ?></textarea>
           <small class="dg-field-hint"><?= View::escape($documentFooterHint) ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'document_footer_text';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
 
         <fieldset class="dg-form-section dg-field dg-field--wide dg-voucher-legal-clauses">
           <legend><?= AccountingUiText::e('Gesetzliche Hinweise (Vorlagen)') ?></legend>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'document_legal_clauses[]';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
           <p class="dg-field-hint">
             Standardformulierungen nach UStG — auf Rechnung, PDF und E-Mail unter dem Freitext.
             <strong><?= AccountingUiText::e('Kleinunternehmer §&nbsp;19') ?></strong> und <strong><?= AccountingUiText::e('Photovoltaik §&nbsp;12 Abs.&nbsp;3') ?></strong>
@@ -1407,6 +1739,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <input type="text" name="description" value="<?= View::escape($form['description'] ?? '') ?>" maxlength="500" placeholder="<?= AccountingUiText::e('z. B. Büromaterial, Tankbeleg …') ?>"<?= $readOnly ? ' readonly' : '' ?>>
           <small class="dg-field-hint"><?= AccountingUiText::e('Freier Buchungstext für den konkreten Vorgang auf dem Beleg, nicht die Kontenbezeichnung. Beispiel: „Tankbeleg 03/2026“ oder „Büromaterial Müller“.') ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'description';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
       </div>
 
       <div id="dg-voucher-booking-panel" class="dg-voucher-booking<?= $showInvoiceItems ? ' dg-voucher-booking--derived' : '' ?>">
@@ -1417,9 +1756,33 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           <table class="dg-table dg-voucher-split__table">
             <thead>
               <tr>
-                <th><?= AccountingUiText::e('Konto') ?></th>
-                <th id="dg-voucher-booking-amount-header"><?= AccountingUiText::e('Brutto') ?></th>
-                <th><?= AccountingUiText::e('USt %') ?></th>
+                <th><?= AccountingUiText::e('Konto') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'dg-voucher-split-account-query';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th id="dg-voucher-booking-amount-header"><?= AccountingUiText::e('Brutto') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'lines[][gross_amount]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
+                <th><?= AccountingUiText::e('USt %') ?>
+                  <?php
+                  $helpFieldPage = 'buchhaltung-beleg-form';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'lines[][tax_rate]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </th>
                 <?php if (!$readOnly) : ?><th></th><?php endif; ?>
               </tr>
             </thead>
@@ -1535,6 +1898,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
           </span>
           <small class="dg-field-hint" id="dg-voucher-arap-hint"><?= View::escape($arapTypeHint) ?></small>
         </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'arap_enabled';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         <div id="dg-voucher-arap-fields" class="dg-voucher-arap-fields"<?= $arapEnabled ? '' : ' hidden' ?>>
           <div class="dg-form-grid">
             <label class="dg-field">
@@ -1550,6 +1920,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               >
               <small class="dg-field-hint"><?= AccountingUiText::e('Anteil in % für das Geschäftsjahr des Belegdatums.') ?></small>
             </label>
+              <?php
+              $helpFieldPage = 'buchhaltung-beleg-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'arap_current_year_percent';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
             <label class="dg-field">
               <span id="dg-voucher-arap-next-label"><?= View::escape((string) $nextFiscalYear) ?></span>
               <input
@@ -1566,6 +1943,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
               >
               <small class="dg-field-hint"><?= AccountingUiText::e('Wird automatisch als Rest auf 100 % berechnet.') ?></small>
             </label>
+              <?php
+              $helpFieldPage = 'buchhaltung-beleg-form';
+              $helpFieldTab = '';
+              $helpFieldName = 'arap_next_year_percent';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
           </div>
           <div class="dg-voucher-arap-panel">
             <h3 class="dg-voucher-arap-panel__title"><?= AccountingUiText::e('Vorschau Verteilung') ?></h3>
@@ -1619,16 +2003,37 @@ $paymentTermsPreview = PaymentTermsService::composeText(
             <?= View::escape($reverseCharge ? VoucherReverseCharge::typeHint($reverseChargeType) : 'Bei EU-/Drittlandsleistungen oder Bauleistungen mit Steuerschuldnerschaft des Leistungsempfängers wählen.') ?>
           </small>
         </label>
+            <?php
+            $helpFieldPage = 'buchhaltung-beleg-form';
+            $helpFieldTab = '';
+            $helpFieldName = 'reverse_charge_type';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Bruttobetrag *') ?></span>
           <input type="text" name="gross_amount" id="dg-voucher-gross" inputmode="decimal" value="<?= View::escape($form['gross_amount'] ?? '') ?>" placeholder="0,00" readonly tabindex="-1" class="dg-input--computed"<?= $readOnly ? ' readonly' : '' ?>>
           <small class="dg-field-hint" id="dg-voucher-gross-hint"><?= AccountingUiText::e('Wird aus den Buchungszeilen berechnet.') ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'gross_amount';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <label class="dg-field">
           <span><?= AccountingUiText::e('Nettobetrag') ?></span>
           <input type="text" name="net_amount" id="dg-voucher-net" inputmode="decimal" value="<?= View::escape($form['net_amount'] ?? '') ?>" readonly tabindex="-1" class="dg-input--computed">
           <small class="dg-field-hint" id="dg-voucher-net-hint"><?= AccountingUiText::e('Wird aus den Buchungszeilen berechnet.') ?></small>
         </label>
+          <?php
+          $helpFieldPage = 'buchhaltung-beleg-form';
+          $helpFieldTab = '';
+          $helpFieldName = 'net_amount';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
         <div class="dg-field dg-field--wide dg-voucher-tax-breakdown">
           <span><?= AccountingUiText::e('MwSt.-Aufschlüsselung') ?></span>
           <div class="dg-voucher-tax-breakdown__grid" role="list">
@@ -1770,6 +2175,13 @@ $paymentTermsPreview = PaymentTermsService::composeText(
         <textarea name="notes" rows="3"<?= $readOnly ? ' readonly' : '' ?>><?= View::escape($form['notes'] ?? '') ?></textarea>
         <small class="dg-field-hint"><?= AccountingUiText::e('Nur intern — erscheint nicht auf dem Kunden-PDF.') ?></small>
       </label>
+        <?php
+        $helpFieldPage = 'buchhaltung-beleg-form';
+        $helpFieldTab = '';
+        $helpFieldName = 'notes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
       <?php if ($useNotesFileUpload) : ?>
         <div class="dg-voucher-files dg-voucher-files--notes dg-mt-3">
           <h3 class="dg-subsection-title"><?= AccountingUiText::e('Dokumente / Zeichnungen') ?></h3>
