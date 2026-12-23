@@ -3,6 +3,10 @@
 /** @var User $user */
 
 $noticeEntries = is_array($noticeEntries ?? null) ? $noticeEntries : [];
+$noticeSavesAck = !isset($noticeSavesAck) || $noticeSavesAck;
+$noticeButton = $noticeSavesAck
+    ? UiLocale::text('crm.notice.confirm', 'Gelesen und weiter')
+    : UiLocale::text('crm.action.next', 'Weiter');
 ?>
 <div class="dg-wrap">
   <header class="dg-page-header">
@@ -37,7 +41,7 @@ $noticeEntries = is_array($noticeEntries ?? null) ? $noticeEntries : [];
     <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
     <input type="hidden" name="notice_weiter" value="1">
     <div class="dg-form-actions">
-      <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.action.next', 'Weiter')) ?></button>
+      <button type="submit" class="dg-button dg-button--primary"><?= View::escape($noticeButton) ?></button>
     </div>
   </form>
 </div>

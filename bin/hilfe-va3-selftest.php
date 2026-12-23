@@ -75,9 +75,9 @@ ok(str_contains($gate, 'NoticeCatalog::all()'), 'Support-Session liest die Meldu
 ok(str_contains($gate, 'NoticeAckStore::unreadForUser'), 'Mitarbeiterkonto liest die ungelesenen Meldungen');
 ok(str_contains($auth, 'clearNoticeSession'), 'Anmeldung und Abmelden vergessen Ziel und Weiter dieser Sitzung');
 ok(str_contains($auth, 'markNoticeLeft'), 'Weiter darf die Seite in dieser Sitzung verlassen');
-ok(!str_contains($index, 'NoticeAckStore::ack'), 'Weiter schreibt den Lesestand noch nicht');
-ok(!str_contains($view, 'NoticeAckStore'), 'Seite bestätigt noch keine Meldung');
-ok(!str_contains($view, 'notice_ack'), 'Seite schreibt kein Bestätigungsprotokoll');
+ok(str_contains($index, 'NoticeAckStore::ack'), 'Bestätigung schreibt den Lesestand');
+ok(!str_contains($view, 'NoticeAckStore'), 'Seite selbst schreibt den Lesestand nicht');
+ok(!str_contains($view, 'AuditLog'), 'Seite schreibt kein Bestätigungsprotokoll');
 ok(str_contains($view, 'dg-wrap'), 'Seite nutzt den Seitenrahmen');
 ok(str_contains($view, 'dg-panel'), 'Seite nutzt das Panel');
 ok(str_contains($view, 'dg-form'), 'Weiter steht in einem Formular');
@@ -201,9 +201,9 @@ ok(!str_contains($html, '2026-12-18'), 'Seite zeigt das gespeicherte ISO-Datum n
 ok(str_contains($html, 'href="/app?page=hilfe"'), 'Erlaubter Link steht auf der Seite');
 ok(!str_contains($html, 'href="/app?page=einstellungen"'), 'Link ohne Recht bleibt weg');
 ok(str_contains($html, 'Zu den Einstellungen') === false, 'Titel ohne toten Link wiederholt den Zieltext nicht');
-ok(str_contains($html, '>Weiter<'), 'Seite hat die Taste Weiter');
-ok(str_contains($html, 'name="notice_weiter"'), 'Weiter sendet noch keine Bestätigung');
-ok(!str_contains($html, 'Gelesen und weiter'), 'Bestätigungstext kommt erst mit dem Lesestand');
+ok(str_contains($html, '>Gelesen und weiter<'), 'Seite hat die Taste Gelesen und weiter');
+ok(str_contains($html, 'name="notice_weiter"'), 'Bestätigung sendet das Formular');
+ok(!str_contains($html, '>Weiter<'), 'Mitarbeiter sieht nicht nur Weiter');
 
 UiLocale::use('en');
 $english = NoticeCatalog::all();
