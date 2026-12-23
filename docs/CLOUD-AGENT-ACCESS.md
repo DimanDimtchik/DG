@@ -109,7 +109,7 @@ Fingerprint Private Key (Kontrolle): `SHA256:NdD/16ZECAYrAseVb1EruVevqRag0jTOv9N
 | `DG_ALLINKL_*` | `w0217246` | dg.ganz-om.de, ganz-soft.de, kontur-cosmetics.de | `bin/cloud-agent-ssh-setup.sh` |
 | `IQ_ALLINKL_*` | `w01f1176` | ma.iqstrom.com, iqstrom.com, iq-strom.de, cloud.iqstrom.com, **office.iqstrom.com** | `bin/cloud-agent-iq-ssh-setup.sh` |
 
-**Live CRM (Dev + Instanzen auf GEX):** Code-Upload nur Shared Core — `bash bin/cloud-agent-hetzner-ssh-setup.sh` → `bash bin/*-shared-core.sh` (`Hetzner_*` / `Hetrzner_Host`). Details §1b · Plan `SHARED-CORE-REST-PLAN.md`.
+**Live CRM (Instanzen auf GEX):** Code-Upload nur Shared Core — `bash bin/cloud-agent-hetzner-ssh-setup.sh` → `bash bin/*-shared-core.sh` schreibt `master` nur nach `/var/www/dg-crm/shared/` (`Hetzner_*` / `Hetrzner_Host`). Dev-Upload: `bash bin/*-shared-core.sh --dev` schreibt `dev` nur nach `/var/www/dg-crm/dev/`. Bis **KG4** liest `ganz-om.de` weiter `shared/`. Details §1b · Plan `SHARED-CORE-REST-PLAN.md` · Git-Umbau `HILFE-REST-PLAN.md` KG3.
 **All-Inkl `DG_ALLINKL_*`:** nur noch Restpfade (Shop/KlarWin/Orphan), **nicht** Live-CRM-Code.
 **IQ-Strom** (CRM `office.iqstrom.com`, Telefonbuch, ma…): `IQ_ALLINKL_*` — nicht verwechseln.
 IQ-CRM-Sync: `bash bin/sync-crm-to-iqstrom.sh` (nach beiden SSH-Setups; eigener Weg).
@@ -254,10 +254,13 @@ Code-Upload Live-CRM (GEX Shared Core) nach Hetzner-SSH-Setup:
 
 ```bash
 bash bin/cloud-agent-hetzner-ssh-setup.sh   # muss SSH_OK ausgeben
-bash bin/*-shared-core.sh              # → /var/www/dg-crm/shared/
+bash bin/*-shared-core.sh              # master → /var/www/dg-crm/shared/
+bash bin/*-shared-core.sh --dev        # dev → /var/www/dg-crm/dev/
 ```
 
-Instanzen (inkl. Dev `ganz-om.de`) sind Hüllen unter `/var/www/dg-crm/instances/` — kein N× Full-Tree-Sync. `bin/sync-crm-from-master.sh` ist für Live **OBSOLET** (PB4c; nur Notfall `DG_PB4C_FORCE_ALLINKL_SYNC=1`).
+Das Skript nimmt nur den genannten Stand: Live-Upload nur bei sauberem `master`, Dev-Upload nur bei sauberem `dev`. `--dry-run` zeigt den Lauf ohne Schreiben. PC: `*-shared-core.bat` bzw. `*-shared-core.bat --dev`.
+
+Bis **KG4** lesen alle CRM-Instanzen, auch Dev `ganz-om.de`, weiter `/var/www/dg-crm/shared/`. Der Dev-Baum liegt bereit; die Instanz wird erst in KG4 darauf gestellt. Instanzen sind Hüllen unter `/var/www/dg-crm/instances/` — kein N× Full-Tree-Sync. `bin/sync-crm-from-master.sh` ist für Live **OBSOLET** (PB4c; nur Notfall `DG_PB4C_FORCE_ALLINKL_SYNC=1`).
 
 All-Inkl-SFTP (`bin/*-via-sftp.sh`) betrifft nicht den GEX-Live-Code. Shop bleibt eigenes Projekt unter `shop.ganz-soft.de/` (nicht Shared Core).
 
