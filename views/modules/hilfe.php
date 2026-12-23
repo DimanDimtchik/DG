@@ -33,23 +33,36 @@ $hilfeCatalogEmpty = (bool) ($hilfeCatalogEmpty ?? ($hilfeEntries === [] && $hil
           <th><?= View::escape(UiLocale::text('crm.help.col_label', 'Label')) ?></th>
           <th><?= View::escape(UiLocale::text('crm.help.col_area', 'Bereich')) ?></th>
           <th><?= View::escape(UiLocale::text('crm.help.col_purpose', 'Zweck')) ?></th>
+          <th><?= View::escape(UiLocale::text('crm.help.col_action', 'Aktion')) ?></th>
         </tr>
       </thead>
       <tbody>
         <?php if ($hilfeCatalogEmpty) : ?>
           <tr>
-            <td class="dg-table__empty" colspan="3"><?= View::escape(UiLocale::text('crm.help.empty', 'Noch keine Einträge da.')) ?></td>
+            <td class="dg-table__empty" colspan="4"><?= View::escape(UiLocale::text('crm.help.empty', 'Noch keine Einträge da.')) ?></td>
           </tr>
         <?php elseif ($hilfeEntries === []) : ?>
           <tr>
-            <td class="dg-table__empty" colspan="3"><?= View::escape(UiLocale::text('crm.help.no_hits', 'Keine Einträge zu dieser Suche.')) ?></td>
+            <td class="dg-table__empty" colspan="4"><?= View::escape(UiLocale::text('crm.help.no_hits', 'Keine Einträge zu dieser Suche.')) ?></td>
           </tr>
         <?php else : ?>
           <?php foreach ($hilfeEntries as $hilfeEntry) : ?>
+            <?php
+              $hilfeRowId = trim((string) ($hilfeEntry['id'] ?? ''));
+              $hilfeDetailHref = '/app?page=hilfe&eintrag=' . rawurlencode($hilfeRowId);
+              if ($hilfeSearch !== '') {
+                  $hilfeDetailHref .= '&q=' . rawurlencode($hilfeSearch);
+              }
+            ?>
             <tr>
               <td><?= View::escape((string) ($hilfeEntry['label'] ?? '')) ?></td>
               <td><?= View::escape((string) ($hilfeEntry['bereich'] ?? '')) ?></td>
               <td><?= View::escape((string) ($hilfeEntry['zweck'] ?? '')) ?></td>
+              <td class="dg-table__actions">
+                <div class="dg-table__actions-group">
+                  <a class="dg-button dg-button--small" href="<?= View::escape($hilfeDetailHref) ?>"><?= View::escape(UiLocale::text('crm.action.view', 'Anzeigen')) ?></a>
+                </div>
+              </td>
             </tr>
           <?php endforeach; ?>
         <?php endif; ?>

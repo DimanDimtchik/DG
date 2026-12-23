@@ -7,7 +7,7 @@
 > Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
 > **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · jedes bestehende Feld auf einmal · Hilfe für Kundenkonten.
 
-Stand: **2026-12-23** — **KH0 ✅** Plan. Als Nächstes **KH1**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
+Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht. Als Nächstes **KH4**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
 
 ---
 
@@ -110,9 +110,9 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | ID | Aufgabe | Dateien | Prüfung | Status |
 |----|---------|---------|---------|--------|
 | KH0 | Plan | `docs/HILFE-REST-PLAN.md` | Plan liegt vor | [x] |
-| KH1 | Menü **Hilfe** und leere Seite mit Überschrift | `src/Menu/MenuRegistry.php`, `views/layout/app.php`, `index.php`, `views/modules/hilfe.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-kh1-selftest.php` | Selftest + Guard | [ ] |
-| KH2 | Katalog lesen, Liste, Suche | `src/Help/HelpCatalog.php`, `src/autoload.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh2-selftest.php` | Selftest + Guard | [ ] |
-| KH3 | Detailansicht mit allen Angaben aus dem Fachziel | `src/Help/HelpCatalog.php`, `views/modules/hilfe-detail.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh3-selftest.php` | Selftest + Guard | [ ] |
+| KH1 | Menü **Hilfe** und leere Seite mit Überschrift | `src/Menu/MenuRegistry.php`, `views/layout/app.php`, `index.php`, `views/modules/hilfe.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-kh1-selftest.php` | Selftest + Guard | [x] |
+| KH2 | Katalog lesen, Liste, Suche | `src/Help/HelpCatalog.php`, `src/autoload.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh2-selftest.php` | Selftest + Guard | [x] |
+| KH3 | Detailansicht mit allen Angaben aus dem Fachziel | `src/Help/HelpCatalog.php`, `views/modules/hilfe-detail.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh3-selftest.php` | Selftest + Guard | [x] |
 | KH4 | Zwei Einträge Umsatzsteueridentifikationsnummer, Kontakt und Firma, Prüfung aus dem Code | `locales/de/help/kontakte-ust-id.json`, `locales/de/help/firma-ust-id.json`, `locales/en/help/kontakte-ust-id.json`, `locales/en/help/firma-ust-id.json`, `bin/hilfe-kh4-selftest.php` | Selftest liest die JSON und die echte Prüfung | [ ] |
 | KH5 | Akademie-Links an diesen zwei Einträgen, nur vorhandene Clips | dieselben vier JSON, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [ ] |
 | KH6 | Browser auf Dev: Menü, Suche, Liste, Detail, Pflegeort | keine Produktänderung, außer ein Befund aus der Probe | Probe auf `ganz-om.de` | [ ] |

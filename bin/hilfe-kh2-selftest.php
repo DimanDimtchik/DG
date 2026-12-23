@@ -71,7 +71,7 @@ ok(str_contains($view, 'name="q"'), 'Suchfeld heißt q');
 ok(str_contains($view, "UiLocale::text('crm.help.search'"), 'Suchbeschriftung kommt aus dem Sprachkatalog');
 ok(str_contains($view, "UiLocale::text('crm.help.empty'"), 'Leerer Katalog hat einen eigenen Satz');
 ok(str_contains($view, 'Noch keine Einträge da.'), 'Leerer Katalog sagt, dass noch keine Einträge da sind');
-ok(!str_contains($view, 'eintrag='), 'Liste öffnet in diesem Schritt noch keine Detailansicht');
+ok(str_contains($view, 'eintrag='), 'Liste öffnet die Detailansicht');
 ok(!preg_match('/\bKH[0-9]/', $view), 'Hilfeseite zeigt keinen Plan-Code');
 ok(!str_contains($catalogSource, 'kontakte-ust-id'), 'Katalog legt in diesem Schritt keine Feldeinträge an');
 ok(!is_dir(DG_ROOT . '/locales/de/help') || (glob(DG_ROOT . '/locales/de/help/*.json') ?: []) === [], 'Deutscher Hilfeordner hat noch keine Feldeinträge');
@@ -156,6 +156,7 @@ ok(($byId['kontakt-name']['bereich'] ?? '') === 'Contacts', 'Englische Oberfläc
 ok(($byId['firma-ort']['label'] ?? '') === 'Ort', 'Fehlender englischer Eintrag fällt auf Deutsch zurück');
 ok(count(HelpCatalog::search('display')) === 1, 'Englische Suche trifft den englischen Zweck');
 
+UiLocale::use('de');
 ob_start();
 $hilfeSearch = '';
 $hilfeEntries = [];
