@@ -145,12 +145,15 @@ final class BookingEmailNotifier
 
         $context = CalendarEmailTokens::contextForBooking($booking);
         $rendered = CalendarEmailTemplateRenderer::render($templateSlug, $template, $context);
+        $cancelled = $templateSlug === NotificationTemplateSettings::SLUG_CANCELLATION;
+        $attachments = BookingCalendarIcs::attachmentFor($booking, $cancelled);
 
         try {
             MailService::send(new MailMessage(
                 subject: $rendered['subject'] !== '' ? $rendered['subject'] : 'Terminbenachrichtigung',
                 htmlBody: $rendered['html'],
                 to: $recipients,
+                attachments: $attachments,
             ), $actor);
         } catch (Throwable $e) {
             error_log(sprintf(
