@@ -75,7 +75,7 @@ kurzer Branch von dev  →  dev  →  master
 | `dev` | **Dev-Stand** für `ganz-om.de` — Branch **KG2 ✅** liegt auf `origin/dev`. Kurze Branches gehen von `dev` aus und nach Test zurück nach `dev`. |
 | Rückführung | Wenn `ganz-om.de` auf `dev` stabil läuft: `dev` nach `master`, danach `master` zurück nach `dev`. |
 
-**KG5 ✅** 2026-12-23: Git-Umbau erledigt. `origin/dev` und `origin/master` standen nach der Rückführung auf `795558f9`. `ganz-om.de` liest `/var/www/dg-crm/dev/`. Live-Instanzen lesen weiter `/var/www/dg-crm/shared/`. Kurzer Branch geht nach `dev`. Wenn `ganz-om.de` stabil läuft: `dev` nach `master`, danach `master` zurück nach `dev`.
+**KG5 ✅** 2026-12-23: Git-Umbau erledigt. Der Closeout liegt auf `origin/dev` (`86f616d9`). `origin/master` steht auf `795558f9` (KG4), bis der stabile Dev-Stand nach `master` geht. Danach wird `master` zurück nach `dev` übernommen. `ganz-om.de` liest `/var/www/dg-crm/dev/`. Live-Instanzen lesen weiter `/var/www/dg-crm/shared/`. Kurzer Branch geht nach `dev`.
 
 **Merge 2026-09-16:**
 
