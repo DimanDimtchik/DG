@@ -12609,6 +12609,14 @@ switch ($path) {
         ) {
             header('Location: /app', true, 302);
             exit;
+        } elseif ($page === 'hilfe') {
+            if (!MenuRegistry::canAccess($user, 'hilfe')) {
+                header('Location: /app', true, 302);
+                exit;
+            }
+            $contentTemplate = 'modules/hilfe';
+            $title = 'Hilfe';
+            $currentPage = 'hilfe';
         } elseif ($page === 'einstellungen') {
             if (!MenuRegistry::canAccess($user, 'einstellungen')) {
                 header('Location: /app', true, 302);
