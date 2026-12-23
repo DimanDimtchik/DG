@@ -3,15 +3,19 @@
 /** @var string $hilfeEntryId */
 /** @var string $hilfeSearch */
 /** @var bool $hilfeCareAllowed */
+/** @var bool $hilfeFromMask */
 
 $hilfeEntry = is_array($hilfeEntry ?? null) ? $hilfeEntry : null;
 $hilfeEntryId = trim((string) ($hilfeEntryId ?? ''));
 $hilfeSearch = trim((string) ($hilfeSearch ?? ''));
 $hilfeCareAllowed = (bool) ($hilfeCareAllowed ?? false);
+$hilfeFromMask = (bool) ($hilfeFromMask ?? false);
 $hilfeBackHref = '/app?page=hilfe';
 if ($hilfeSearch !== '') {
     $hilfeBackHref .= '&q=' . rawurlencode($hilfeSearch);
 }
+$hilfeCareHref = $hilfeEntry !== null ? trim((string) ($hilfeEntry['pflegeort_href'] ?? '')) : '';
+$hilfeMaskReturn = $hilfeFromMask && $hilfeCareAllowed && $hilfeCareHref !== '';
 
 $hilfeShown = static function (string $value, string $emptyKey, string $emptyGerman): string {
     $value = trim($value);
@@ -29,6 +33,12 @@ $hilfeShown = static function (string $value, string $emptyKey, string $emptyGer
           'href' => $hilfeBackHref,
           'label' => UiLocale::text('crm.help.back_list', 'Zurück zur Liste'),
       ]); ?>
+      <?php if ($hilfeMaskReturn) : ?>
+        <?php View::partial('partials/back-nav', [
+            'href' => $hilfeCareHref,
+            'label' => UiLocale::text('crm.help.back_form', 'Zurück zur Maske'),
+        ]); ?>
+      <?php endif; ?>
       <h1 class="dg-page-title"><?= View::escape($hilfeEntry !== null ? (string) ($hilfeEntry['label'] ?? '') : UiLocale::text('crm.help.title', 'Hilfe')) ?></h1>
       <?php if ($hilfeEntry !== null && trim((string) ($hilfeEntry['bereich'] ?? '')) !== '') : ?>
         <p class="dg-lead"><?= View::escape((string) $hilfeEntry['bereich']) ?></p>
@@ -41,7 +51,6 @@ $hilfeShown = static function (string $value, string $emptyKey, string $emptyGer
   <?php else : ?>
     <?php
       $hilfeCareText = trim((string) ($hilfeEntry['pflegeort_text'] ?? ''));
-      $hilfeCareHref = trim((string) ($hilfeEntry['pflegeort_href'] ?? ''));
       $hilfeDeps = is_array($hilfeEntry['abhaengigkeiten'] ?? null) ? $hilfeEntry['abhaengigkeiten'] : [];
       $hilfeVideos = is_array($hilfeEntry['videos'] ?? null) ? $hilfeEntry['videos'] : [];
     ?>

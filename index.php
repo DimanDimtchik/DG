@@ -12695,10 +12695,12 @@ switch ($path) {
             $hilfeEntries = HelpCatalog::search($hilfeSearch);
             $hilfeEntry = null;
             $hilfeCareAllowed = false;
+            $hilfeFromMask = false;
             if ($hilfeEntryId !== '') {
                 $hilfeEntry = HelpCatalog::find($hilfeEntryId);
                 if (is_array($hilfeEntry)) {
                     $hilfeCareAllowed = HelpCatalog::careHrefAllowed((string) ($hilfeEntry['pflegeort_href'] ?? ''), $user);
+                    $hilfeFromMask = trim((string) ($_GET['von'] ?? '')) === 'maske';
                 }
                 $contentTemplate = 'modules/hilfe-detail';
             } else {
@@ -15220,6 +15222,7 @@ switch ($path) {
         $hilfeEntryId = $hilfeEntryId ?? '';
         $hilfeEntry = $hilfeEntry ?? null;
         $hilfeCareAllowed = $hilfeCareAllowed ?? false;
+        $hilfeFromMask = $hilfeFromMask ?? false;
         $contactSearch = $contactSearch ?? '';
         $contactRoleFilter = $contactRoleFilter ?? '';
         $contactPage = $contactPage ?? 1;
@@ -16217,6 +16220,7 @@ switch ($path) {
             'hilfeEntryId',
             'hilfeEntry',
             'hilfeCareAllowed',
+            'hilfeFromMask',
             'contactSearch',
             'contactRoleFilter',
             'contactPage',

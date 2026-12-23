@@ -799,16 +799,7 @@ final class HelpFieldScanner
             parse_str($query, $params);
             $tab = trim((string) ($params['tab'] ?? ''));
         }
-        $raw = $page . ($tab !== '' ? '-' . $tab : '') . '-' . $name;
-        $id = strtolower($raw);
-        $id = str_replace(['[', ']'], ['-', ''], $id);
-        $id = preg_replace('/[^a-z0-9]+/', '-', $id) ?? $id;
-        $id = trim($id, '-');
-        if ($id === '') {
-            $id = 'feld';
-        }
-
-        return $id;
+        return HelpCatalog::fieldId($page, $name, $tab);
     }
 
     /**
