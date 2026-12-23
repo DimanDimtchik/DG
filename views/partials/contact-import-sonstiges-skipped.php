@@ -42,10 +42,19 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= View::escape((string) ($sr['supplier_number'] ?? '')) ?></td>
               <td class="dg-table__actions">
                 <div class="dg-table__actions-group">
-                  <label class="dg-field dg-field--checkbox">
+                  <div class="dg-form-section">
+                    <label class="dg-field dg-field--checkbox">
                     <input type="checkbox" name="skipped_row[<?= $rowNum ?>]" value="1" checked>
                     <span><?= View::escape(UiLocale::text('crm.contacts.import.yes', 'Ja')) ?></span>
                   </label>
+                    <?php
+                      $helpFieldPage = 'kontakte';
+                      $helpFieldTab = '';
+                      $helpFieldName = 'skipped_row[]';
+                      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                      require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
                 </div>
               </td>
             </tr>

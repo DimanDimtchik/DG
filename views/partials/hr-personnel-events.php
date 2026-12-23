@@ -173,29 +173,74 @@ $translateDeadlineLine = static function (string $line): string {
           <input type="hidden" name="id" value="<?= $contactId ?>">
           <input type="hidden" name="hr_personnel_add_note" value="1">
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+              <label class="dg-field">
               <span><?= View::escape(UiLocale::text('crm.contacts.akte.date', 'Datum')) ?></span>
               <input type="date" name="event_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
             </label>
-            <label class="dg-field">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'event_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+              <label class="dg-field">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.filing', 'Ablage')) ?></span>
               <select name="file_doc_type">
                 <option value="written_warnings"><?= View::escape(UiLocale::text('crm.contacts.hr.filing_warning', 'Bei Abmahnungen')) ?></option>
                 <option value="termination_letters"><?= View::escape(UiLocale::text('crm.contacts.hr.filing_term', 'Bei Kündigungen')) ?></option>
               </select>
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'file_doc_type';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.akte.title', 'Titel')) ?></span>
               <input type="text" name="title" maxlength="255" placeholder="<?= View::escape(UiLocale::text('crm.contacts.hr.title_ph', 'z. B. Scan Abmahnung')) ?>">
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'title';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.summary', 'Kurztext')) ?></span>
               <textarea name="summary" rows="2"></textarea>
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'summary';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.file_optional', 'Datei (PDF/Bild, optional)')) ?></span>
               <input type="file" name="hr_event_file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*">
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'hr_event_file';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.hr.save_note', 'Notiz speichern')) ?></button>
@@ -212,26 +257,71 @@ $translateDeadlineLine = static function (string $line): string {
           <input type="hidden" name="id" value="<?= $contactId ?>">
           <input type="hidden" name="hr_personnel_generate_warning" value="1">
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+              <label class="dg-field">
               <span><?= View::escape(UiLocale::text('crm.contacts.akte.date', 'Datum')) ?></span>
               <input type="date" name="event_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'event_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.akte.title', 'Titel')) ?></span>
               <input type="text" name="title" value="<?= View::escape(UiLocale::text('crm.contacts.hr.warning', 'Abmahnung')) ?>" maxlength="255">
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'title';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.facts', 'Sachverhalt')) ?></span>
               <textarea name="facts_text" rows="4" required></textarea>
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'facts_text';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.expectation', 'Erwartung (optional)')) ?></span>
               <textarea name="expectation_text" rows="2" placeholder="<?= View::escape(UiLocale::text('crm.contacts.hr.default_text', 'Leer = Standardtext')) ?>"></textarea>
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'expectation_text';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.threat', 'Androhung (optional)')) ?></span>
               <textarea name="threat_text" rows="2" placeholder="<?= View::escape(UiLocale::text('crm.contacts.hr.default_text', 'Leer = Standardtext')) ?>"></textarea>
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'threat_text';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.hr.warning_pdf', 'Abmahnung als PDF')) ?></button>
@@ -248,7 +338,8 @@ $translateDeadlineLine = static function (string $line): string {
           <input type="hidden" name="id" value="<?= $contactId ?>">
           <input type="hidden" name="hr_personnel_generate_termination" value="1">
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+              <label class="dg-field">
               <span><?= View::escape(UiLocale::text('crm.contacts.akte.kind', 'Art')) ?></span>
               <select name="event_type">
                 <option value="<?= View::escape(HrPersonnelEventRepository::TYPE_TERM_ORDINARY) ?>"><?= View::escape(UiLocale::text('crm.contacts.hr.term_ordinary', 'Ordentliche Kündigung')) ?></option>
@@ -256,22 +347,66 @@ $translateDeadlineLine = static function (string $line): string {
                 <option value="<?= View::escape(HrPersonnelEventRepository::TYPE_TERM_AGREEMENT) ?>"><?= View::escape(UiLocale::text('crm.contacts.hr.term_agreement', 'Aufhebungsvertrag')) ?></option>
               </select>
             </label>
-            <label class="dg-field">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'event_type';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+              <label class="dg-field">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.letter_date', 'Schreiben vom')) ?></span>
               <input type="date" name="event_date" value="<?= View::escape(date('Y-m-d')) ?>" required>
             </label>
-            <label class="dg-field">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'event_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+              <label class="dg-field">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.end_date', 'Beendigung zum')) ?></span>
               <input type="date" name="end_date" required>
             </label>
-            <label class="dg-field dg-field--wide">
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'end_date';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+              <label class="dg-field dg-field--wide">
               <span><?= View::escape(UiLocale::text('crm.contacts.hr.reason', 'Begründung / Hinweise')) ?></span>
               <textarea name="facts_text" rows="3" placeholder="<?= View::escape(UiLocale::text('crm.contacts.hr.reason_ph', 'Bei fristloser Kündigung Pflicht')) ?>"></textarea>
             </label>
+              <?php
+                $helpFieldPage = 'kontakte';
+                $helpFieldTab = '';
+                $helpFieldName = 'facts_text';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
-          <label class="dg-field dg-field--checkbox dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--checkbox dg-field--wide">
             <span><input type="checkbox" name="set_exit_date" value="1"> <?= View::escape(UiLocale::text('crm.contacts.hr.set_exit', 'Austrittsdatum im Mitarbeiterdatensatz auf „Beendigung zum“ setzen')) ?></span>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'set_exit_date';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
           <p class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.hr.after_exit', 'Nach Austritt: Lohnlauf und SV-Abmeldung prüfen.')) ?></p>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.hr.letter_pdf', 'Schreiben als PDF')) ?></button>
@@ -289,7 +424,8 @@ $translateDeadlineLine = static function (string $line): string {
             <input type="hidden" name="id" value="<?= $contactId ?>">
             <input type="hidden" name="hr_personnel_update_delivery" value="1">
             <div class="dg-form-grid">
-              <label class="dg-field">
+              <div class="dg-form-section">
+                <label class="dg-field">
                 <span><?= View::escape(UiLocale::text('crm.contacts.hr.event', 'Vorgang')) ?></span>
                 <select name="event_id" required>
                   <?php foreach ($events as $ev) : ?>
@@ -299,11 +435,29 @@ $translateDeadlineLine = static function (string $line): string {
                   <?php endforeach; ?>
                 </select>
               </label>
-              <label class="dg-field">
+                <?php
+                  $helpFieldPage = 'kontakte';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'event_id';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
+              <div class="dg-form-section">
+                <label class="dg-field">
                 <span><?= View::escape(UiLocale::text('crm.contacts.hr.delivery_date', 'Zugangsdatum')) ?></span>
                 <input type="date" name="delivery_date" value="<?= View::escape(date('Y-m-d')) ?>">
               </label>
-              <label class="dg-field">
+                <?php
+                  $helpFieldPage = 'kontakte';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'delivery_date';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
+              <div class="dg-form-section">
+                <label class="dg-field">
                 <span><?= View::escape(UiLocale::text('crm.contacts.hr.channel', 'Kanal')) ?></span>
                 <select name="delivery_channel">
                   <option value="">—</option>
@@ -312,10 +466,27 @@ $translateDeadlineLine = static function (string $line): string {
                   <?php endforeach; ?>
                 </select>
               </label>
-              <label class="dg-field dg-field--wide">
+                <?php
+                  $helpFieldPage = 'kontakte';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'delivery_channel';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
+              <div class="dg-form-section dg-field--wide">
+                <label class="dg-field dg-field--wide">
                 <span><?= View::escape(UiLocale::text('crm.contacts.hr.delivery_note', 'Aktennotiz Zugang')) ?></span>
                 <textarea name="delivery_note" rows="2"></textarea>
               </label>
+                <?php
+                  $helpFieldPage = 'kontakte';
+                  $helpFieldTab = '';
+                  $helpFieldName = 'delivery_note';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
             </div>
             <div class="dg-form-actions">
               <button type="submit" class="dg-button dg-button--primary"><?= View::escape(UiLocale::text('crm.contacts.hr.save_delivery', 'Zugang speichern')) ?></button>

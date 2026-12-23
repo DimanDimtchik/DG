@@ -56,7 +56,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= View::escape($numbers) ?></td>
               <td><?= View::escape($calendarPlanned ? UiLocale::text('crm.contacts.import.yes', 'Ja') : UiLocale::text('crm.contacts.import.no', 'Nein')) ?></td>
               <td>
-                <label class="dg-field">
+                <div class="dg-form-section">
+                  <label class="dg-field">
                   <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.decision_row', ['row' => (string) $rowNum], 'Entscheidung Zeile ' . $rowNum)) ?></span>
                   <select name="staff_row[<?= $rowNum ?>][decision]">
                     <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
@@ -64,6 +65,14 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                     <option value="partner"><?= View::escape(UiLocale::text('crm.contacts.import.partner', 'Geschäftspartner')) ?></option>
                   </select>
                 </label>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'staff_row[][decision]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </td>
             </tr>
           <?php endforeach; ?>

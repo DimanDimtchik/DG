@@ -100,7 +100,8 @@ $formatDt = static function (string $raw): string {
       <h3 class="dg-subsection-title"><?= View::escape(UiLocale::text('crm.contacts.sig.upload_title', 'Neue Unterschrift (Upload)')) ?></h3>
       <p class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.sig.upload_hint', 'PNG oder WebP. Die bisher aktive Version wird beendet und bleibt sichtbar in der Historie (kein Löschen).')) ?></p>
       <div class="dg-form-grid">
-        <label class="dg-field dg-field--wide">
+        <div class="dg-form-section dg-field--wide">
+          <label class="dg-field dg-field--wide">
           <span><?= View::escape(UiLocale::text('crm.contacts.sig.file', 'Bilddatei')) ?></span>
           <input
             type="file"
@@ -109,6 +110,14 @@ $formatDt = static function (string $raw): string {
             required
           >
         </label>
+          <?php
+            $helpFieldPage = 'kontakte';
+            $helpFieldTab = '';
+            $helpFieldName = 'signature_file';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
       </div>
       <div class="dg-form-actions">
         <button type="submit" name="contact_signature_upload" value="1" class="dg-button dg-button--primary">

@@ -69,7 +69,8 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
               <td><?= View::escape($tierLabel !== '' ? $tierLabel : '—') ?></td>
               <td><?= View::escape($reasonsText) ?></td>
               <td>
-                <label class="dg-field">
+                <div class="dg-form-section">
+                  <label class="dg-field">
                   <span class="dg-visually-hidden"><?= View::escape(UiLocale::tf('crm.contacts.import.action_row', ['row' => (string) $rowNum], 'Aktion Zeile ' . $rowNum)) ?></span>
                   <select name="soft_row[<?= $rowNum ?>][decision]">
                     <option value=""><?= View::escape(UiLocale::text('crm.contacts.choose', '— bitte wählen —')) ?></option>
@@ -78,6 +79,14 @@ if (!isset($user) || !ContactFileImportService::isAllowed($user)) {
                     <option value="skip"><?= View::escape(UiLocale::text('crm.contacts.import.skip', 'Überspringen')) ?></option>
                   </select>
                 </label>
+                  <?php
+                    $helpFieldPage = 'kontakte';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'soft_row[][decision]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </td>
             </tr>
           <?php endforeach; ?>

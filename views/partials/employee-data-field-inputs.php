@@ -25,7 +25,8 @@
           $roAttr = $payrollReadonly ? ' disabled' : '';
         ?>
         <?php if ($sectionKey === 'payroll' && $key === 'payroll_payout_bank_index') : ?>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape($fieldLabel) ?></span>
             <select name="<?= View::escape($name) ?>"<?= $roAttr ?>>
               <?php if ($bankAccounts === []) : ?>
@@ -44,31 +45,76 @@
             </select>
             <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.employee.bank_hint', 'Konten aus dem Block Bankverbindung dieses Kontakts.')) ?></small>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($sectionKey === 'payroll' && $key === 'child_allowances') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?></span>
             <input type="number" name="<?= View::escape($name) ?>" value="<?= View::escape($value) ?>" min="0" max="99" step="0.5" placeholder="<?= View::escape(UiLocale::text('crm.contacts.employee.children_ph', '0 oder 0,5 …')) ?>"<?= $roAttr ?>>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($sectionKey === 'payroll' && $key === 'annual_earnings_estimate_eur') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?></span>
             <input type="number" name="<?= View::escape($name) ?>" value="<?= View::escape($value) ?>" min="0" step="0.01" placeholder="<?= View::escape(UiLocale::text('crm.contacts.employee.earnings_ph', 'z. B. 22000')) ?>"<?= $roAttr ?>>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($sectionKey === 'payroll' && $key === 'sv_exempt') : ?>
-          <label class="dg-field dg-field--checkbox">
+          <div class="dg-form-section">
+            <label class="dg-field dg-field--checkbox">
             <span>
               <input type="checkbox" name="<?= View::escape($name) ?>" value="1"<?= $value === '1' ? ' checked' : '' ?><?= $roAttr ?>>
               <?= View::escape($fieldLabel) ?>
             </span>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
           <p class="dg-field-hint dg-field--wide"><?= View::escape(UiLocale::text('crm.contacts.employee.sv_exempt_hint', 'Nur wirksam mit Flag „Beherrschender Geschäftsführer“ — sonst beim Speichern verworfen.')) ?></p>
         <?php elseif ($meta['type'] === 'textarea') : ?>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <textarea name="<?= View::escape($name) ?>" rows="3"<?= $required ? ' required data-employee-required' : '' ?><?= $roAttr ?>><?= View::escape($value) ?></textarea>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($meta['type'] === 'select' && $selectOptions !== []) : ?>
-          <label class="dg-field<?= $key === 'social_filing_office' ? ' dg-field--wide' : '' ?>">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field<?= $key === 'social_filing_office' ? ' dg-field--wide' : '' ?>">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <select
               name="<?= View::escape($name) ?>"
@@ -83,8 +129,17 @@
               <?php endforeach; ?>
             </select>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'social_security_number') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -95,8 +150,17 @@
               <?= $required ? ' required data-employee-required' : '' ?>
             >
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'health_insurance') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -108,8 +172,17 @@
             >
             <div class="dg-health-insurer-suggest dg-bank-suggest" hidden></div>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'health_insurance_number') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -119,8 +192,17 @@
               <?= $required ? ' required data-employee-required' : '' ?>
             >
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'disability_degree') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="number"
@@ -134,8 +216,17 @@
               <?= $required ? ' required data-employee-required' : '' ?>
             >
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'disability_supplementary_codes') : ?>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -151,15 +242,33 @@
               data-disability-options="<?= View::escape(json_encode($disabilitySupplementaryOptions, JSON_UNESCAPED_UNICODE)) ?>"
             ></div>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($meta['type'] === 'checkbox') : ?>
-          <label class="dg-field dg-field--checkbox">
+          <div class="dg-form-section">
+            <label class="dg-field dg-field--checkbox">
             <span>
               <input type="checkbox" name="<?= View::escape($name) ?>" value="1"<?= $value === '1' ? ' checked' : '' ?><?= $roAttr ?>>
               <?= View::escape($fieldLabel) ?>
             </span>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($meta['type'] === 'number') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="number"
@@ -173,8 +282,17 @@
               <?= $roAttr ?>
             >
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'health_insurance_website') : ?>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -189,8 +307,17 @@
               <?= $roAttr ?>
             >
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'health_insurance_appointment_url') : ?>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -205,8 +332,17 @@
               <?= $roAttr ?>
             >
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'person_group_key' || $key === 'contribution_group_key') : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="text"
@@ -224,6 +360,14 @@
               <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.employee.contrib_hint', 'Vier Stellen KV·RV·AV·PV — Vorschlag aus Beschäftigungsart, jederzeit änderbar.')) ?></small>
             <?php endif; ?>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php elseif ($key === 'training_video_url') : ?>
           <?php
             $trainingLinkOptions = class_exists('AcademyRepository')
@@ -239,7 +383,8 @@
                 }
             }
           ?>
-          <label class="dg-field dg-field--wide" data-training-video-field>
+          <div class="dg-form-section dg-field--wide">
+            <label class="dg-field dg-field--wide" data-training-video-field>
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input
               type="url"
@@ -278,10 +423,36 @@
               <small class="dg-field-hint"><?= View::escape(UiLocale::text('crm.contacts.employee.academy_empty', 'Noch keine veröffentlichten Akademie-Kurse oder Videos — Link manuell eintragen oder unter Akademie anlegen.')) ?></small>
             <?php endif; ?>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php if ($trainingLinkOptions !== []) : ?>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = 'Aus Akademie wählen';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+            <?php endif; ?>
+          </div>
         <?php else : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+            <label class="dg-field">
             <span><?= View::escape($fieldLabel) ?><?= $required ? ' *' : '' ?></span>
             <input type="<?= View::escape($meta['type']) ?>" name="<?= View::escape($name) ?>" value="<?= View::escape($value) ?>"<?= $required ? ' required data-employee-required' : '' ?><?= $roAttr ?>>
           </label>
+            <?php
+              $helpFieldPage = 'kontakte';
+              $helpFieldTab = '';
+              $helpFieldName = $name;
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php endif; ?>
       <?php endforeach; ?>
