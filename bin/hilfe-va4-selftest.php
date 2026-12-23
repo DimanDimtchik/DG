@@ -91,15 +91,6 @@ $audiencePos = strpos($noticeBlock, 'if (!InstallAuthGate::noticeAudience($user)
 $postPos = strpos($noticeBlock, 'isset($_POST[\'notice_weiter\'])');
 ok($audiencePos !== false && $postPos !== false && $audiencePos < $postPos, 'Kundenkonto erreicht die Bestätigung nicht');
 
-$noticeDirs = [
-    $root . '/locales/de/notice',
-    $root . '/locales/en/notice',
-];
-foreach ($noticeDirs as $noticeDir) {
-    $files = is_dir($noticeDir) ? (glob($noticeDir . '/*.json') ?: []) : [];
-    ok($files === [], 'Produktkatalog bleibt ohne erste Meldung: ' . basename(dirname($noticeDir)));
-}
-
 $de = json_decode((string) file_get_contents($root . '/locales/de/frame.json'), true);
 $en = json_decode((string) file_get_contents($root . '/locales/en/frame.json'), true);
 ok(is_array($de) && ($de['crm.notice.confirm'] ?? '') === 'Gelesen und weiter', 'Deutsche Bestätigung steht im Katalog');

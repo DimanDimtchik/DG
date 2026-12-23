@@ -88,15 +88,6 @@ ok(str_contains($view, 'dg-button dg-button--small'), 'Ziel der Meldung ist eine
 ok(!preg_match('/\bVA[0-9]/', $view), 'Seite zeigt keinen Plan-Code');
 ok(!str_contains($view, 'vorankuendigung-start'), 'Seite legt noch keine Produktmeldung an');
 
-$noticeDirs = [
-    $root . '/locales/de/notice',
-    $root . '/locales/en/notice',
-];
-foreach ($noticeDirs as $noticeDir) {
-    $files = is_dir($noticeDir) ? (glob($noticeDir . '/*.json') ?: []) : [];
-    ok($files === [], 'Produktkatalog bleibt ohne erste Meldung: ' . basename(dirname($noticeDir)));
-}
-
 $de = json_decode((string) file_get_contents($root . '/locales/de/frame.json'), true);
 $en = json_decode((string) file_get_contents($root . '/locales/en/frame.json'), true);
 ok(is_array($de) && ($de['crm.notice.title'] ?? '') === 'Vorankündigung', 'Deutsche Überschrift steht im Katalog');

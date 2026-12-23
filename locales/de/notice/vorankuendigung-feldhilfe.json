@@ -1,0 +1,8 @@
+{
+    "id": "vorankuendigung-feldhilfe",
+    "datum": "2026-12-23",
+    "titel": "Hinweise nach der Anmeldung und Hilfe am Feld",
+    "text": "Nach der Anmeldung erscheinen ungelesene Hinweise. Wer mehrere Updates verpasst hat, sieht alle fehlenden Meldungen. Die älteste steht zuerst.\n\nAn den Feldern der Masken steht die Taste Hilfe. Sie öffnet den Eintrag dieses Feldes. Der kurze Hinweis unter dem Feld bleibt.",
+    "ziel_text": "Zur Hilfe",
+    "ziel_href": "/app?page=hilfe"
+}
