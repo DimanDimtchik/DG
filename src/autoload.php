@@ -17,6 +17,7 @@ spl_autoload_register(static function (string $class): void {
         'MenuRegistry' => '/src/Menu/MenuRegistry.php',
         'HelpCatalog' => '/src/Help/HelpCatalog.php',
         'HelpFieldScanner' => '/src/Help/HelpFieldScanner.php',
+        'NoticeCatalog' => '/src/Help/NoticeCatalog.php',
         'ListPagination' => '/src/Ui/ListPagination.php',
         'TableSort' => '/src/Ui/TableSort.php',
         'CrmAppSection' => '/src/Ui/CrmAppSection.php',
