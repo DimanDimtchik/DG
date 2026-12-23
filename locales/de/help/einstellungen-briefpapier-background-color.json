@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-briefpapier-background-color",
+    "label": "Farbe",
+    "bereich": "Briefpapier",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Farbe gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Briefpapier",
+        "Programm",
+        "Dokumente",
+        "Einstellungen",
+        "bilder-edit",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Einstellungen, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

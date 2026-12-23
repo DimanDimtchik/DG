@@ -1,0 +1,20 @@
+{
+    "id": "kdv-provision-kas-login",
+    "label": "KAS-Login *",
+    "bereich": "kdv-provision",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "KAS-Login * gehört zum Bereich kdv-provision. Der Wert wird unter kdv-provision eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-provision",
+        "Programm",
+        "kdv-kunde-form",
+        "kdv-umfirmierung",
+        "Übersicht"
+    ],
+    "pflegeort_text": "kdv-provision",
+    "pflegeort_href": "\/app?page=kdv-provision",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "bilder-dg-media-svg-size-h",
+    "label": "Height (px)",
+    "bereich": "Media",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type number. min: <?= (int) MediaSvgEditor::SIZE_MIN ?>. max: <?= (int) MediaSvgEditor::SIZE_MAX ?>. step: 1.",
+    "zweck": "Height (px) belongs to Media. You enter or change the value at Media. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Media"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

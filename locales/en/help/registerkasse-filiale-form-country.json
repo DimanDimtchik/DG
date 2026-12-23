@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-filiale-form-country",
+    "label": "Country",
+    "bereich": "registerkasse-filiale-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 2.",
+    "zweck": "Country belongs to registerkasse-filiale-form. You enter or change the value at registerkasse-filiale-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-filiale-form",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "registerkasse-filiale-form",
+    "pflegeort_href": "\/app?page=registerkasse-filiale-form",
+    "videos": []
+}

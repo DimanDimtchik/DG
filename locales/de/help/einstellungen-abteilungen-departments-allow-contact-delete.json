@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-abteilungen-departments-allow-contact-delete",
+    "label": "Kunden\/Lieferanten löschen erlauben (optional)",
+    "bereich": "Abteilungen",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kunden\/Lieferanten löschen erlauben (optional) gehört zum Bereich Abteilungen. Der Wert wird unter Einstellungen, Abteilungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Abteilungen",
+        "Programm",
+        "Abteilung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Abteilungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=abteilungen",
+    "videos": []
+}

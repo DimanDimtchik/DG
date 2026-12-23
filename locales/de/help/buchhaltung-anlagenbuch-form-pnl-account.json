@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-anlagenbuch-form-pnl-account",
+    "label": "GuV-Konto (Restbuchwert\/Differenz)",
+    "bereich": "buchhaltung-anlagenbuch-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 16.",
+    "zweck": "GuV-Konto (Restbuchwert\/Differenz) gehört zum Bereich buchhaltung-anlagenbuch-form. Der Wert wird unter buchhaltung-anlagenbuch-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-manuelle-buchung-year",
+    "label": "Financial year",
+    "bereich": "Manuelle Buchungen",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Financial year belongs to Manuelle Buchungen. You enter or change the value at Manuelle Buchungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Manuelle Buchungen"
+    ],
+    "pflegeort_text": "Manuelle Buchungen",
+    "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",
+    "videos": []
+}

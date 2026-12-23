@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-firmendaten-proof-key",
+    "label": "Type",
+    "bereich": "Firmendaten",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Type belongs to Firmendaten. You enter or change the value at Settings, Firmendaten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Firmendaten",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-payment-terms-payment-term-tiers-adjustment-percent",
+    "label": "Bezeichnung",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bezeichnung gehört zum Bereich Zahlungsbedingungen & Mahnung. Der Wert wird unter Einstellungen, Zahlungsbedingungen & Mahnung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zahlungsbedingungen & Mahnung",
+        "Buchhaltung",
+        "buchhaltung-beleg-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "kontakte-email",
+    "label": "Email",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Email belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

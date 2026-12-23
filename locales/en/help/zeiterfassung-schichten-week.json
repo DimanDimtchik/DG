@@ -1,0 +1,19 @@
+{
+    "id": "zeiterfassung-schichten-week",
+    "label": "Week (any date)",
+    "bereich": "zeiterfassung-schichten",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Week (any date) belongs to zeiterfassung-schichten. You enter or change the value at zeiterfassung-schichten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-schichten",
+        "Programm",
+        "rezeptur-maschinen",
+        "zeiterfassung-arbeitsplan"
+    ],
+    "pflegeort_text": "zeiterfassung-schichten",
+    "pflegeort_href": "\/app?page=zeiterfassung-schichten",
+    "videos": []
+}

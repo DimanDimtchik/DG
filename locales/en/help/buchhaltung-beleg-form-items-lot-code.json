@@ -1,0 +1,19 @@
+{
+    "id": "buchhaltung-beleg-form-items-lot-code",
+    "label": "Charge \/ Serie",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 64.",
+    "zweck": "Charge \/ Serie belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Buchhaltung",
+        "Programm",
+        "Lager"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

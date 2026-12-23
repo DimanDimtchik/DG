@@ -1,0 +1,18 @@
+{
+    "id": "auftrag-work-date",
+    "label": "Datum",
+    "bereich": "auftrag",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Datum gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "auftrag",
+        "Programm",
+        "zeiterfassung-konto"
+    ],
+    "pflegeort_text": "auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}

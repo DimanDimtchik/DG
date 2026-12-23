@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-download-name",
+    "label": "Dateiname",
+    "bereich": "Einbindung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Dateiname belongs to Einbindung. You enter or change the value at Settings, Einbindung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

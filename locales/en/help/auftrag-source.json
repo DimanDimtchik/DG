@@ -1,0 +1,21 @@
+{
+    "id": "auftrag-source",
+    "label": "Source",
+    "bereich": "auftrag",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Source belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "auftrag",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "hr-bewerber-form",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}

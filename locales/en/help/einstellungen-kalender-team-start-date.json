@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-kalender-team-start-date",
+    "label": "Von *",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Von * belongs to Bereiche und Mitglieder. You enter or change the value at Settings, Bereiche und Mitglieder. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Bereiche und Mitglieder",
+        "Programm",
+        "auftrag",
+        "Zeitplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

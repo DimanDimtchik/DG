@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-kassenbuch-counted-balance",
+    "label": "Gezählter Bestand",
+    "bereich": "Kassenbuch",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Schritt: 0.01.",
+    "zweck": "Gezählter Bestand gehört zum Bereich Kassenbuch. Der Wert wird unter Kassenbuch eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kassenbuch",
+        "Kasse",
+        "Tagesabschluss"
+    ],
+    "pflegeort_text": "Kassenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-kassenbuch",
+    "videos": []
+}

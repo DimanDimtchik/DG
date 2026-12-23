@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-ustva-berichtigung",
+    "label": "Anzeigen",
+    "bereich": "UStVA",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Anzeigen gehört zum Bereich UStVA. Der Wert wird unter UStVA eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "UStVA",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "UStVA",
+    "pflegeort_href": "\/app?page=buchhaltung-ustva",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-form-article-id",
+    "label": "Artikel",
+    "bereich": "rezeptur-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Artikel gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "reklamation-form",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

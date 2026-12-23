@@ -5,9 +5,9 @@
 > Daneben steht in diesem Plan der Git-Umbau: Hauptstrang `master`, Ast `dev`, kurzer Branch von `dev`, Live-Code und Dev-Code getrennt.
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
-> **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · jedes bestehende Feld auf einmal · Hilfe für Kundenkonten.
+> **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · Hilfe für Kundenkonten.
 
-Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht. Als Nächstes **KH4**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
+Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken. Als Nächstes **KH5**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
 
 ---
 
@@ -58,7 +58,7 @@ Fehlt eine Prüfung im Code, steht das so in der Doku. Die Doku erfindet keine R
 | Menü System | Nur **Einstellungen**, und nur wenn der Benutzer Einstellungen öffnen darf. |
 | Hilfe | Keine Seite, kein Katalog. |
 | Akademie | Kurse und Feldvideos, unter anderem die Kontaktfelder. |
-| Umsatzsteueridentifikationsnummer | Kontaktmaske: Textfeld `vat_id`. Firma: eigener Wert in den Einstellungen. `CompanySettings` kürzt Leerzeichen. Eine Formatprüfung gibt es an diesen Stellen nicht. |
+| Umsatzsteueridentifikationsnummer | Nur ein Beispiel für ein Feld. Kontaktmaske: Textfeld `vat_id`. Firma: eigener Wert in den Einstellungen. Die Hilfe gilt für jedes Feld der CRM-Masken. |
 | Letzte Anmeldung | Für diese Serie ohne Belang. |
 | Git | Nur Branch `master`. Feature-Branch geht per Pull Request nach `master`. |
 | Code auf dem Server | Ein Baum `/var/www/dg-crm/shared/`. Alle Instanzen, auch Dev `ganz-om.de`, lesen denselben Stand. |
@@ -89,8 +89,8 @@ Fehlt eine Prüfung im Code, steht das so in der Doku. Die Doku erfindet keine R
 | E4 | Die Suche läuft in PHP über die geladenen Einträge. Leere Suche zeigt die ganze Liste. |
 | E5 | Pflegeort ist ein Link auf die bestehende CRM-Seite. Fehlt dem Benutzer der Zugriff auf diese Seite, bleibt der Link weg und der Ort steht als Text. |
 | E6 | Ein Video erscheint nur, wenn das Akademie-Modul auf dieser Instanz eine Datei hat. Sonst steht der Clip-Name ohne toten Link. |
-| E7 | **KH4** schreibt nur zwei Einträge: Umsatzsteueridentifikationsnummer am Kontakt und an der Firma. Weitere Felder kommen in eigenen späteren IDs, sobald diese Serie die Seiten trägt. |
-| E8 | Ein späteres neues oder geändertes Feld bekommt seinen Eintrag in derselben Arbeit. Diese Serie holt den Altbestand nicht in einem Zug nach. |
+| E7 | **KH4** schreibt einen Eintrag für jedes sichtbare Feld der CRM-Masken, ohne Ausnahme. Die Umsatzsteueridentifikationsnummer war nur ein Beispiel. `php bin/hilfe-katalog-bauen.php` liest die Masken und schreibt die JSON-Dateien. |
+| E8 | Ein späteres neues oder geändertes Feld bekommt seinen Eintrag in derselben Arbeit. Der vorhandene Bestand wird in **KH4** vollständig aufgenommen. |
 | E9 | Hauptstrang ist `master`. Daneben läuft `dev`. Jede neue Idee oder jeder Plan bekommt einen kurzen Branch von `dev`. |
 | E10 | Nach Implementierung und Test geht der Branch nach `dev`. Wenn `ganz-om.de` auf diesem `dev`-Stand stabil läuft, geht `dev` nach `master`. Danach wird `master` zurück nach `dev` übernommen. |
 | E11 | Alle Instanzen außer der Dev-Instanz lesen `master`. Nur `ganz-om.de` liest `dev`. Live-Code bleibt `/var/www/dg-crm/shared/`. Dev-Code liegt in `/var/www/dg-crm/dev/`. Die Instanz-Hülle `instances/ganz-om.de` bleibt Datenbank, Config und Speicher. |
@@ -113,15 +113,15 @@ Status: `[ ]` offen · `[~]` angefangen · `[x]` erledigt
 | KH1 | Menü **Hilfe** und leere Seite mit Überschrift | `src/Menu/MenuRegistry.php`, `views/layout/app.php`, `index.php`, `views/modules/hilfe.php`, `locales/de/*.json`, `locales/en/*.json`, `bin/hilfe-kh1-selftest.php` | Selftest + Guard | [x] |
 | KH2 | Katalog lesen, Liste, Suche | `src/Help/HelpCatalog.php`, `src/autoload.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh2-selftest.php` | Selftest + Guard | [x] |
 | KH3 | Detailansicht mit allen Angaben aus dem Fachziel | `src/Help/HelpCatalog.php`, `views/modules/hilfe-detail.php`, `views/modules/hilfe.php`, `index.php`, `bin/hilfe-kh3-selftest.php` | Selftest + Guard | [x] |
-| KH4 | Zwei Einträge Umsatzsteueridentifikationsnummer, Kontakt und Firma, Prüfung aus dem Code | `locales/de/help/kontakte-ust-id.json`, `locales/de/help/firma-ust-id.json`, `locales/en/help/kontakte-ust-id.json`, `locales/en/help/firma-ust-id.json`, `bin/hilfe-kh4-selftest.php` | Selftest liest die JSON und die echte Prüfung | [ ] |
-| KH5 | Akademie-Links an diesen zwei Einträgen, nur vorhandene Clips | dieselben vier JSON, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [ ] |
+| KH4 | Ein Eintrag je sichtbarem Feld der CRM-Masken, Prüfung aus der Maske | `src/Help/HelpFieldScanner.php`, `src/autoload.php`, `bin/hilfe-katalog-bauen.php`, `locales/de/help/*.json`, `locales/en/help/*.json`, `bin/hilfe-kh4-selftest.php` | Selftest vergleicht Scanner und Katalog | [x] |
+| KH5 | Akademie-Links an den Einträgen, nur vorhandene Clips | `locales/de/help/*.json`, `locales/en/help/*.json`, `src/Help/HelpCatalog.php`, `bin/hilfe-kh5-selftest.php` | Selftest | [ ] |
 | KH6 | Browser auf Dev: Menü, Suche, Liste, Detail, Pflegeort | keine Produktänderung, außer ein Befund aus der Probe | Probe auf `ganz-om.de` | [ ] |
 
 **Chat-Prompt:** `Nur Mini-ID KH1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten. Am Ende Selftest nennen.`
 
 KH2 legt noch keine Feldeinträge an. Die Liste darf leer sein und sagt dann, dass noch keine Einträge da sind.
 
-KH4 schreibt den Zweck ausführlich. Beim Kontakt nennt der Eintrag die Kontaktmaske. Bei der Firma nennt er Einstellungen, Firmendaten. Abhängigkeiten nur Stellen, die der Code wirklich liest. Vor dem Schreiben die Lesestellen im Code prüfen und nur die gefundenen eintragen.
+KH4 nimmt jedes sichtbare Feld der CRM-Masken auf, auch Felder, deren Name erst im Code entsteht. Label, Typ und Prüfung kommen aus der Maske. Fehlt eine Prüfung, steht das im Eintrag. Der Pflegeort ist die Seite, auf der das Feld steht.
 
 ---
 
@@ -155,4 +155,3 @@ Eine Migration darf zuerst nur die Dev-Datenbank ändern. Gleicher Produktcode b
 
 - Vorankündigung nach dem Login, auch für Benutzer, die mehrere Updates verpasst haben.
 - Feldhilfe direkt an der Maske.
-- Weitere Bereiche, ein Bereich pro Mini-ID.

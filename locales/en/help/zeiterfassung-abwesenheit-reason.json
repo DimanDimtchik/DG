@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-abwesenheit-reason",
+    "label": "Grand",
+    "bereich": "zeiterfassung-abwesenheit",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 500.",
+    "zweck": "Grand belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-abwesenheit",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
+    "videos": []
+}

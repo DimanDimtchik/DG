@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-auftragsbearbeitung-modules",
+    "label": "Bausteine",
+    "bereich": "Auftragsbearbeitung",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bausteine gehört zum Bereich Auftragsbearbeitung. Der Wert wird unter Einstellungen, Auftragsbearbeitung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Auftragsbearbeitung",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "Akademie"
+    ],
+    "pflegeort_text": "Einstellungen, Auftragsbearbeitung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=auftragsbearbeitung",
+    "videos": []
+}

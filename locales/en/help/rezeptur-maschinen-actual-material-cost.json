@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschinen-actual-material-cost",
+    "label": "Actual material cost",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Actual material cost belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

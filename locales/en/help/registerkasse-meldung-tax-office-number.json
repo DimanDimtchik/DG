@@ -1,0 +1,17 @@
+{
+    "id": "registerkasse-meldung-tax-office-number",
+    "label": "Federal tax office no. (4 digits)",
+    "bereich": "Kassenmeldung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 4.",
+    "zweck": "Federal tax office no. (4 digits) belongs to Kassenmeldung. You enter or change the value at Kassenmeldung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kassenmeldung",
+        "Kasse"
+    ],
+    "pflegeort_text": "Kassenmeldung",
+    "pflegeort_href": "\/app?page=registerkasse-meldung",
+    "videos": []
+}

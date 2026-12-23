@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-lohn-lohn-bundesland",
+    "label": "Bundesland (Lohnsteuer \/ KiSt)",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Bundesland (Lohnsteuer \/ KiSt) belongs to Lohn & Gehalt. You enter or change the value at Settings, Lohn & Gehalt. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Lohn & Gehalt",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "terminkalender-slot-time",
+    "label": "Uhrzeit *",
+    "bereich": "Terminkalender",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Uhrzeit * gehört zum Bereich Terminkalender. Der Wert wird unter Terminkalender eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Terminkalender",
+        "Programm",
+        "terminkalender-form"
+    ],
+    "pflegeort_text": "Terminkalender",
+    "pflegeort_href": "\/app?page=terminkalender",
+    "videos": []
+}

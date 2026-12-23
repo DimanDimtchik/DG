@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-belegdarstellung-texts-footer",
+    "label": "Text nach den Positionen",
+    "bereich": "Belegdarstellung",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Text nach den Positionen gehört zum Bereich Belegdarstellung. Der Wert wird unter Einstellungen, Belegdarstellung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Belegdarstellung",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Gutschein-Flyer",
+        "Flyer-Vorlagen"
+    ],
+    "pflegeort_text": "Einstellungen, Belegdarstellung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=belegdarstellung",
+    "videos": []
+}

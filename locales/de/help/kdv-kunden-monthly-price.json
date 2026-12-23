@@ -1,0 +1,18 @@
+{
+    "id": "kdv-kunden-monthly-price",
+    "label": "Monatspreis (€)",
+    "bereich": "SaaS-Kunden",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Schritt: 0.01.",
+    "zweck": "Monatspreis (€) gehört zum Bereich SaaS-Kunden. Der Wert wird unter SaaS-Kunden eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

@@ -1,0 +1,19 @@
+{
+    "id": "website-kiosk-half-day",
+    "label": "Halber Tag (gleiches Von\/Bis)",
+    "bereich": "Stempeluhr",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Halber Tag (gleiches Von\/Bis) gehört zum Bereich Stempeluhr. Der Wert wird unter Stempeluhr eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Programm",
+        "zeiterfassung-urlaub",
+        "zeiterfassung-abwesenheit"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

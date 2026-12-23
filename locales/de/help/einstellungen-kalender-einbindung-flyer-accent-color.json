@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-kalender-einbindung-flyer-accent-color",
+    "label": "Akzentfarbe (CTA)",
+    "bereich": "Einbindung",
+    "feld": "Eingabe",
+    "typ": "Farbe",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Akzentfarbe (CTA) gehört zum Bereich Einbindung. Der Wert wird unter Einstellungen, Einbindung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Einbindung",
+        "Programm",
+        "Flyer-Vorlagen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

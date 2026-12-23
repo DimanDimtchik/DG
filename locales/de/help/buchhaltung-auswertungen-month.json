@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-auswertungen-month",
+    "label": "Monat",
+    "bereich": "Bilanz & GuV",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Monat gehört zum Bereich Bilanz & GuV. Der Wert wird unter Bilanz & GuV eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Bilanz & GuV",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "Bilanz & GuV",
+    "pflegeort_href": "\/app?page=buchhaltung-auswertungen",
+    "videos": []
+}

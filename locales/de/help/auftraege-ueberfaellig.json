@@ -1,0 +1,17 @@
+{
+    "id": "auftraege-ueberfaellig",
+    "label": "Überfällig",
+    "bereich": "Aufträge",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Überfällig gehört zum Bereich Aufträge. Der Wert wird unter Aufträge eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Aufträge",
+        "Zeitplan"
+    ],
+    "pflegeort_text": "Aufträge",
+    "pflegeort_href": "\/app?page=auftraege",
+    "videos": []
+}

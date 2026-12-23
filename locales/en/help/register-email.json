@@ -1,0 +1,21 @@
+{
+    "id": "register-email",
+    "label": "Email",
+    "bereich": "Registrierung",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type email.",
+    "zweck": "Email belongs to Registrierung. You enter or change the value at Registrierung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Registrierung",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Registrierung",
+    "pflegeort_href": "\/register",
+    "videos": []
+}

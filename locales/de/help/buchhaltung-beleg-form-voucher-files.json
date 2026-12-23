@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-beleg-form-voucher-files",
+    "label": "Belegdatei (PDF \/ Bild \/ E-Rechnung)",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Belegdatei (PDF \/ Bild \/ E-Rechnung) gehört zum Bereich buchhaltung-beleg-form. Der Wert wird unter buchhaltung-beleg-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

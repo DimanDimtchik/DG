@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-tse-tse-environment",
+    "label": "Umgebung",
+    "bereich": "TSE \/ Kassensicherung",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Umgebung gehört zum Bereich TSE \/ Kassensicherung. Der Wert wird unter Einstellungen, TSE \/ Kassensicherung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, TSE \/ Kassensicherung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, TSE \/ Kassensicherung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=tse",
+    "videos": []
+}

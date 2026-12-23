@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-payment-terms-dunning-fee-account",
+    "label": "Mahngebühren-Konto (SKR)",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "Die Maske prüft dieses Muster: \\d*",
+    "validierung": "Höchstlänge: 8.",
+    "zweck": "Mahngebühren-Konto (SKR) gehört zum Bereich Zahlungsbedingungen & Mahnung. Der Wert wird unter Einstellungen, Zahlungsbedingungen & Mahnung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zahlungsbedingungen & Mahnung",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

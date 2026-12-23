@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-steuerberater-export-year",
+    "label": "Geschäftsjahr",
+    "bereich": "Steuerberater-Export",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Geschäftsjahr gehört zum Bereich Steuerberater-Export. Der Wert wird unter Steuerberater-Export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Steuerberater-Export"
+    ],
+    "pflegeort_text": "Steuerberater-Export",
+    "pflegeort_href": "\/app?page=buchhaltung-steuerberater-export",
+    "videos": []
+}

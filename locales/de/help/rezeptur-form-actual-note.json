@@ -1,0 +1,16 @@
+{
+    "id": "rezeptur-form-actual-note",
+    "label": "Notiz",
+    "bereich": "rezeptur-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 1000.",
+    "zweck": "Notiz gehört zum Bereich rezeptur-form. Der Wert wird unter rezeptur-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

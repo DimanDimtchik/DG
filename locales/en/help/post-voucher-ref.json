@@ -1,0 +1,17 @@
+{
+    "id": "post-voucher-ref",
+    "label": "Voucher ID or number",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Voucher ID or number belongs to E-Mail-Postfächer. You enter or change the value at E-Mail-Postfächer. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer",
+        "dokumentenverfasser-form"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}

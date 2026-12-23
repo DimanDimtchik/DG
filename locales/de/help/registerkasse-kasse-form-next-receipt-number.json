@@ -1,0 +1,18 @@
+{
+    "id": "registerkasse-kasse-form-next-receipt-number",
+    "label": "Nächste Bonnummer *",
+    "bereich": "registerkasse-kasse-form",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 1.",
+    "zweck": "Nächste Bonnummer * gehört zum Bereich registerkasse-kasse-form. Der Wert wird unter registerkasse-kasse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-kasse-form",
+        "Kasse",
+        "Kassen"
+    ],
+    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_href": "\/app?page=registerkasse-kasse-form",
+    "videos": []
+}

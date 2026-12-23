@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-team-is-active",
+    "label": "Bereich ist aktiv",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Bereich ist aktiv gehört zum Bereich Bereiche und Mitglieder. Der Wert wird unter Einstellungen, Bereiche und Mitglieder eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Bereiche und Mitglieder",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Akademie",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Einstellungen, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

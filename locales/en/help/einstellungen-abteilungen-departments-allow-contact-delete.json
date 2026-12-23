@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-abteilungen-departments-allow-contact-delete",
+    "label": "Kunden\/Lieferanten löschen erlauben (optional)",
+    "bereich": "Abteilungen",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Kunden\/Lieferanten löschen erlauben (optional) belongs to Abteilungen. You enter or change the value at Settings, Abteilungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Abteilungen",
+        "Programm",
+        "Abteilung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Abteilungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=abteilungen",
+    "videos": []
+}

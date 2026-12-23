@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-manuelle-buchung-lines-account-number",
+    "label": "Text",
+    "bereich": "Manuelle Buchungen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "The form checks this pattern: [0-9]*",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Text belongs to Manuelle Buchungen. You enter or change the value at Manuelle Buchungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Manuelle Buchungen",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "zeiterfassung-rueckstellung",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "Manuelle Buchungen",
+    "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",
+    "videos": []
+}

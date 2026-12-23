@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-jahresabschluss-na-note",
+    "label": "Prüfen",
+    "bereich": "Jahresabschluss",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 255.",
+    "zweck": "Prüfen gehört zum Bereich Jahresabschluss. Der Wert wird unter Jahresabschluss eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Jahresabschluss"
+    ],
+    "pflegeort_text": "Jahresabschluss",
+    "pflegeort_href": "\/app?page=buchhaltung-jahresabschluss",
+    "videos": []
+}

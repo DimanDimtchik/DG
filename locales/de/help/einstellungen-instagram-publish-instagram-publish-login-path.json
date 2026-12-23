@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-instagram-publish-instagram-publish-login-path",
+    "label": "Login-Pfad",
+    "bereich": "Instagram Publish",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Login-Pfad gehört zum Bereich Instagram Publish. Der Wert wird unter Einstellungen, Instagram Publish eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Instagram Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Instagram Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=instagram-publish",
+    "videos": []
+}

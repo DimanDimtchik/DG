@@ -1,0 +1,21 @@
+{
+    "id": "website-kiosk-date-to",
+    "label": "To",
+    "bereich": "Stempeluhr",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "To belongs to Stempeluhr. You enter or change the value at Stempeluhr. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

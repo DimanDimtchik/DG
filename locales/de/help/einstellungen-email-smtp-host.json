@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-email-smtp-host",
+    "label": "SMTP-Host *",
+    "bereich": "E-Mail \/ SMTP",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "SMTP-Host * gehört zum Bereich E-Mail \/ SMTP. Der Wert wird unter Einstellungen, E-Mail \/ SMTP eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, E-Mail \/ SMTP",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, E-Mail \/ SMTP",
+    "pflegeort_href": "\/app?page=einstellungen&tab=email",
+    "videos": []
+}

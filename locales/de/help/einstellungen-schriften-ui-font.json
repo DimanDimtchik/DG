@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-schriften-ui-font",
+    "label": "Schriftart",
+    "bereich": "Schriften",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Schriftart gehört zum Bereich Schriften. Der Wert wird unter Einstellungen, Schriften eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Schriften",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Schriften",
+    "pflegeort_href": "\/app?page=einstellungen&tab=schriften",
+    "videos": []
+}

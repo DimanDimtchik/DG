@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-kasse-form-notes",
+    "label": "Note",
+    "bereich": "registerkasse-kasse-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Note belongs to registerkasse-kasse-form. You enter or change the value at registerkasse-kasse-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-kasse-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_href": "\/app?page=registerkasse-kasse-form",
+    "videos": []
+}

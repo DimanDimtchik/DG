@@ -1,0 +1,16 @@
+{
+    "id": "rezeptur-form-kwh",
+    "label": "€\/kWh",
+    "bereich": "rezeptur-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "min: 0.05. max: 1.00. step: 0.01.",
+    "zweck": "€\/kWh belongs to rezeptur-form. You enter or change the value at rezeptur-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

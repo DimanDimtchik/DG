@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-steuerberater-export-confirm-duplicate",
+    "label": "confirm_duplicate",
+    "bereich": "Steuerberater-Export",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "confirm_duplicate gehört zum Bereich Steuerberater-Export. Der Wert wird unter Steuerberater-Export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Steuerberater-Export",
+        "Buchhaltung",
+        "Programm"
+    ],
+    "pflegeort_text": "Steuerberater-Export",
+    "pflegeort_href": "\/app?page=buchhaltung-steuerberater-export",
+    "videos": []
+}

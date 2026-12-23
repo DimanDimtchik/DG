@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschinen-planned-downtime-minutes",
+    "label": "Downtime (min.)",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. step: 1.",
+    "zweck": "Downtime (min.) belongs to rezeptur-maschinen. You enter or change the value at rezeptur-maschinen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "kontakte-default-role",
+    "label": "Default role \/ mode",
+    "bereich": "Kontakte",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Default role \/ mode belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

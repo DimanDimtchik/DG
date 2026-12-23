@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-xing-recruiting-xing-auto-activate",
+    "label": "Nach Anlegen sofort auf Xing aktivieren",
+    "bereich": "Xing Stellenexport",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Nach Anlegen sofort auf Xing aktivieren gehört zum Bereich Xing Stellenexport. Der Wert wird unter Einstellungen, Xing Stellenexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Xing Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Xing Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=xing-recruiting",
+    "videos": []
+}

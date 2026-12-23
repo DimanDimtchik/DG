@@ -1,0 +1,16 @@
+{
+    "id": "akademie-confirm-rules",
+    "label": "Ich habe die Schulungsregeln gelesen und verstanden.",
+    "bereich": "Akademie",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Ich habe die Schulungsregeln gelesen und verstanden. gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

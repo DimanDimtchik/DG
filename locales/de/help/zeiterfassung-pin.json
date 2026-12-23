@@ -1,0 +1,16 @@
+{
+    "id": "zeiterfassung-pin",
+    "label": "Neue PIN (4–8 Ziffern)",
+    "bereich": "Zeiterfassung",
+    "feld": "Eingabe",
+    "typ": "Passwort",
+    "muster": "Die Maske prüft dieses Muster: [0-9]*",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 8. Mindestlänge: 4.",
+    "zweck": "Neue PIN (4–8 Ziffern) gehört zum Bereich Zeiterfassung. Der Wert wird unter Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Zeiterfassung"
+    ],
+    "pflegeort_text": "Zeiterfassung",
+    "pflegeort_href": "\/app?page=zeiterfassung",
+    "videos": []
+}

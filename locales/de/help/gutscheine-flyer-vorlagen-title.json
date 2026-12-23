@@ -1,0 +1,21 @@
+{
+    "id": "gutscheine-flyer-vorlagen-title",
+    "label": "Titel *",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 191.",
+    "zweck": "Titel * gehört zum Bereich Flyer-Vorlagen. Der Wert wird unter Flyer-Vorlagen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

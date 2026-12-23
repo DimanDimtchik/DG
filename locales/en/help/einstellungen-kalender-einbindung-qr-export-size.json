@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-export-size",
+    "label": "Download-Auflösung (px)",
+    "bereich": "Einbindung",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 400. max: 2400. step: 50.",
+    "zweck": "Download-Auflösung (px) belongs to Einbindung. You enter or change the value at Settings, Einbindung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

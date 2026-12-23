@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnarten-notes",
+    "label": "Notiz",
+    "bereich": "Lohnarten",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Notiz gehört zum Bereich Lohnarten. Der Wert wird unter Lohnarten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

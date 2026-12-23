@@ -1,0 +1,18 @@
+{
+    "id": "videos-video-file",
+    "label": "File (MP4, WebM, MOV)",
+    "bereich": "Social-Video",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "File (MP4, WebM, MOV) belongs to Social-Video. You enter or change the value at Social-Video. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Social-Video",
+        "Programm",
+        "Akademie"
+    ],
+    "pflegeort_text": "Social-Video",
+    "pflegeort_href": "\/app?page=videos",
+    "videos": []
+}

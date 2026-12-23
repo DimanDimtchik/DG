@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-flyer-quiet-mm",
+    "label": "Quiet Zone \/ Weißraum um QR (mm)",
+    "bereich": "Einbindung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 5. Größtwert: 20.",
+    "zweck": "Quiet Zone \/ Weißraum um QR (mm) gehört zum Bereich Einbindung. Der Wert wird unter Einstellungen, Einbindung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

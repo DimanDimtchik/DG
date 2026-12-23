@@ -1,0 +1,21 @@
+{
+    "id": "akademie-slug",
+    "label": "Slug (URL)",
+    "bereich": "Akademie",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 120.",
+    "zweck": "Slug (URL) gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Programm",
+        "Rechtstexte",
+        "Seiten",
+        "website-seite-form",
+        "website-recht-variant"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

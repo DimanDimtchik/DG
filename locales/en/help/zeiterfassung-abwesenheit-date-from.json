@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-abwesenheit-date-from",
+    "label": "From",
+    "bereich": "zeiterfassung-abwesenheit",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "From belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-abwesenheit",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-opos-direction",
+    "label": "Richtung",
+    "bereich": "Offene Posten",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Richtung gehört zum Bereich Offene Posten. Der Wert wird unter Offene Posten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Offene Posten",
+        "Programm",
+        "Buchhaltung",
+        "E-Mail-Postfächer",
+        "buchhaltung-beleg-form",
+        "Telefon"
+    ],
+    "pflegeort_text": "Offene Posten",
+    "pflegeort_href": "\/app?page=buchhaltung-opos",
+    "videos": []
+}

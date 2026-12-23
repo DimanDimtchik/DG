@@ -1,0 +1,19 @@
+{
+    "id": "registerkasse-bon-payment-method",
+    "label": "Payment type *",
+    "bereich": "registerkasse-bon",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Payment type * belongs to registerkasse-bon. You enter or change the value at registerkasse-bon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Buchhaltung",
+        "Programm"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

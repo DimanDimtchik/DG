@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-benachrichtigungen-footer-url-datenschutz",
+    "label": "Datenschutz (URL)",
+    "bereich": "Benachrichtigungen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Datenschutz (URL) gehört zum Bereich Benachrichtigungen. Der Wert wird unter Einstellungen, Benachrichtigungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Benachrichtigungen",
+        "Dokumente",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Benachrichtigungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=benachrichtigungen",
+    "videos": []
+}

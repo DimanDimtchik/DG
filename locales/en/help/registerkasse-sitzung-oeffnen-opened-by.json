@@ -1,0 +1,17 @@
+{
+    "id": "registerkasse-sitzung-oeffnen-opened-by",
+    "label": "Operator *",
+    "bereich": "registerkasse-sitzung-oeffnen",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Operator * belongs to registerkasse-sitzung-oeffnen. You enter or change the value at registerkasse-sitzung-oeffnen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-sitzung-oeffnen",
+        "Kasse"
+    ],
+    "pflegeort_text": "registerkasse-sitzung-oeffnen",
+    "pflegeort_href": "\/app?page=registerkasse-sitzung-oeffnen",
+    "videos": []
+}

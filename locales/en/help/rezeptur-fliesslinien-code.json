@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-fliesslinien-code",
+    "label": "Short code",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 64.",
+    "zweck": "Short code belongs to rezeptur-fliesslinien. You enter or change the value at rezeptur-fliesslinien. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-gutscheine-title",
+    "label": "Bezeichnung",
+    "bereich": "buchhaltung-gutscheine",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 191.",
+    "zweck": "Bezeichnung gehört zum Bereich buchhaltung-gutscheine. Der Wert wird unter buchhaltung-gutscheine eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "buchhaltung-gutscheine",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "buchhaltung-gutscheine",
+    "pflegeort_href": "\/app?page=buchhaltung-gutscheine",
+    "videos": []
+}

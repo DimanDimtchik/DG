@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-lager-struktur-address",
+    "label": "Adresse",
+    "bereich": "Lagerstruktur",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Adresse gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Dokumente",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

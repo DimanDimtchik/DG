@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-host",
+    "label": "Host",
+    "bereich": "Einstellungen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Host gehört zum Bereich Einstellungen. Der Wert wird unter Einstellungen, system eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, system",
+        "Programm",
+        "Einstellungen",
+        "Statistik"
+    ],
+    "pflegeort_text": "Einstellungen, system",
+    "pflegeort_href": "\/app?page=einstellungen",
+    "videos": []
+}

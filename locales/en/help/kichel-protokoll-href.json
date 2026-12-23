@@ -1,0 +1,21 @@
+{
+    "id": "kichel-protokoll-href",
+    "label": "Link in the CRM (optional)",
+    "bereich": "kichel-protokoll",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Link in the CRM (optional) belongs to kichel-protokoll. You enter or change the value at kichel-protokoll. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kichel-protokoll",
+        "Programm",
+        "Buchhaltung",
+        "website-formular-form",
+        "Bewerber",
+        "Akademie"
+    ],
+    "pflegeort_text": "kichel-protokoll",
+    "pflegeort_href": "\/app?page=kichel-protokoll",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-registerkasse-fibu-accounts",
+    "label": "Konten je Zahlart",
+    "bereich": "Registerkasse FiBu",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "Die Maske prüft dieses Muster: \\d*",
+    "validierung": "Höchstlänge: 8.",
+    "zweck": "Konten je Zahlart gehört zum Bereich Registerkasse FiBu. Der Wert wird unter Einstellungen, Registerkasse FiBu eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Registerkasse FiBu",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Kontenübersicht",
+        "SuSa"
+    ],
+    "pflegeort_text": "Einstellungen, Registerkasse FiBu",
+    "pflegeort_href": "\/app?page=einstellungen&tab=registerkasse-fibu",
+    "videos": []
+}

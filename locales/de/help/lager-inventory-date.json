@@ -1,0 +1,17 @@
+{
+    "id": "lager-inventory-date",
+    "label": "Stichtag *",
+    "bereich": "Lager",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Stichtag * gehört zum Bereich Lager. Der Wert wird unter Lager eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lager",
+        "Programm"
+    ],
+    "pflegeort_text": "Lager",
+    "pflegeort_href": "\/app?page=lager",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-export-size",
+    "label": "Download-Auflösung (px)",
+    "bereich": "Einbindung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 400. Größtwert: 2400. Schritt: 50.",
+    "zweck": "Download-Auflösung (px) gehört zum Bereich Einbindung. Der Wert wird unter Einstellungen, Einbindung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

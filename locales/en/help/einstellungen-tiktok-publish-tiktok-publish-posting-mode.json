@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-tiktok-publish-tiktok-publish-posting-mode",
+    "label": "Posting-Modus",
+    "bereich": "TikTok Publish",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Posting-Modus belongs to TikTok Publish. You enter or change the value at Settings, TikTok Publish. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, TikTok Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, TikTok Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=tiktok-publish",
+    "videos": []
+}

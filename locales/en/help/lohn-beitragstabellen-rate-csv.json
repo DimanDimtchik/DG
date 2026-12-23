@@ -1,0 +1,16 @@
+{
+    "id": "lohn-beitragstabellen-rate-csv",
+    "label": "CSV file",
+    "bereich": "Beitragstabellen",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "CSV file belongs to Beitragstabellen. You enter or change the value at Beitragstabellen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "Beitragstabellen",
+    "pflegeort_href": "\/app?page=lohn-beitragstabellen",
+    "videos": []
+}

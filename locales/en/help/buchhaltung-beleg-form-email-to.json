@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-beleg-form-email-to",
+    "label": "Empfänger *",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type email.",
+    "zweck": "Empfänger * belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

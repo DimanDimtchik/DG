@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-payment-terms-dunning-levels-days-after-due",
+    "label": "E-Mail Betreff",
+    "bereich": "Zahlungsbedingungen & Mahnung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Größtwert: 365. Schritt: 1.",
+    "zweck": "E-Mail Betreff gehört zum Bereich Zahlungsbedingungen & Mahnung. Der Wert wird unter Einstellungen, Zahlungsbedingungen & Mahnung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zahlungsbedingungen & Mahnung",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zahlungsbedingungen & Mahnung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=payment-terms",
+    "videos": []
+}

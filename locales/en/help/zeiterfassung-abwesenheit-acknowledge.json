@@ -1,0 +1,18 @@
+{
+    "id": "zeiterfassung-abwesenheit-acknowledge",
+    "label": "Submit sick note",
+    "bereich": "zeiterfassung-abwesenheit",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Submit sick note belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-abwesenheit",
+        "Programm",
+        "zeiterfassung-urlaub"
+    ],
+    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
+    "videos": []
+}

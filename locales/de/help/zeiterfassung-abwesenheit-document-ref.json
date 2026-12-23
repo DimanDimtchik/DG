@@ -1,0 +1,17 @@
+{
+    "id": "zeiterfassung-abwesenheit-document-ref",
+    "label": "Attest-Hinweis (optional)",
+    "bereich": "zeiterfassung-abwesenheit",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 255.",
+    "zweck": "Attest-Hinweis (optional) gehört zum Bereich zeiterfassung-abwesenheit. Der Wert wird unter zeiterfassung-abwesenheit eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-abwesenheit",
+        "Programm"
+    ],
+    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
+    "videos": []
+}

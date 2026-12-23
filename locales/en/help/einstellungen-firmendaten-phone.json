@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-firmendaten-phone",
+    "label": "Phone",
+    "bereich": "Firmendaten",
+    "feld": "Input",
+    "typ": "Phone",
+    "muster": "",
+    "validierung": "The form uses the field type tel.",
+    "zweck": "Phone belongs to Firmendaten. You enter or change the value at Settings, Firmendaten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Firmendaten",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Settings, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

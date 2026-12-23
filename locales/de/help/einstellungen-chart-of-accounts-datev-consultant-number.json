@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-chart-of-accounts-datev-consultant-number",
+    "label": "Beraternummer",
+    "bereich": "Kontenrahmen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "Die Maske prüft dieses Muster: \\d*",
+    "validierung": "Höchstlänge: 7.",
+    "zweck": "Beraternummer gehört zum Bereich Kontenrahmen. Der Wert wird unter Einstellungen, Kontenrahmen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Kontenrahmen",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Kontenrahmen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=chart-of-accounts",
+    "videos": []
+}

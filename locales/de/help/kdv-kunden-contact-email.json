@@ -1,0 +1,20 @@
+{
+    "id": "kdv-kunden-contact-email",
+    "label": "E-Mail",
+    "bereich": "SaaS-Kunden",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp email.",
+    "zweck": "E-Mail gehört zum Bereich SaaS-Kunden. Der Wert wird unter SaaS-Kunden eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "Buchhaltung",
+        "kdv-kunde-form",
+        "kdv-umfirmierung"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

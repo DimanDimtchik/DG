@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-arbeitszeiten-start-date",
+    "label": "Ab Datum *",
+    "bereich": "Arbeitszeiten",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Ab Datum * gehört zum Bereich Arbeitszeiten. Der Wert wird unter Einstellungen, Arbeitszeiten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Arbeitszeiten",
+        "Programm",
+        "auftrag",
+        "Zeitplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Arbeitszeiten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=arbeitszeiten",
+    "videos": []
+}

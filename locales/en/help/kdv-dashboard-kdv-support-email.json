@@ -1,0 +1,16 @@
+{
+    "id": "kdv-dashboard-kdv-support-email",
+    "label": "Support email (unlock requests)",
+    "bereich": "Übersicht",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Support email (unlock requests) belongs to Übersicht. You enter or change the value at Übersicht. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Übersicht"
+    ],
+    "pflegeort_text": "Übersicht",
+    "pflegeort_href": "\/app?page=kdv-dashboard",
+    "videos": []
+}

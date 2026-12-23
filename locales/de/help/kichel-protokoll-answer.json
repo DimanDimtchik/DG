@@ -1,0 +1,17 @@
+{
+    "id": "kichel-protokoll-answer",
+    "label": "Antworttext",
+    "bereich": "kichel-protokoll",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 65000.",
+    "zweck": "Antworttext gehört zum Bereich kichel-protokoll. Der Wert wird unter kichel-protokoll eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kichel-protokoll",
+        "Programm"
+    ],
+    "pflegeort_text": "kichel-protokoll",
+    "pflegeort_href": "\/app?page=kichel-protokoll",
+    "videos": []
+}

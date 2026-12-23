@@ -1,0 +1,19 @@
+{
+    "id": "kdv-provision-kas-pass",
+    "label": "KAS password *",
+    "bereich": "kdv-provision",
+    "feld": "Input",
+    "typ": "Password",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "KAS password * belongs to kdv-provision. You enter or change the value at kdv-provision. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kdv-provision",
+        "Programm",
+        "kdv-umfirmierung",
+        "Übersicht"
+    ],
+    "pflegeort_text": "kdv-provision",
+    "pflegeort_href": "\/app?page=kdv-provision",
+    "videos": []
+}

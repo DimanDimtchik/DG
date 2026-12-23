@@ -1,0 +1,21 @@
+{
+    "id": "dokumentenverfasser-form-title",
+    "label": "List title (optional)",
+    "bereich": "dokumentenverfasser-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 191.",
+    "zweck": "List title (optional) belongs to dokumentenverfasser-form. You enter or change the value at dokumentenverfasser-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "dokumentenverfasser-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "dokumentenverfasser-form",
+    "pflegeort_href": "\/app?page=dokumentenverfasser-form",
+    "videos": []
+}

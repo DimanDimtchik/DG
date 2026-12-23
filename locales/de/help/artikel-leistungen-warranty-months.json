@@ -1,0 +1,19 @@
+{
+    "id": "artikel-leistungen-warranty-months",
+    "label": "Dauer (Monate)",
+    "bereich": "Leistungen",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Größtwert: 1200.",
+    "zweck": "Dauer (Monate) gehört zum Bereich Leistungen. Der Wert wird unter Leistungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Programm",
+        "reklamation-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

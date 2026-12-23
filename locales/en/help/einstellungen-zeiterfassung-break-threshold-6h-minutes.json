@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-zeiterfassung-break-threshold-6h-minutes",
+    "label": "Schwelle 6 h (Minuten Arbeitszeit)",
+    "bereich": "Zeiterfassung",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 60. max: 720.",
+    "zweck": "Schwelle 6 h (Minuten Arbeitszeit) belongs to Zeiterfassung. You enter or change the value at Settings, Zeiterfassung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Zeiterfassung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Zeiterfassung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=zeiterfassung",
+    "videos": []
+}

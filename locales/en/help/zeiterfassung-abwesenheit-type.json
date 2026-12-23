@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-abwesenheit-type",
+    "label": "Type",
+    "bereich": "zeiterfassung-abwesenheit",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Type belongs to zeiterfassung-abwesenheit. You enter or change the value at zeiterfassung-abwesenheit. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-abwesenheit",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
+    "videos": []
+}

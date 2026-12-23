@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-agb-legal-multi-product",
+    "label": "Mehrprodukt-Modus aktivieren (Tabs je Produkt\/Gruppe)",
+    "bereich": "Rechtliches \/ Produkte",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Mehrprodukt-Modus aktivieren (Tabs je Produkt\/Gruppe) belongs to Rechtliches \/ Produkte. You enter or change the value at Settings, Rechtliches \/ Produkte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Rechtliches \/ Produkte",
+        "Rechtstexte",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Rechtliches \/ Produkte",
+    "pflegeort_href": "\/app?page=einstellungen&tab=agb",
+    "videos": []
+}

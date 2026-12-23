@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-postfaecher-mailbox-email",
+    "label": "E-Mail-Adresse *",
+    "bereich": "Postfächer",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp email.",
+    "zweck": "E-Mail-Adresse * gehört zum Bereich Postfächer. Der Wert wird unter Einstellungen, Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Postfächer",
+        "Programm",
+        "kdv-kunde-form",
+        "kdv-provision",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Postfächer",
+    "pflegeort_href": "\/app?page=einstellungen&tab=postfaecher",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "login-username",
+    "label": "Benutzername oder E-Mail",
+    "bereich": "Anmeldung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Benutzername oder E-Mail gehört zum Bereich Anmeldung. Der Wert wird unter Anmeldung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anmeldung",
+        "Programm",
+        "sicherheitsprotokoll",
+        "kichel-protokoll",
+        "videos-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Anmeldung",
+    "pflegeort_href": "\/login",
+    "videos": []
+}

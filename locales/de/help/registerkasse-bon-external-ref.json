@@ -1,0 +1,18 @@
+{
+    "id": "registerkasse-bon-external-ref",
+    "label": "Referenz (optional)",
+    "bereich": "registerkasse-bon",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 128.",
+    "zweck": "Referenz (optional) gehört zum Bereich registerkasse-bon. Der Wert wird unter registerkasse-bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Programm"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

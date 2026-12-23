@@ -1,0 +1,19 @@
+{
+    "id": "hr-stelle-form-location",
+    "label": "Ort",
+    "bereich": "hr-stelle-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 191.",
+    "zweck": "Ort gehört zum Bereich hr-stelle-form. Der Wert wird unter hr-stelle-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-stelle-form",
+        "Programm",
+        "Stellen",
+        "Lager"
+    ],
+    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_href": "\/app?page=hr-stelle-form",
+    "videos": []
+}

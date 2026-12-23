@@ -1,0 +1,20 @@
+{
+    "id": "kdv-kunden-contact-email",
+    "label": "Email",
+    "bereich": "SaaS-Kunden",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Email belongs to SaaS-Kunden. You enter or change the value at SaaS-Kunden. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "Buchhaltung",
+        "kdv-kunde-form",
+        "kdv-umfirmierung"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

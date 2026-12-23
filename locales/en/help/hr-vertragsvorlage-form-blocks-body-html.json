@@ -1,0 +1,19 @@
+{
+    "id": "hr-vertragsvorlage-form-blocks-body-html",
+    "label": "Text (HTML)",
+    "bereich": "hr-vertragsvorlage-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Text (HTML) belongs to hr-vertragsvorlage-form. You enter or change the value at hr-vertragsvorlage-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "hr-vertragsvorlage-form",
+        "Programm",
+        "Dokumente",
+        "E-Mail-Postfächer"
+    ],
+    "pflegeort_text": "hr-vertragsvorlage-form",
+    "pflegeort_href": "\/app?page=hr-vertragsvorlage-form",
+    "videos": []
+}

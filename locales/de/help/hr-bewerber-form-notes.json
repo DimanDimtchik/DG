@@ -1,0 +1,21 @@
+{
+    "id": "hr-bewerber-form-notes",
+    "label": "Interne Notiz",
+    "bereich": "hr-bewerber-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Interne Notiz gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

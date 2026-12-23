@@ -1,0 +1,21 @@
+{
+    "id": "kdv-umfirmierung-company-name",
+    "label": "New company name *",
+    "bereich": "kdv-umfirmierung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "New company name * belongs to kdv-umfirmierung. You enter or change the value at kdv-umfirmierung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kdv-umfirmierung",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Support-Freigaben",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_href": "\/app?page=kdv-umfirmierung",
+    "videos": []
+}

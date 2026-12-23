@@ -1,0 +1,21 @@
+{
+    "id": "telefon-provider",
+    "label": "Provider",
+    "bereich": "Telefon",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Provider belongs to Telefon. You enter or change the value at Telefon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Telefon",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "registerkasse-tse-form",
+        "TSE-Zuordnung"
+    ],
+    "pflegeort_text": "Telefon",
+    "pflegeort_href": "\/app?page=telefon",
+    "videos": []
+}

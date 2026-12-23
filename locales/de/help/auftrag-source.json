@@ -1,0 +1,21 @@
+{
+    "id": "auftrag-source",
+    "label": "Quelle",
+    "bereich": "auftrag",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Quelle gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "auftrag",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "hr-bewerber-form",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}

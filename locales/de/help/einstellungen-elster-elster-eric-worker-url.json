@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-elster-elster-eric-worker-url",
+    "label": "ERiC-Worker-URL (Vorbereitung)",
+    "bereich": "ELSTER \/ ERiC",
+    "feld": "Eingabe",
+    "typ": "Adresse",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp url.",
+    "zweck": "ERiC-Worker-URL (Vorbereitung) gehört zum Bereich ELSTER \/ ERiC. Der Wert wird unter Einstellungen, ELSTER \/ ERiC eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, ELSTER \/ ERiC",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, ELSTER \/ ERiC",
+    "pflegeort_href": "\/app?page=einstellungen&tab=elster",
+    "videos": []
+}

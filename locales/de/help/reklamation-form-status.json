@@ -1,0 +1,21 @@
+{
+    "id": "reklamation-form-status",
+    "label": "Status",
+    "bereich": "reklamation-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Status gehört zum Bereich reklamation-form. Der Wert wird unter reklamation-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "reklamation-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "reklamation-form",
+    "pflegeort_href": "\/app?page=reklamation-form",
+    "videos": []
+}

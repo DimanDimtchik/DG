@@ -1,0 +1,18 @@
+{
+    "id": "zeiterfassung-konto-work-date",
+    "label": "Date",
+    "bereich": "zeiterfassung-konto",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Date belongs to zeiterfassung-konto. You enter or change the value at zeiterfassung-konto. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-konto",
+        "Programm",
+        "auftrag"
+    ],
+    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_href": "\/app?page=zeiterfassung-konto",
+    "videos": []
+}

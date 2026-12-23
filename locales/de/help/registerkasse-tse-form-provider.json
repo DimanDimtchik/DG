@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tse-form-provider",
+    "label": "Provider *",
+    "bereich": "registerkasse-tse-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Provider * gehört zum Bereich registerkasse-tse-form. Der Wert wird unter registerkasse-tse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-tse-form",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "TSE-Zuordnung",
+        "Telefon"
+    ],
+    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_href": "\/app?page=registerkasse-tse-form",
+    "videos": []
+}

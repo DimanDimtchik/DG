@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-team-sort-order",
+    "label": "Reihenfolge",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0.",
+    "zweck": "Reihenfolge gehört zum Bereich Bereiche und Mitglieder. Der Wert wird unter Einstellungen, Bereiche und Mitglieder eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Bereiche und Mitglieder",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "zeiterfassung-schicht-vorlagen"
+    ],
+    "pflegeort_text": "Einstellungen, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

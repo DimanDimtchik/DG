@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-schriften-email-font-size",
+    "label": "Schriftgröße (px)",
+    "bereich": "Schriften",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 12. max: 24.",
+    "zweck": "Schriftgröße (px) belongs to Schriften. You enter or change the value at Settings, Schriften. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Schriften",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Schriften",
+    "pflegeort_href": "\/app?page=einstellungen&tab=schriften",
+    "videos": []
+}

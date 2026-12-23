@@ -1,0 +1,19 @@
+{
+    "id": "hr-bewerber-form-retention-until",
+    "label": "Löschen ab (Datum)",
+    "bereich": "hr-bewerber-form",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp date.",
+    "zweck": "Löschen ab (Datum) gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Kontakte",
+        "Programm",
+        "kontakte-detail"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

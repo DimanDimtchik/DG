@@ -1,0 +1,19 @@
+{
+    "id": "buchhaltung-anschaffungsrechner-useful-life-years",
+    "label": "Nutzungsdauer (Jahre)",
+    "bereich": "Anschaffungsrechner",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Größtwert: 50.",
+    "zweck": "Nutzungsdauer (Jahre) gehört zum Bereich Anschaffungsrechner. Der Wert wird unter Anschaffungsrechner eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Anschaffungsrechner",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Anschaffungsrechner",
+    "pflegeort_href": "\/app?page=buchhaltung-anschaffungsrechner",
+    "videos": []
+}

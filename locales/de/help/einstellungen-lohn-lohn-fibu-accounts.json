@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-lohn-lohn-fibu-accounts",
+    "label": "Lohnläufe ins Journal schreiben (produktiv)",
+    "bereich": "Lohn & Gehalt",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 16.",
+    "zweck": "Lohnläufe ins Journal schreiben (produktiv) gehört zum Bereich Lohn & Gehalt. Der Wert wird unter Einstellungen, Lohn & Gehalt eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lohn & Gehalt",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lohn & Gehalt",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lohn",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-meldung-form-notes",
+    "label": "Interne Notiz",
+    "bereich": "registerkasse-meldung-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Interne Notiz gehört zum Bereich registerkasse-meldung-form. Der Wert wird unter registerkasse-meldung-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-meldung-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-meldung-form",
+    "pflegeort_href": "\/app?page=registerkasse-meldung-form",
+    "videos": []
+}

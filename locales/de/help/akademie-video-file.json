@@ -1,0 +1,18 @@
+{
+    "id": "akademie-video-file",
+    "label": "Min. angesehen (%)",
+    "bereich": "Akademie",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Min. angesehen (%) gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Programm",
+        "Social-Video"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

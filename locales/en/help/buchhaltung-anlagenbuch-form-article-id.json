@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-anlagenbuch-form-article-id",
+    "label": "Artikel (optional)",
+    "bereich": "buchhaltung-anlagenbuch-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Artikel (optional) belongs to buchhaltung-anlagenbuch-form. You enter or change the value at buchhaltung-anlagenbuch-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-anlagenbuch-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "reklamation-form",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
+    "videos": []
+}

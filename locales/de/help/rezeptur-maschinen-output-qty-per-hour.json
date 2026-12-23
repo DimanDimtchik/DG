@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschinen-output-qty-per-hour",
+    "label": "Output pro Stunde",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Output pro Stunde gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

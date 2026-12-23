@@ -1,0 +1,18 @@
+{
+    "id": "kdv-kunden-monthly-price",
+    "label": "Monthly price (€)",
+    "bereich": "SaaS-Kunden",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. step: 0.01.",
+    "zweck": "Monthly price (€) belongs to SaaS-Kunden. You enter or change the value at SaaS-Kunden. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

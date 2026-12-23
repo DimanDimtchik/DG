@@ -1,0 +1,16 @@
+{
+    "id": "kontakte-contact-export-file",
+    "label": "Export-Datei",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Export-Datei gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

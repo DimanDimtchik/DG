@@ -1,0 +1,19 @@
+{
+    "id": "kontakte-company-employees-work-email",
+    "label": "E-Mail (dienstlich)",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp email.",
+    "zweck": "E-Mail (dienstlich) gehört zum Bereich Kontakte. Der Wert wird unter Kontakte eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontakte",
+        "Programm",
+        "kontakte-detail",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

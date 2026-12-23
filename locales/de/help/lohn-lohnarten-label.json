@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnarten-label",
+    "label": "Bezeichnung",
+    "bereich": "Lohnarten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 120.",
+    "zweck": "Bezeichnung gehört zum Bereich Lohnarten. Der Wert wird unter Lohnarten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

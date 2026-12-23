@@ -1,0 +1,17 @@
+{
+    "id": "lohn-beitragstabellen-param-value",
+    "label": "Correct",
+    "bereich": "Beitragstabellen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Correct belongs to Beitragstabellen. You enter or change the value at Beitragstabellen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Beitragstabellen",
+        "Programm"
+    ],
+    "pflegeort_text": "Beitragstabellen",
+    "pflegeort_href": "\/app?page=lohn-beitragstabellen",
+    "videos": []
+}

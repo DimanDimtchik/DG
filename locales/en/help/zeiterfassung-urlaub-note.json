@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-urlaub-note",
+    "label": "Note",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Note belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

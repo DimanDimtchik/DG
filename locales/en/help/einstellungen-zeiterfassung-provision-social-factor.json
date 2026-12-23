@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-zeiterfassung-provision-social-factor",
+    "label": "Sozialfaktor (Default 1,00)",
+    "bereich": "Zeiterfassung",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0.5. max: 3. step: 0.01.",
+    "zweck": "Sozialfaktor (Default 1,00) belongs to Zeiterfassung. You enter or change the value at Settings, Zeiterfassung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Zeiterfassung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Zeiterfassung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=zeiterfassung",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "videos-form-tt-privacy-level",
+    "label": "Sichtbarkeit",
+    "bereich": "videos-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Sichtbarkeit gehört zum Bereich videos-form. Der Wert wird unter videos-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "videos-form"
+    ],
+    "pflegeort_text": "videos-form",
+    "pflegeort_href": "\/app?page=videos-form",
+    "videos": []
+}

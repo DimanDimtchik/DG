@@ -1,0 +1,21 @@
+{
+    "id": "website-seiten-message",
+    "label": "Text",
+    "bereich": "Seiten",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Text belongs to Seiten. You enter or change the value at Seiten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Seiten",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Seiten",
+    "pflegeort_href": "\/app?page=website-seiten",
+    "videos": []
+}

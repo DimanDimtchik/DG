@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-elster-elster-eric-test-mode",
+    "label": "Testmodus (für spätere ERiC-Tests)",
+    "bereich": "ELSTER \/ ERiC",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Testmodus (für spätere ERiC-Tests) gehört zum Bereich ELSTER \/ ERiC. Der Wert wird unter Einstellungen, ELSTER \/ ERiC eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, ELSTER \/ ERiC",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, ELSTER \/ ERiC",
+    "pflegeort_href": "\/app?page=einstellungen&tab=elster",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "zeiterfassung-urlaub-days-carried",
+    "label": "Carry-over",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type number. min: 0. max: 366. step: 0.5.",
+    "zweck": "Carry-over belongs to zeiterfassung-urlaub. You enter or change the value at zeiterfassung-urlaub. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub",
+        "Programm"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

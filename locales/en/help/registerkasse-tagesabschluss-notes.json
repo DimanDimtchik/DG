@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tagesabschluss-notes",
+    "label": "Note",
+    "bereich": "Tagesabschluss",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Note belongs to Tagesabschluss. You enter or change the value at Tagesabschluss. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Tagesabschluss",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Tagesabschluss",
+    "pflegeort_href": "\/app?page=registerkasse-tagesabschluss",
+    "videos": []
+}

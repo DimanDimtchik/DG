@@ -1,0 +1,21 @@
+{
+    "id": "gutscheine-flyer-vorlagen-sort-order",
+    "label": "Sorting",
+    "bereich": "Flyer-Vorlagen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number.",
+    "zweck": "Sorting belongs to Flyer-Vorlagen. You enter or change the value at Flyer-Vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Flyer-Vorlagen",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "zeiterfassung-schicht-vorlagen"
+    ],
+    "pflegeort_text": "Flyer-Vorlagen",
+    "pflegeort_href": "\/app?page=gutscheine-flyer-vorlagen",
+    "videos": []
+}

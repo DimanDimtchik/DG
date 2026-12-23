@@ -1,0 +1,19 @@
+{
+    "id": "registerkasse-bon-payment-method",
+    "label": "Zahlungsart *",
+    "bereich": "registerkasse-bon",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Zahlungsart * gehört zum Bereich registerkasse-bon. Der Wert wird unter registerkasse-bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Buchhaltung",
+        "Programm"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

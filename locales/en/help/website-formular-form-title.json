@@ -1,0 +1,21 @@
+{
+    "id": "website-formular-form-title",
+    "label": "title *",
+    "bereich": "website-formular-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "title * belongs to website-formular-form. You enter or change the value at website-formular-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "website-formular-form",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "website-formular-form",
+    "pflegeort_href": "\/app?page=website-formular-form",
+    "videos": []
+}

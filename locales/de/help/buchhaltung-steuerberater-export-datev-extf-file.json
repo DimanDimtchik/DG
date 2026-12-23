@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-steuerberater-export-datev-extf-file",
+    "label": "DATEV-Buchungsstapel (CSV\/TXT)",
+    "bereich": "Steuerberater-Export",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "DATEV-Buchungsstapel (CSV\/TXT) gehört zum Bereich Steuerberater-Export. Der Wert wird unter Steuerberater-Export eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Steuerberater-Export",
+        "Programm"
+    ],
+    "pflegeort_text": "Steuerberater-Export",
+    "pflegeort_href": "\/app?page=buchhaltung-steuerberater-export",
+    "videos": []
+}

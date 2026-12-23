@@ -1,0 +1,19 @@
+{
+    "id": "rezeptur-maschine-form-purchase-price",
+    "label": "Purchase price (€)",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Purchase price (€) belongs to rezeptur-maschine-form. You enter or change the value at rezeptur-maschine-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form",
+        "Buchhaltung",
+        "Programm",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

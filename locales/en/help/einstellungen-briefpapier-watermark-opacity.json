@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-briefpapier-watermark-opacity",
+    "label": "Deckkraft (0,02–0,5)",
+    "bereich": "Briefpapier",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0.02. max: 0.5. step: 0.01.",
+    "zweck": "Deckkraft (0,02–0,5) belongs to Briefpapier. You enter or change the value at Settings, Briefpapier. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Briefpapier",
+        "Programm",
+        "Dokumente",
+        "Flyer-Vorlagen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

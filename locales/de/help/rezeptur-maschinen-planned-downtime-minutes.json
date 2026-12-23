@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschinen-planned-downtime-minutes",
+    "label": "Ausfallzeit (Min.)",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Schritt: 1.",
+    "zweck": "Ausfallzeit (Min.) gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

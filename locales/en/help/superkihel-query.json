@@ -1,0 +1,17 @@
+{
+    "id": "superkihel-query",
+    "label": "Your question",
+    "bereich": "Super-Kichel",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Your question belongs to Super-Kichel. You enter or change the value at Super-Kichel. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Super-Kichel",
+        "Programm"
+    ],
+    "pflegeort_text": "Super-Kichel",
+    "pflegeort_href": "\/app?page=superkihel",
+    "videos": []
+}

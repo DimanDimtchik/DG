@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-abwesenheit-status",
+    "label": "Status",
+    "bereich": "zeiterfassung-abwesenheit",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Status gehört zum Bereich zeiterfassung-abwesenheit. Der Wert wird unter zeiterfassung-abwesenheit eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-abwesenheit",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "zeiterfassung-abwesenheit",
+    "pflegeort_href": "\/app?page=zeiterfassung-abwesenheit",
+    "videos": []
+}

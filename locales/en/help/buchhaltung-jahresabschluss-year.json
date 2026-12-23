@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-jahresabschluss-year",
+    "label": "Financial year",
+    "bereich": "Jahresabschluss",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Financial year belongs to Jahresabschluss. You enter or change the value at Jahresabschluss. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Jahresabschluss"
+    ],
+    "pflegeort_text": "Jahresabschluss",
+    "pflegeort_href": "\/app?page=buchhaltung-jahresabschluss",
+    "videos": []
+}

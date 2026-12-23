@@ -1,0 +1,16 @@
+{
+    "id": "website-import-freigabe-website-import-ids",
+    "label": "Auswählen",
+    "bereich": "Website-Import prüfen",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Auswählen gehört zum Bereich Website-Import prüfen. Der Wert wird unter Website-Import prüfen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Website-Import prüfen"
+    ],
+    "pflegeort_text": "Website-Import prüfen",
+    "pflegeort_href": "\/app?page=website-import-freigabe",
+    "videos": []
+}

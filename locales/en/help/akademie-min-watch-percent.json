@@ -1,0 +1,17 @@
+{
+    "id": "akademie-min-watch-percent",
+    "label": "Min. watched (%)",
+    "bereich": "Akademie",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. max: 100.",
+    "zweck": "Min. watched (%) belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Programm"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

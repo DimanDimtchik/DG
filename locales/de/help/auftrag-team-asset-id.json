@@ -1,0 +1,17 @@
+{
+    "id": "auftrag-team-asset-id",
+    "label": "Mittel",
+    "bereich": "auftrag",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Mittel gehört zum Bereich auftrag. Der Wert wird unter auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "auftrag",
+        "Programm"
+    ],
+    "pflegeort_text": "auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}

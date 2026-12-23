@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-lager-struktur-amazon-max-order-amount",
+    "label": "Max. Bestellwert pro Klick (€)",
+    "bereich": "Lagerstruktur",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Max. Bestellwert pro Klick (€) gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

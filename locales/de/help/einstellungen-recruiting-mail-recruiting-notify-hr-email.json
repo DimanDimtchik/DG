@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-mail-recruiting-notify-hr-email",
+    "label": "Empfänger (leer = Firmen-E-Mail)",
+    "bereich": "Recruiting E-Mail",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp email.",
+    "zweck": "Empfänger (leer = Firmen-E-Mail) gehört zum Bereich Recruiting E-Mail. Der Wert wird unter Einstellungen, Recruiting E-Mail eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Recruiting E-Mail",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Recruiting E-Mail",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-mail",
+    "videos": []
+}

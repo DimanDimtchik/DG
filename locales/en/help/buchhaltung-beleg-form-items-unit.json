@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-beleg-form-items-unit",
+    "label": "Unit",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 64.",
+    "zweck": "Unit belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "rezeptur-form",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

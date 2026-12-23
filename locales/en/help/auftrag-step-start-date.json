@@ -1,0 +1,17 @@
+{
+    "id": "auftrag-step-start-date",
+    "label": "Start",
+    "bereich": "auftrag",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Start belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "auftrag",
+        "Programm"
+    ],
+    "pflegeort_text": "auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-bankabgleich-mt940-file",
+    "label": "SWIFT MT940 Kontoauszug",
+    "bereich": "Bankabgleich",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "SWIFT MT940 Kontoauszug gehört zum Bereich Bankabgleich. Der Wert wird unter Bankabgleich eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Bankabgleich"
+    ],
+    "pflegeort_text": "Bankabgleich",
+    "pflegeort_href": "\/app?page=buchhaltung-bankabgleich",
+    "videos": []
+}

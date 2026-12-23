@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-auftragsbearbeitung-status-board",
+    "label": "Order",
+    "bereich": "Auftragsbearbeitung",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Order belongs to Auftragsbearbeitung. You enter or change the value at Settings, Auftragsbearbeitung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Auftragsbearbeitung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Auftragsbearbeitung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=auftragsbearbeitung",
+    "videos": []
+}

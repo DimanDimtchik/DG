@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-anlagenbuch-form-afa-method",
+    "label": "depreciationsmethode *",
+    "bereich": "buchhaltung-anlagenbuch-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "depreciationsmethode * belongs to buchhaltung-anlagenbuch-form. You enter or change the value at buchhaltung-anlagenbuch-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-anlagenbuch-form",
+        "Buchhaltung",
+        "Anlagenbuch"
+    ],
+    "pflegeort_text": "buchhaltung-anlagenbuch-form",
+    "pflegeort_href": "\/app?page=buchhaltung-anlagenbuch-form",
+    "videos": []
+}

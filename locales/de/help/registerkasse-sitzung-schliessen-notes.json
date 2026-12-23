@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-sitzung-schliessen-notes",
+    "label": "Notiz zum Schließen",
+    "bereich": "registerkasse-sitzung-schliessen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz zum Schließen gehört zum Bereich registerkasse-sitzung-schliessen. Der Wert wird unter registerkasse-sitzung-schliessen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-sitzung-schliessen",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "hr-bewerber-form"
+    ],
+    "pflegeort_text": "registerkasse-sitzung-schliessen",
+    "pflegeort_href": "\/app?page=registerkasse-sitzung-schliessen",
+    "videos": []
+}

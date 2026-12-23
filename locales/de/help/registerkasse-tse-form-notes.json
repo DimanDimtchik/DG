@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tse-form-notes",
+    "label": "Notiz",
+    "bereich": "registerkasse-tse-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich registerkasse-tse-form. Der Wert wird unter registerkasse-tse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-tse-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_href": "\/app?page=registerkasse-tse-form",
+    "videos": []
+}

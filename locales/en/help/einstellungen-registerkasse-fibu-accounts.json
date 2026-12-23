@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-registerkasse-fibu-accounts",
+    "label": "Accounts per payment type",
+    "bereich": "Registerkasse FiBu",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "The form checks this pattern: \\d*",
+    "validierung": "maxlength: 8.",
+    "zweck": "Accounts per payment type belongs to Registerkasse FiBu. You enter or change the value at Settings, Registerkasse FiBu. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Registerkasse FiBu",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Kontenübersicht",
+        "SuSa"
+    ],
+    "pflegeort_text": "Settings, Registerkasse FiBu",
+    "pflegeort_href": "\/app?page=einstellungen&tab=registerkasse-fibu",
+    "videos": []
+}

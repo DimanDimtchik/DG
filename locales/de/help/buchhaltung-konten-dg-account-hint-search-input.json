@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-konten-dg-account-hint-search-input",
+    "label": "Suchbegriffe &amp; Synonyme",
+    "bereich": "Konten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 80.",
+    "zweck": "Suchbegriffe &amp; Synonyme gehört zum Bereich Konten. Der Wert wird unter Konten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Konten"
+    ],
+    "pflegeort_text": "Konten",
+    "pflegeort_href": "\/app?page=buchhaltung-konten",
+    "videos": []
+}

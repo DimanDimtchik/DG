@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-darstellung-primary-color",
+    "label": "Primärfarbe (Buttons)",
+    "bereich": "Kalender Design",
+    "feld": "Eingabe",
+    "typ": "Farbe",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Primärfarbe (Buttons) gehört zum Bereich Kalender Design. Der Wert wird unter Einstellungen, Kalender Design eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Kalender Design",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Kalender Design",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-darstellung",
+    "videos": []
+}

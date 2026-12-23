@@ -1,0 +1,17 @@
+{
+    "id": "lohn-lohnarten-taxable",
+    "label": "Steuerpflichtig (LSt)",
+    "bereich": "Lohnarten",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Steuerpflichtig (LSt) gehört zum Bereich Lohnarten. Der Wert wird unter Lohnarten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Programm"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

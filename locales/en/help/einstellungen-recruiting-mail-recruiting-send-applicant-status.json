@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-mail-recruiting-send-applicant-status",
+    "label": "Bei Statuswechsel Gespräch, Angebot, Zusage oder Absage informieren",
+    "bereich": "Recruiting E-Mail",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Bei Statuswechsel Gespräch, Angebot, Zusage oder Absage informieren belongs to Recruiting E-Mail. You enter or change the value at Settings, Recruiting E-Mail. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Recruiting E-Mail",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Recruiting E-Mail",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-mail",
+    "videos": []
+}

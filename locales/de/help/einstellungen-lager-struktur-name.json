@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-lager-struktur-name",
+    "label": "Bezeichnung",
+    "bereich": "Lagerstruktur",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 255.",
+    "zweck": "Bezeichnung gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

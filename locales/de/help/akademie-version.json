@@ -1,0 +1,21 @@
+{
+    "id": "akademie-version",
+    "label": "Version",
+    "bereich": "Akademie",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 20.",
+    "zweck": "Version gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

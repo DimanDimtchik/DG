@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-zeiterfassung-provision-account-vacation-expense",
+    "label": "Konto Aufwand Urlaub (SKR-Vorschlag)",
+    "bereich": "Zeiterfassung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 20.",
+    "zweck": "Konto Aufwand Urlaub (SKR-Vorschlag) gehört zum Bereich Zeiterfassung. Der Wert wird unter Einstellungen, Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zeiterfassung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zeiterfassung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=zeiterfassung",
+    "videos": []
+}

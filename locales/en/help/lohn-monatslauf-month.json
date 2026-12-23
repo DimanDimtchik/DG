@@ -1,0 +1,21 @@
+{
+    "id": "lohn-monatslauf-month",
+    "label": "Month",
+    "bereich": "Monatslauf",
+    "feld": "Input",
+    "typ": "Month",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Month belongs to Monatslauf. You enter or change the value at Monatslauf. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Monatslauf",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "Monatslauf",
+    "pflegeort_href": "\/app?page=lohn-monatslauf",
+    "videos": []
+}

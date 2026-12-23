@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-meldung-tax-number",
+    "label": "Tax number (13 digits)",
+    "bereich": "Kassenmeldung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 13.",
+    "zweck": "Tax number (13 digits) belongs to Kassenmeldung. You enter or change the value at Kassenmeldung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kassenmeldung",
+        "Kasse",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Programm"
+    ],
+    "pflegeort_text": "Kassenmeldung",
+    "pflegeort_href": "\/app?page=registerkasse-meldung",
+    "videos": []
+}

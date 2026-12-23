@@ -1,0 +1,19 @@
+{
+    "id": "post-mailbox",
+    "label": "Postfach",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Postfach gehört zum Bereich E-Mail-Postfächer. Der Wert wird unter E-Mail-Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer",
+        "Kontakte",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}

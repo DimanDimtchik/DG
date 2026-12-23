@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-fliesslinien-capacity-qty",
+    "label": "Kapazität",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Kapazität gehört zum Bereich rezeptur-fliesslinien. Der Wert wird unter rezeptur-fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-urlaub-date-to",
+    "label": "Bis",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Bis gehört zum Bereich zeiterfassung-urlaub. Der Wert wird unter zeiterfassung-urlaub eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

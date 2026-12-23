@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-bons-voucher-id",
+    "label": "Aus Beleg \/ Auftrag (optional)",
+    "bereich": "Bons",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Schritt: 1.",
+    "zweck": "Aus Beleg \/ Auftrag (optional) gehört zum Bereich Bons. Der Wert wird unter Bons eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Bons",
+        "Kasse",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Überweisungen"
+    ],
+    "pflegeort_text": "Bons",
+    "pflegeort_href": "\/app?page=registerkasse-bons",
+    "videos": []
+}

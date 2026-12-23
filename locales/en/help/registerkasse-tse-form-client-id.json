@@ -1,0 +1,20 @@
+{
+    "id": "registerkasse-tse-form-client-id",
+    "label": "Register client ID",
+    "bereich": "registerkasse-tse-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 36.",
+    "zweck": "Register client ID belongs to registerkasse-tse-form. You enter or change the value at registerkasse-tse-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-tse-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "registerkasse-tse-form",
+    "pflegeort_href": "\/app?page=registerkasse-tse-form",
+    "videos": []
+}

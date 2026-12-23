@@ -1,0 +1,21 @@
+{
+    "id": "post-body",
+    "label": "Message",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Message belongs to E-Mail-Postfächer. You enter or change the value at E-Mail-Postfächer. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer",
+        "Programm",
+        "Dokumente",
+        "reklamation-form",
+        "hr-bewerber-form",
+        "hr-stelle-form"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}

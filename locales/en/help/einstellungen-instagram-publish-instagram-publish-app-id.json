@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-instagram-publish-instagram-publish-app-id",
+    "label": "App-ID",
+    "bereich": "Instagram Publish",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "App-ID belongs to Instagram Publish. You enter or change the value at Settings, Instagram Publish. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Instagram Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Instagram Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=instagram-publish",
+    "videos": []
+}

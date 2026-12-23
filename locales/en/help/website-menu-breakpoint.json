@@ -1,0 +1,17 @@
+{
+    "id": "website-menu-breakpoint",
+    "label": "Switch below width (pixels)",
+    "bereich": "Menü",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 320. max: 2000. step: 1.",
+    "zweck": "Switch below width (pixels) belongs to Menü. You enter or change the value at Menü. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Menü",
+        "Programm"
+    ],
+    "pflegeort_text": "Menü",
+    "pflegeort_href": "\/app?page=website-menu",
+    "videos": []
+}

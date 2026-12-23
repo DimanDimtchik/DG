@@ -1,0 +1,18 @@
+{
+    "id": "reklamation-form-fault",
+    "label": "Fault",
+    "bereich": "reklamation-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Fault belongs to reklamation-form. You enter or change the value at reklamation-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "reklamation-form",
+        "Programm",
+        "Reklamation"
+    ],
+    "pflegeort_text": "reklamation-form",
+    "pflegeort_href": "\/app?page=reklamation-form",
+    "videos": []
+}

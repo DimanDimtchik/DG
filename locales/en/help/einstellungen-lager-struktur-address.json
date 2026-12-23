@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-lager-struktur-address",
+    "label": "Address",
+    "bereich": "Lagerstruktur",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Address belongs to Lagerstruktur. You enter or change the value at Settings, Lagerstruktur. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Lagerstruktur",
+        "Dokumente",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

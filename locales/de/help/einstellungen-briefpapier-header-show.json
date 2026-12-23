@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-briefpapier-header-show",
+    "label": "Briefkopf anzeigen",
+    "bereich": "Briefpapier",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Briefkopf anzeigen gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Briefpapier",
+        "Dokumente",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

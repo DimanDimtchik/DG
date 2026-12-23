@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-kassen-location-id",
+    "label": "Filiale",
+    "bereich": "Kassen",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Filiale gehört zum Bereich Kassen. Der Wert wird unter Kassen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kassen",
+        "Kasse",
+        "Programm",
+        "registerkasse-kasse-form",
+        "Kassenmeldung",
+        "Lager"
+    ],
+    "pflegeort_text": "Kassen",
+    "pflegeort_href": "\/app?page=registerkasse-kassen",
+    "videos": []
+}

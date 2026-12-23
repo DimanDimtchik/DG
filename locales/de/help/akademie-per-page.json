@@ -1,0 +1,21 @@
+{
+    "id": "akademie-per-page",
+    "label": "Anzeigen",
+    "bereich": "Akademie",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Anzeigen gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Reklamation",
+        "Bewerber"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

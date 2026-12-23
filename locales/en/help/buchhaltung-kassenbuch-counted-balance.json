@@ -1,0 +1,18 @@
+{
+    "id": "buchhaltung-kassenbuch-counted-balance",
+    "label": "Gezählter Bestand",
+    "bereich": "Kassenbuch",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type number. min: 0. step: 0.01.",
+    "zweck": "Gezählter Bestand belongs to Kassenbuch. You enter or change the value at Kassenbuch. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kassenbuch",
+        "Kasse",
+        "Tagesabschluss"
+    ],
+    "pflegeort_text": "Kassenbuch",
+    "pflegeort_href": "\/app?page=buchhaltung-kassenbuch",
+    "videos": []
+}

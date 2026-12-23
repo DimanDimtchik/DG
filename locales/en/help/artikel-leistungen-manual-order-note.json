@@ -1,0 +1,17 @@
+{
+    "id": "artikel-leistungen-manual-order-note",
+    "label": "Note (optional)",
+    "bereich": "Leistungen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Note (optional) belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

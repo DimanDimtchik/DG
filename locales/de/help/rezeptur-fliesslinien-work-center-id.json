@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-fliesslinien-work-center-id",
+    "label": "— Maschine",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "— Maschine gehört zum Bereich rezeptur-fliesslinien. Der Wert wird unter rezeptur-fliesslinien eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien",
+        "Programm",
+        "rezeptur-form",
+        "rezeptur-maschine-form",
+        "rezeptur-maschinen",
+        "auftrag"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

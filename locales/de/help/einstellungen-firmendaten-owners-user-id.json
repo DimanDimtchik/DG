@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-firmendaten-owners-user-id",
+    "label": "CRM-Benutzer (optional)",
+    "bereich": "Firmendaten",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "CRM-Benutzer (optional) gehört zum Bereich Firmendaten. Der Wert wird unter Einstellungen, Firmendaten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Firmendaten",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "Akademie"
+    ],
+    "pflegeort_text": "Einstellungen, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

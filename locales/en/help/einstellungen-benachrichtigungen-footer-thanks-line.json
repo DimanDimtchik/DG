@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-benachrichtigungen-footer-thanks-line",
+    "label": "Danke-Zeile",
+    "bereich": "Benachrichtigungen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Danke-Zeile belongs to Benachrichtigungen. You enter or change the value at Settings, Benachrichtigungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Benachrichtigungen",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Benachrichtigungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=benachrichtigungen",
+    "videos": []
+}

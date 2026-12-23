@@ -1,0 +1,21 @@
+{
+    "id": "artikel-leistungen-sort-order",
+    "label": "Order",
+    "bereich": "Leistungen",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0.",
+    "zweck": "Order belongs to Leistungen. You enter or change the value at Leistungen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Leistungen",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "zeiterfassung-schicht-vorlagen"
+    ],
+    "pflegeort_text": "Leistungen",
+    "pflegeort_href": "\/app?page=artikel-leistungen",
+    "videos": []
+}

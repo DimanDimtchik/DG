@@ -1,0 +1,16 @@
+{
+    "id": "akademie-gate-active",
+    "label": "Lock warehouse module until training completed (hard, if mode is “hard”)",
+    "bereich": "Akademie",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Lock warehouse module until training completed (hard, if mode is “hard”) belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

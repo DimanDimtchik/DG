@@ -1,0 +1,17 @@
+{
+    "id": "website-import-freigabe-slugs",
+    "label": "Slug",
+    "bereich": "Website-Import prüfen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Slug gehört zum Bereich Website-Import prüfen. Der Wert wird unter Website-Import prüfen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Website-Import prüfen",
+        "Programm"
+    ],
+    "pflegeort_text": "Website-Import prüfen",
+    "pflegeort_href": "\/app?page=website-import-freigabe",
+    "videos": []
+}

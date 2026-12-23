@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-privacy-recruiting-dsb-signed-off",
+    "label": "Fristen und Texte wurden mit DSB bzw. Anwalt abgestimmt",
+    "bereich": "Recruiting Datenschutz",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Fristen und Texte wurden mit DSB bzw. Anwalt abgestimmt belongs to Recruiting Datenschutz. You enter or change the value at Settings, Recruiting Datenschutz. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Recruiting Datenschutz",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Recruiting Datenschutz",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-privacy",
+    "videos": []
+}

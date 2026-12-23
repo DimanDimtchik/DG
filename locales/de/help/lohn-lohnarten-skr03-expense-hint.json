@@ -1,0 +1,17 @@
+{
+    "id": "lohn-lohnarten-skr03-expense-hint",
+    "label": "SKR03 Aufwand (Hint)",
+    "bereich": "Lohnarten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 16.",
+    "zweck": "SKR03 Aufwand (Hint) gehört zum Bereich Lohnarten. Der Wert wird unter Lohnarten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Programm"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

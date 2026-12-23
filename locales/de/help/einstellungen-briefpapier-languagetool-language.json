@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-briefpapier-languagetool-language",
+    "label": "Sprache",
+    "bereich": "Briefpapier",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 10.",
+    "zweck": "Sprache gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Briefpapier",
+        "Dokumente",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

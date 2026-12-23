@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-firmendaten-company-id",
+    "label": "Firmen-ID (Kürzel)",
+    "bereich": "Firmendaten",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 20.",
+    "zweck": "Firmen-ID (Kürzel) gehört zum Bereich Firmendaten. Der Wert wird unter Einstellungen, Firmendaten eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Firmendaten",
+        "Kontakte",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

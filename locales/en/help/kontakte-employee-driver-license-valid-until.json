@@ -1,0 +1,16 @@
+{
+    "id": "kontakte-employee-driver-license-valid-until",
+    "label": "Driving licence valid until",
+    "bereich": "Kontakte",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "Driving licence valid until belongs to Kontakte. You enter or change the value at Kontakte. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontakte"
+    ],
+    "pflegeort_text": "Kontakte",
+    "pflegeort_href": "\/app?page=kontakte",
+    "videos": []
+}

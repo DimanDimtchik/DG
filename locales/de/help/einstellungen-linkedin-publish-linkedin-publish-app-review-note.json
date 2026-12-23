@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-linkedin-publish-linkedin-publish-app-review-note",
+    "label": "Notiz zur App-Freigabe (intern)",
+    "bereich": "LinkedIn Publish",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Notiz zur App-Freigabe (intern) gehört zum Bereich LinkedIn Publish. Der Wert wird unter Einstellungen, LinkedIn Publish eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, LinkedIn Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, LinkedIn Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-publish",
+    "videos": []
+}

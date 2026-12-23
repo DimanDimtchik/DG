@@ -1,0 +1,20 @@
+{
+    "id": "registerkasse-bon-tax-rate",
+    "label": "VAT %",
+    "bereich": "registerkasse-bon",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "VAT % belongs to registerkasse-bon. You enter or change the value at registerkasse-bon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "buchhaltung-beleg-form"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

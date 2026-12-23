@@ -1,0 +1,16 @@
+{
+    "id": "zeiterfassung-urlaub-ent-contact-id",
+    "label": "Mitarbeiter",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Mitarbeiter gehört zum Bereich zeiterfassung-urlaub. Der Wert wird unter zeiterfassung-urlaub eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

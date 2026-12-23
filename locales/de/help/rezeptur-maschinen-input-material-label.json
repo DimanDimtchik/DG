@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-maschinen-input-material-label",
+    "label": "Rohstoff \/ Input",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 191.",
+    "zweck": "Rohstoff \/ Input gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

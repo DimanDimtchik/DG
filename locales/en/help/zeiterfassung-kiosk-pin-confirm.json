@@ -1,0 +1,18 @@
+{
+    "id": "zeiterfassung-kiosk-pin-confirm",
+    "label": "Repeat PIN",
+    "bereich": "zeiterfassung-kiosk",
+    "feld": "Input",
+    "typ": "Password",
+    "muster": "The form checks this pattern: [0-9]*",
+    "validierung": "The form marks the field as required. maxlength: 8. minlength: 4.",
+    "zweck": "Repeat PIN belongs to zeiterfassung-kiosk. You enter or change the value at zeiterfassung-kiosk. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-kiosk",
+        "Programm",
+        "Zeiterfassung"
+    ],
+    "pflegeort_text": "zeiterfassung-kiosk",
+    "pflegeort_href": "\/app?page=zeiterfassung-kiosk",
+    "videos": []
+}

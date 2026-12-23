@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-bon-amount",
+    "label": "Amount *",
+    "bereich": "registerkasse-bon",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Amount * belongs to registerkasse-bon. You enter or change the value at registerkasse-bon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Bon-Journal",
+        "UStVA"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

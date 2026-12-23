@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-ldap-ldap-jit-provision",
+    "label": "Neue LDAP-Benutzer anlegen (JIT)",
+    "bereich": "Anmeldung",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Neue LDAP-Benutzer anlegen (JIT) gehört zum Bereich Anmeldung. Der Wert wird unter Einstellungen, Anmeldung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Anmeldung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Anmeldung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=ldap",
+    "videos": []
+}

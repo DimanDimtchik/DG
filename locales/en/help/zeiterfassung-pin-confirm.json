@@ -1,0 +1,18 @@
+{
+    "id": "zeiterfassung-pin-confirm",
+    "label": "Redo",
+    "bereich": "Zeiterfassung",
+    "feld": "Input",
+    "typ": "Password",
+    "muster": "The form checks this pattern: [0-9]*",
+    "validierung": "The form marks the field as required. maxlength: 8. minlength: 4.",
+    "zweck": "Redo belongs to Zeiterfassung. You enter or change the value at Zeiterfassung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Zeiterfassung",
+        "Programm",
+        "zeiterfassung-kiosk"
+    ],
+    "pflegeort_text": "Zeiterfassung",
+    "pflegeort_href": "\/app?page=zeiterfassung",
+    "videos": []
+}

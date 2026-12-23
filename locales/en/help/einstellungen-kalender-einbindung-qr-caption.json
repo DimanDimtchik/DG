@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-caption",
+    "label": "Text unter dem Code",
+    "bereich": "Einbindung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Text unter dem Code belongs to Einbindung. You enter or change the value at Settings, Einbindung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einbindung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

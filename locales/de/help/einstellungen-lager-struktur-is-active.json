@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-lager-struktur-is-active",
+    "label": "Aktiv",
+    "bereich": "Lagerstruktur",
+    "feld": "Eingabe",
+    "typ": "Ja\/Nein",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Aktiv gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Akademie",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

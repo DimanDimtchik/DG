@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-sitzung-oeffnen-notes",
+    "label": "Note",
+    "bereich": "registerkasse-sitzung-oeffnen",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "Note belongs to registerkasse-sitzung-oeffnen. You enter or change the value at registerkasse-sitzung-oeffnen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-sitzung-oeffnen",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-sitzung-oeffnen",
+    "pflegeort_href": "\/app?page=registerkasse-sitzung-oeffnen",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "website-kiosk-evidence",
+    "label": "Nachweis (optional) — Foto\/Scan\/PDF",
+    "bereich": "Stempeluhr",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Nachweis (optional) — Foto\/Scan\/PDF gehört zum Bereich Stempeluhr. Der Wert wird unter Stempeluhr eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Programm"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

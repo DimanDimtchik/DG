@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-steuerkanzlei-tax-advisor-contact-id",
+    "label": "Steuerkanzlei (Firma aus Kontakten)",
+    "bereich": "Steuerkanzlei",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Steuerkanzlei (Firma aus Kontakten) belongs to Steuerkanzlei. You enter or change the value at Settings, Steuerkanzlei. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Steuerkanzlei",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Steuerkanzlei",
+    "pflegeort_href": "\/app?page=einstellungen&tab=steuerkanzlei",
+    "videos": []
+}

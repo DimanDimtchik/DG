@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-kalender-team-end-date",
+    "label": "Bis *",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Bis * gehört zum Bereich Bereiche und Mitglieder. Der Wert wird unter Einstellungen, Bereiche und Mitglieder eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Bereiche und Mitglieder",
+        "Programm",
+        "auftrag",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

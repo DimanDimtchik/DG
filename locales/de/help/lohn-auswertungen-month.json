@@ -1,0 +1,21 @@
+{
+    "id": "lohn-auswertungen-month",
+    "label": "Monat",
+    "bereich": "SV-Portal \/ Auswertungen",
+    "feld": "Eingabe",
+    "typ": "Monat",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Monat gehört zum Bereich SV-Portal \/ Auswertungen. Der Wert wird unter SV-Portal \/ Auswertungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "SV-Portal \/ Auswertungen",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "UStVA",
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "SV-Portal \/ Auswertungen",
+    "pflegeort_href": "\/app?page=lohn-auswertungen",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-filialen-status",
+    "label": "Status",
+    "bereich": "Filialen",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Status gehört zum Bereich Filialen. Der Wert wird unter Filialen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Filialen",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "Filialen",
+    "pflegeort_href": "\/app?page=registerkasse-filialen",
+    "videos": []
+}

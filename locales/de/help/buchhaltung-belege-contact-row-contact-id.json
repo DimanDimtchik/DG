@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-belege-contact-row-contact-id",
+    "label": "contact id",
+    "bereich": "Belege",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 1. Schritt: 1.",
+    "zweck": "contact id gehört zum Bereich Belege. Der Wert wird unter Belege eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

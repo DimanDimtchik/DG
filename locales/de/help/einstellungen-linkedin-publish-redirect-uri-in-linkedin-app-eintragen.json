@@ -1,0 +1,16 @@
+{
+    "id": "einstellungen-linkedin-publish-redirect-uri-in-linkedin-app-eintragen",
+    "label": "Redirect-URI (in LinkedIn App eintragen)",
+    "bereich": "LinkedIn Publish",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Redirect-URI (in LinkedIn App eintragen) gehört zum Bereich LinkedIn Publish. Der Wert wird unter Einstellungen, LinkedIn Publish eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, LinkedIn Publish"
+    ],
+    "pflegeort_text": "Einstellungen, LinkedIn Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-publish",
+    "videos": []
+}

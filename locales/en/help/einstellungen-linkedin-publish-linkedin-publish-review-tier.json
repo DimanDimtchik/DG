@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-linkedin-publish-linkedin-publish-review-tier",
+    "label": "Review-Stufe",
+    "bereich": "LinkedIn Publish",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Review-Stufe belongs to LinkedIn Publish. You enter or change the value at Settings, LinkedIn Publish. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, LinkedIn Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, LinkedIn Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-publish",
+    "videos": []
+}

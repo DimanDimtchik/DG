@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-size",
+    "label": "Vorschau-Größe (px)",
+    "bereich": "Einbindung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 160. Größtwert: 800. Schritt: 10.",
+    "zweck": "Vorschau-Größe (px) gehört zum Bereich Einbindung. Der Wert wird unter Einstellungen, Einbindung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Einbindung",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Einstellungen",
+        "bilder-edit"
+    ],
+    "pflegeort_text": "Einstellungen, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

@@ -1,0 +1,19 @@
+{
+    "id": "kdv-umfirmierung-kas-pass",
+    "label": "KAS-Passwort",
+    "bereich": "kdv-umfirmierung",
+    "feld": "Eingabe",
+    "typ": "Passwort",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "KAS-Passwort gehört zum Bereich kdv-umfirmierung. Der Wert wird unter kdv-umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-umfirmierung",
+        "Programm",
+        "Übersicht",
+        "kdv-provision"
+    ],
+    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_href": "\/app?page=kdv-umfirmierung",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "lohn-beitragstabellen-rate-csv-text",
+    "label": "or paste CSV text",
+    "bereich": "Beitragstabellen",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "or paste CSV text belongs to Beitragstabellen. You enter or change the value at Beitragstabellen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "Beitragstabellen",
+    "pflegeort_href": "\/app?page=lohn-beitragstabellen",
+    "videos": []
+}

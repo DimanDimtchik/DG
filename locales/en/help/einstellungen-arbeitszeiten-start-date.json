@@ -1,0 +1,20 @@
+{
+    "id": "einstellungen-arbeitszeiten-start-date",
+    "label": "Ab Datum *",
+    "bereich": "Arbeitszeiten",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Ab Datum * belongs to Arbeitszeiten. You enter or change the value at Settings, Arbeitszeiten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Arbeitszeiten",
+        "Programm",
+        "auftrag",
+        "Zeitplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Arbeitszeiten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=arbeitszeiten",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "zeiterfassung-urlaub-days-entitled",
+    "label": "Anspruchstage",
+    "bereich": "zeiterfassung-urlaub",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Größtwert: 366. Schritt: 0.5.",
+    "zweck": "Anspruchstage gehört zum Bereich zeiterfassung-urlaub. Der Wert wird unter zeiterfassung-urlaub eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-urlaub",
+        "Programm"
+    ],
+    "pflegeort_text": "zeiterfassung-urlaub",
+    "pflegeort_href": "\/app?page=zeiterfassung-urlaub",
+    "videos": []
+}

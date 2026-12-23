@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-lager-struktur-amazon-user-email",
+    "label": "Amazon-Nutzer-E-Mail (x-amz-user-email)",
+    "bereich": "Lagerstruktur",
+    "feld": "Eingabe",
+    "typ": "E-Mail",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp email.",
+    "zweck": "Amazon-Nutzer-E-Mail (x-amz-user-email) gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-journal-register-id",
+    "label": "Cash",
+    "bereich": "Bon-Journal",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Cash belongs to Bon-Journal. You enter or change the value at Bon-Journal. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Bon-Journal",
+        "Kasse",
+        "Programm",
+        "registerkasse-sitzung-schliessen",
+        "Bons",
+        "registerkasse-sitzung-oeffnen"
+    ],
+    "pflegeort_text": "Bon-Journal",
+    "pflegeort_href": "\/app?page=registerkasse-journal",
+    "videos": []
+}

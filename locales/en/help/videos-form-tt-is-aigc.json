@@ -1,0 +1,16 @@
+{
+    "id": "videos-form-tt-is-aigc",
+    "label": "AI-generated content",
+    "bereich": "videos-form",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "AI-generated content belongs to videos-form. You enter or change the value at videos-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "videos-form"
+    ],
+    "pflegeort_text": "videos-form",
+    "pflegeort_href": "\/app?page=videos-form",
+    "videos": []
+}

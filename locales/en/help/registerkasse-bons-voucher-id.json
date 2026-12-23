@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-bons-voucher-id",
+    "label": "From document \/ order (optional)",
+    "bereich": "Bons",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. step: 1.",
+    "zweck": "From document \/ order (optional) belongs to Bons. You enter or change the value at Bons. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Bons",
+        "Kasse",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Überweisungen"
+    ],
+    "pflegeort_text": "Bons",
+    "pflegeort_href": "\/app?page=registerkasse-bons",
+    "videos": []
+}

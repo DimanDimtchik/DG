@@ -1,0 +1,20 @@
+{
+    "id": "hr-stelle-form-employment-type",
+    "label": "Beschäftigungsart",
+    "bereich": "hr-stelle-form",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Beschäftigungsart gehört zum Bereich hr-stelle-form. Der Wert wird unter hr-stelle-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-stelle-form",
+        "Kontakte",
+        "Programm",
+        "SV-Portal \/ Auswertungen",
+        "Stellen"
+    ],
+    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_href": "\/app?page=hr-stelle-form",
+    "videos": []
+}

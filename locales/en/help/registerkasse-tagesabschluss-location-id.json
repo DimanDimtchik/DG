@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tagesabschluss-location-id",
+    "label": "Branch",
+    "bereich": "Tagesabschluss",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Branch belongs to Tagesabschluss. You enter or change the value at Tagesabschluss. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Tagesabschluss",
+        "Kasse",
+        "Programm",
+        "registerkasse-kasse-form",
+        "Kassenmeldung",
+        "Lager"
+    ],
+    "pflegeort_text": "Tagesabschluss",
+    "pflegeort_href": "\/app?page=registerkasse-tagesabschluss",
+    "videos": []
+}

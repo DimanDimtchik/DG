@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-tagesabschluss-register-id",
+    "label": "Kasse",
+    "bereich": "Tagesabschluss",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Kasse gehört zum Bereich Tagesabschluss. Der Wert wird unter Tagesabschluss eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Tagesabschluss",
+        "Kasse",
+        "Programm",
+        "registerkasse-sitzung-schliessen",
+        "Bon-Journal",
+        "Bons"
+    ],
+    "pflegeort_text": "Tagesabschluss",
+    "pflegeort_href": "\/app?page=registerkasse-tagesabschluss",
+    "videos": []
+}

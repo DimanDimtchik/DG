@@ -1,0 +1,18 @@
+{
+    "id": "kdv-umfirmierung-contact-phone",
+    "label": "Telefon",
+    "bereich": "kdv-umfirmierung",
+    "feld": "Eingabe",
+    "typ": "Telefon",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp tel.",
+    "zweck": "Telefon gehört zum Bereich kdv-umfirmierung. Der Wert wird unter kdv-umfirmierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "kdv-umfirmierung",
+        "Programm",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_href": "\/app?page=kdv-umfirmierung",
+    "videos": []
+}

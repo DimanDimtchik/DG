@@ -1,0 +1,19 @@
+{
+    "id": "kdv-kunden-block-reason",
+    "label": "Lock reason *",
+    "bereich": "SaaS-Kunden",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Lock reason * belongs to SaaS-Kunden. You enter or change the value at SaaS-Kunden. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "SaaS-Kunden",
+        "Programm",
+        "kdv-kunde-form",
+        "Übersicht"
+    ],
+    "pflegeort_text": "SaaS-Kunden",
+    "pflegeort_href": "\/app?page=kdv-kunden",
+    "videos": []
+}

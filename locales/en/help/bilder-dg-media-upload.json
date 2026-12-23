@@ -1,0 +1,16 @@
+{
+    "id": "bilder-dg-media-upload",
+    "label": "Bilddatei *",
+    "bereich": "Media",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Bilddatei * belongs to Media. You enter or change the value at Media. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Media"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

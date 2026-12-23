@@ -1,0 +1,19 @@
+{
+    "id": "kdv-umfirmierung-stichtag",
+    "label": "Cut-off date *",
+    "bereich": "kdv-umfirmierung",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form marks the field as required. The form uses the field type date.",
+    "zweck": "Cut-off date * belongs to kdv-umfirmierung. You enter or change the value at kdv-umfirmierung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "kdv-umfirmierung",
+        "Programm",
+        "zeiterfassung-rueckstellung",
+        "kdv-rumpf-wj"
+    ],
+    "pflegeort_text": "kdv-umfirmierung",
+    "pflegeort_href": "\/app?page=kdv-umfirmierung",
+    "videos": []
+}

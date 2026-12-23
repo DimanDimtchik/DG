@@ -1,0 +1,17 @@
+{
+    "id": "website-kiosk-identifier",
+    "label": "Login, email, last name or employee number",
+    "bereich": "Stempeluhr",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Login, email, last name or employee number belongs to Stempeluhr. You enter or change the value at Stempeluhr. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Stempeluhr",
+        "Programm"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr",
+    "videos": []
+}

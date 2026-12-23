@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-kasse-form-notes",
+    "label": "Notiz",
+    "bereich": "registerkasse-kasse-form",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Notiz gehört zum Bereich registerkasse-kasse-form. Der Wert wird unter registerkasse-kasse-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-kasse-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "Einstellungen",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_href": "\/app?page=registerkasse-kasse-form",
+    "videos": []
+}

@@ -1,0 +1,19 @@
+{
+    "id": "einstellungen-briefpapier-links",
+    "label": "links",
+    "bereich": "Briefpapier",
+    "feld": "Eingabe",
+    "typ": "Adresse",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp url.",
+    "zweck": "links gehört zum Bereich Briefpapier. Der Wert wird unter Einstellungen, Briefpapier eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Briefpapier",
+        "Dokumente",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Briefpapier",
+    "pflegeort_href": "\/app?page=einstellungen&tab=briefpapier",
+    "videos": []
+}

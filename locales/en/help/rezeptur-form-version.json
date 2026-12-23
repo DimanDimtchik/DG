@@ -1,0 +1,21 @@
+{
+    "id": "rezeptur-form-version",
+    "label": "Version",
+    "bereich": "rezeptur-form",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. step: 1.",
+    "zweck": "Version belongs to rezeptur-form. You enter or change the value at rezeptur-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-form",
+        "Kontakte",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Akademie"
+    ],
+    "pflegeort_text": "rezeptur-form",
+    "pflegeort_href": "\/app?page=rezeptur-form",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "videos-form-tt-caption",
+    "label": "Title \/ caption",
+    "bereich": "videos-form",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 2200.",
+    "zweck": "Title \/ caption belongs to videos-form. You enter or change the value at videos-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "videos-form"
+    ],
+    "pflegeort_text": "videos-form",
+    "pflegeort_href": "\/app?page=videos-form",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "einstellungen-firmendaten-proof-reference-no",
+    "label": "Aktenzeichen",
+    "bereich": "Firmendaten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Aktenzeichen belongs to Firmendaten. You enter or change the value at Settings, Firmendaten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Firmendaten",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Firmendaten",
+    "pflegeort_href": "\/app?page=einstellungen&tab=firmendaten",
+    "videos": []
+}

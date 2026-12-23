@@ -1,0 +1,21 @@
+{
+    "id": "website-menu-items-children-icon-style-size",
+    "label": "Size",
+    "bereich": "Menü",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Size belongs to Menü. You enter or change the value at Menü. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Menü",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Einstellungen",
+        "bilder-edit"
+    ],
+    "pflegeort_text": "Menü",
+    "pflegeort_href": "\/app?page=website-menu",
+    "videos": []
+}

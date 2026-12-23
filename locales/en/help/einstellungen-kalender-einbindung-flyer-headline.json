@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-einbindung-flyer-headline",
+    "label": "Überschrift (Headline)",
+    "bereich": "Einbindung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 120.",
+    "zweck": "Überschrift (Headline) belongs to Einbindung. You enter or change the value at Settings, Einbindung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einbindung",
+        "Programm",
+        "Gutschein-Flyer",
+        "Seiten",
+        "Flyer-Vorlagen",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

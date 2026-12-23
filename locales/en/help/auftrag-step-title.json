@@ -1,0 +1,17 @@
+{
+    "id": "auftrag-step-title",
+    "label": "Label",
+    "bereich": "auftrag",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 191.",
+    "zweck": "Label belongs to auftrag. You enter or change the value at auftrag. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "auftrag",
+        "Programm"
+    ],
+    "pflegeort_text": "auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}

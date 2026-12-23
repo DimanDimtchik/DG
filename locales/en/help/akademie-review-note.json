@@ -1,0 +1,16 @@
+{
+    "id": "akademie-review-note",
+    "label": "Note (required on rejection)",
+    "bereich": "Akademie",
+    "feld": "Text area",
+    "typ": "Long text",
+    "muster": "",
+    "validierung": "maxlength: 1000.",
+    "zweck": "Note (required on rejection) belongs to Akademie. You enter or change the value at Akademie. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Akademie"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

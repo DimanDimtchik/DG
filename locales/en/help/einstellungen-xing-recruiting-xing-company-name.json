@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-xing-recruiting-xing-company-name",
+    "label": "Firmenname (optional)",
+    "bereich": "Xing Stellenexport",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 255.",
+    "zweck": "Firmenname (optional) belongs to Xing Stellenexport. You enter or change the value at Settings, Xing Stellenexport. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Xing Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Xing Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=xing-recruiting",
+    "videos": []
+}

@@ -1,0 +1,20 @@
+{
+    "id": "registerkasse-bon-unit-price-gross",
+    "label": "Unit price gross *",
+    "bereich": "registerkasse-bon",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Unit price gross * belongs to registerkasse-bon. You enter or change the value at registerkasse-bon. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "buchhaltung-beleg-form"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

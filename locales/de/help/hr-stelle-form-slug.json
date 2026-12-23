@@ -1,0 +1,21 @@
+{
+    "id": "hr-stelle-form-slug",
+    "label": "Kurz-URL (Slug)",
+    "bereich": "hr-stelle-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 191.",
+    "zweck": "Kurz-URL (Slug) gehört zum Bereich hr-stelle-form. Der Wert wird unter hr-stelle-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-stelle-form",
+        "Programm",
+        "Rechtstexte",
+        "Akademie",
+        "Seiten",
+        "website-seite-form"
+    ],
+    "pflegeort_text": "hr-stelle-form",
+    "pflegeort_href": "\/app?page=hr-stelle-form",
+    "videos": []
+}

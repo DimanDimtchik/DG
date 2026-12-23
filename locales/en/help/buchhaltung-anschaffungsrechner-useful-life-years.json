@@ -1,0 +1,19 @@
+{
+    "id": "buchhaltung-anschaffungsrechner-useful-life-years",
+    "label": "useful life (yeare)",
+    "bereich": "Anschaffungsrechner",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. max: 50.",
+    "zweck": "useful life (yeare) belongs to Anschaffungsrechner. You enter or change the value at Anschaffungsrechner. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Anschaffungsrechner",
+        "Buchhaltung",
+        "buchhaltung-anlagenbuch-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Anschaffungsrechner",
+    "pflegeort_href": "\/app?page=buchhaltung-anschaffungsrechner",
+    "videos": []
+}

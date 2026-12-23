@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-email-enabled",
+    "label": "E-Mail-Versand aktiviert",
+    "bereich": "E-Mail \/ SMTP",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "E-Mail-Versand aktiviert belongs to E-Mail \/ SMTP. You enter or change the value at Settings, E-Mail \/ SMTP. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, E-Mail \/ SMTP",
+        "Programm",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen",
+        "Gutschein-Flyer"
+    ],
+    "pflegeort_text": "Settings, E-Mail \/ SMTP",
+    "pflegeort_href": "\/app?page=einstellungen&tab=email",
+    "videos": []
+}

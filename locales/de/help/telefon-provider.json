@@ -1,0 +1,21 @@
+{
+    "id": "telefon-provider",
+    "label": "Anbieter",
+    "bereich": "Telefon",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Anbieter gehört zum Bereich Telefon. Der Wert wird unter Telefon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Telefon",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "registerkasse-tse-form",
+        "TSE-Zuordnung"
+    ],
+    "pflegeort_text": "Telefon",
+    "pflegeort_href": "\/app?page=telefon",
+    "videos": []
+}

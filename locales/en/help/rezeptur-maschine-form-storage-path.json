@@ -1,0 +1,19 @@
+{
+    "id": "rezeptur-maschine-form-storage-path",
+    "label": "PDF path or URL",
+    "bereich": "rezeptur-maschine-form",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 500.",
+    "zweck": "PDF path or URL belongs to rezeptur-maschine-form. You enter or change the value at rezeptur-maschine-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-maschine-form",
+        "Programm",
+        "Buchhaltung",
+        "E-Mail-Postfächer"
+    ],
+    "pflegeort_text": "rezeptur-maschine-form",
+    "pflegeort_href": "\/app?page=rezeptur-maschine-form",
+    "videos": []
+}

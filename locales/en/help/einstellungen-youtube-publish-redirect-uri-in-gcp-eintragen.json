@@ -1,0 +1,16 @@
+{
+    "id": "einstellungen-youtube-publish-redirect-uri-in-gcp-eintragen",
+    "label": "Redirect-URI (in GCP eintragen)",
+    "bereich": "YouTube Publish",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Redirect-URI (in GCP eintragen) belongs to YouTube Publish. You enter or change the value at Settings, YouTube Publish. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, YouTube Publish"
+    ],
+    "pflegeort_text": "Settings, YouTube Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=youtube-publish",
+    "videos": []
+}

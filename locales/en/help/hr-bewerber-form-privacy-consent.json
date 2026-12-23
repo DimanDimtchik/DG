@@ -1,0 +1,17 @@
+{
+    "id": "hr-bewerber-form-privacy-consent",
+    "label": "Privacy consent recorded",
+    "bereich": "hr-bewerber-form",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Privacy consent recorded belongs to hr-bewerber-form. You enter or change the value at hr-bewerber-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Programm"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

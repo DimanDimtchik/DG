@@ -1,0 +1,16 @@
+{
+    "id": "rezeptur-maschinen-helper-materials-text",
+    "label": "Hilfsmittel \/ Ersatzteile",
+    "bereich": "rezeptur-maschinen",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 1000.",
+    "zweck": "Hilfsmittel \/ Ersatzteile gehört zum Bereich rezeptur-maschinen. Der Wert wird unter rezeptur-maschinen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "rezeptur-maschinen"
+    ],
+    "pflegeort_text": "rezeptur-maschinen",
+    "pflegeort_href": "\/app?page=rezeptur-maschinen",
+    "videos": []
+}

@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-manuelle-buchung-batch-description",
+    "label": "Beschreibung",
+    "bereich": "Manuelle Buchungen",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 500.",
+    "zweck": "Beschreibung gehört zum Bereich Manuelle Buchungen. Der Wert wird unter Manuelle Buchungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Manuelle Buchungen"
+    ],
+    "pflegeort_text": "Manuelle Buchungen",
+    "pflegeort_href": "\/app?page=buchhaltung-manuelle-buchung",
+    "videos": []
+}

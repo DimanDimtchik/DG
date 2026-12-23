@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-beleg-form-voucher-files",
+    "label": "document file (PDF \/ Bild \/ E-Rechnung)",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "document file (PDF \/ Bild \/ E-Rechnung) belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

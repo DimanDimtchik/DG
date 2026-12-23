@@ -1,0 +1,17 @@
+{
+    "id": "buchhaltung-belege-voucher-table-file",
+    "label": "CSV- oder Excel-Datei",
+    "bereich": "Belege",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "CSV- oder Excel-Datei gehört zum Bereich Belege. Der Wert wird unter Belege eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Programm"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

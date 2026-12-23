@@ -1,0 +1,19 @@
+{
+    "id": "bilder-source-note",
+    "label": "Quelle \/ Rechte",
+    "bereich": "Media",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Quelle \/ Rechte gehört zum Bereich Media. Der Wert wird unter Media eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Media",
+        "Programm",
+        "bilder-edit",
+        "Beitragstabellen"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

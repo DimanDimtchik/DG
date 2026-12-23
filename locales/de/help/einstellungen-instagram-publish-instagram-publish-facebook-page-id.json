@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-instagram-publish-instagram-publish-facebook-page-id",
+    "label": "Facebook Page-ID",
+    "bereich": "Instagram Publish",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 32.",
+    "zweck": "Facebook Page-ID gehört zum Bereich Instagram Publish. Der Wert wird unter Einstellungen, Instagram Publish eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Instagram Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Instagram Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=instagram-publish",
+    "videos": []
+}

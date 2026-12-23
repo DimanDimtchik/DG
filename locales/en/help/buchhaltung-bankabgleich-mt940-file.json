@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-bankabgleich-mt940-file",
+    "label": "SWIFT MT940 accountauszug",
+    "bereich": "Bankabgleich",
+    "feld": "Input",
+    "typ": "File",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "SWIFT MT940 accountauszug belongs to Bankabgleich. You enter or change the value at Bankabgleich. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Bankabgleich"
+    ],
+    "pflegeort_text": "Bankabgleich",
+    "pflegeort_href": "\/app?page=buchhaltung-bankabgleich",
+    "videos": []
+}

@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-linkedin-recruiting-linkedin-listing-type",
+    "label": "Anzeigentyp",
+    "bereich": "LinkedIn Stellenexport",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Anzeigentyp gehört zum Bereich LinkedIn Stellenexport. Der Wert wird unter Einstellungen, LinkedIn Stellenexport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, LinkedIn Stellenexport",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, LinkedIn Stellenexport",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-recruiting",
+    "videos": []
+}

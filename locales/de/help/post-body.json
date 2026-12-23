@@ -1,0 +1,21 @@
+{
+    "id": "post-body",
+    "label": "Nachricht",
+    "bereich": "E-Mail-Postfächer",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Nachricht gehört zum Bereich E-Mail-Postfächer. Der Wert wird unter E-Mail-Postfächer eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "E-Mail-Postfächer",
+        "Programm",
+        "Dokumente",
+        "reklamation-form",
+        "hr-bewerber-form",
+        "hr-stelle-form"
+    ],
+    "pflegeort_text": "E-Mail-Postfächer",
+    "pflegeort_href": "\/app?page=post",
+    "videos": []
+}

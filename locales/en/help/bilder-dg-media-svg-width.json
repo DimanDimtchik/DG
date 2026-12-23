@@ -1,0 +1,16 @@
+{
+    "id": "bilder-dg-media-svg-width",
+    "label": "dg-media-svg-width",
+    "bereich": "Media",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 0. step: any.",
+    "zweck": "dg-media-svg-width belongs to Media. You enter or change the value at Media. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Media"
+    ],
+    "pflegeort_text": "Media",
+    "pflegeort_href": "\/app?page=bilder",
+    "videos": []
+}

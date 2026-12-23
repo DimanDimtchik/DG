@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-kontenuebersicht-s",
+    "label": "Suche",
+    "bereich": "Kontenübersicht",
+    "feld": "Eingabe",
+    "typ": "Suche",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Suche gehört zum Bereich Kontenübersicht. Der Wert wird unter Kontenübersicht eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Kontenübersicht"
+    ],
+    "pflegeort_text": "Kontenübersicht",
+    "pflegeort_href": "\/app?page=buchhaltung-kontenuebersicht",
+    "videos": []
+}

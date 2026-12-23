@@ -1,0 +1,16 @@
+{
+    "id": "akademie-review-note",
+    "label": "Notiz (Pflicht bei Ablehnung)",
+    "bereich": "Akademie",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Höchstlänge: 1000.",
+    "zweck": "Notiz (Pflicht bei Ablehnung) gehört zum Bereich Akademie. Der Wert wird unter Akademie eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Akademie"
+    ],
+    "pflegeort_text": "Akademie",
+    "pflegeort_href": "\/app?page=akademie",
+    "videos": []
+}

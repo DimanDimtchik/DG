@@ -1,0 +1,16 @@
+{
+    "id": "auftraege-auswertung-bis",
+    "label": "To",
+    "bereich": "Auswertung",
+    "feld": "Input",
+    "typ": "Date",
+    "muster": "",
+    "validierung": "The form uses the field type date.",
+    "zweck": "To belongs to Auswertung. You enter or change the value at Auswertung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Auswertung"
+    ],
+    "pflegeort_text": "Auswertung",
+    "pflegeort_href": "\/app?page=auftraege-auswertung",
+    "videos": []
+}

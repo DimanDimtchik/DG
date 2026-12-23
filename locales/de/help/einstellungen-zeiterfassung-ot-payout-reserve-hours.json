@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-zeiterfassung-ot-payout-reserve-hours",
+    "label": "Nicht auszahlbare Überstunden (Stunden)",
+    "bereich": "Zeiterfassung",
+    "feld": "Eingabe",
+    "typ": "Zahl",
+    "muster": "",
+    "validierung": "Die Maske verwendet den Feldtyp number. Kleinstwert: 0. Größtwert: 9999. Schritt: 0.5.",
+    "zweck": "Nicht auszahlbare Überstunden (Stunden) gehört zum Bereich Zeiterfassung. Der Wert wird unter Einstellungen, Zeiterfassung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Zeiterfassung",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Zeiterfassung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=zeiterfassung",
+    "videos": []
+}

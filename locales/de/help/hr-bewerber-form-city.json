@@ -1,0 +1,21 @@
+{
+    "id": "hr-bewerber-form-city",
+    "label": "Ort",
+    "bereich": "hr-bewerber-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 120.",
+    "zweck": "Ort gehört zum Bereich hr-bewerber-form. Der Wert wird unter hr-bewerber-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "hr-bewerber-form",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "hr-bewerber-form",
+    "pflegeort_href": "\/app?page=hr-bewerber-form",
+    "videos": []
+}

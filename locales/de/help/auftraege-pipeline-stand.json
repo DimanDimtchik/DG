@@ -1,0 +1,17 @@
+{
+    "id": "auftraege-pipeline-stand",
+    "label": "Stand",
+    "bereich": "Vertrieb",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Stand gehört zum Bereich Vertrieb. Der Wert wird unter Vertrieb eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Vertrieb",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Vertrieb",
+    "pflegeort_href": "\/app?page=auftraege-pipeline",
+    "videos": []
+}

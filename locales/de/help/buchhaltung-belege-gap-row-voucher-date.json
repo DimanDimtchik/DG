@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-belege-gap-row-voucher-date",
+    "label": "voucher date",
+    "bereich": "Belege",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "voucher date gehört zum Bereich Belege. Der Wert wird unter Belege eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Offene Posten",
+        "kdv-kunde-form"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

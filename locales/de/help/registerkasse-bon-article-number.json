@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-bon-article-number",
+    "label": "Artikelnummer",
+    "bereich": "registerkasse-bon",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 64.",
+    "zweck": "Artikelnummer gehört zum Bereich registerkasse-bon. Der Wert wird unter registerkasse-bon eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-bon",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "buchhaltung-beleg-form",
+        "Lager"
+    ],
+    "pflegeort_text": "registerkasse-bon",
+    "pflegeort_href": "\/app?page=registerkasse-bon",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "rezeptur-fliesslinien-capacity-qty",
+    "label": "Capacity",
+    "bereich": "rezeptur-fliesslinien",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Capacity belongs to rezeptur-fliesslinien. You enter or change the value at rezeptur-fliesslinien. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "rezeptur-fliesslinien",
+        "Programm"
+    ],
+    "pflegeort_text": "rezeptur-fliesslinien",
+    "pflegeort_href": "\/app?page=rezeptur-fliesslinien",
+    "videos": []
+}

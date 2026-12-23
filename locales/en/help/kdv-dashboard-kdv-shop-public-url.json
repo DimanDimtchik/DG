@@ -1,0 +1,16 @@
+{
+    "id": "kdv-dashboard-kdv-shop-public-url",
+    "label": "Shop URL (password reset links)",
+    "bereich": "Übersicht",
+    "feld": "Input",
+    "typ": "Address",
+    "muster": "",
+    "validierung": "The form uses the field type url.",
+    "zweck": "Shop URL (password reset links) belongs to Übersicht. You enter or change the value at Übersicht. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Übersicht"
+    ],
+    "pflegeort_text": "Übersicht",
+    "pflegeort_href": "\/app?page=kdv-dashboard",
+    "videos": []
+}

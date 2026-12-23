@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-team-employee-id",
+    "label": "Mitarbeiter *",
+    "bereich": "Bereiche und Mitglieder",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Mitarbeiter * gehört zum Bereich Bereiche und Mitglieder. Der Wert wird unter Einstellungen, Bereiche und Mitglieder eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Bereiche und Mitglieder",
+        "Kontakte",
+        "Programm",
+        "zeiterfassung-arbeitsplan",
+        "terminkalender-form",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, Bereiche und Mitglieder",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-team",
+    "videos": []
+}

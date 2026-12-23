@@ -1,0 +1,19 @@
+{
+    "id": "zeiterfassung-schicht-vorlagen-end-time",
+    "label": "End",
+    "bereich": "zeiterfassung-schicht-vorlagen",
+    "feld": "Input",
+    "typ": "Time",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "End belongs to zeiterfassung-schicht-vorlagen. You enter or change the value at zeiterfassung-schicht-vorlagen. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "zeiterfassung-schicht-vorlagen",
+        "Programm",
+        "zeiterfassung-arbeitsplan",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "zeiterfassung-schicht-vorlagen",
+    "pflegeort_href": "\/app?page=zeiterfassung-schicht-vorlagen",
+    "videos": []
+}

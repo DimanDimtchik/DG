@@ -1,0 +1,16 @@
+{
+    "id": "einstellungen-kalender-einbindung-flyer-cta",
+    "label": "Handlungsaufforderung (CTA)",
+    "bereich": "Einbindung",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "maxlength: 80.",
+    "zweck": "Handlungsaufforderung (CTA) belongs to Einbindung. You enter or change the value at Settings, Einbindung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einbindung"
+    ],
+    "pflegeort_text": "Settings, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

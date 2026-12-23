@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-beleg-form-voucher-type",
+    "label": "Dienstleistungen — nur Einnahmen (Auftrag\/Angebot).",
+    "bereich": "buchhaltung-beleg-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Dienstleistungen — nur Einnahmen (Auftrag\/Angebot). belongs to buchhaltung-beleg-form. You enter or change the value at buchhaltung-beleg-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "buchhaltung-beleg-form",
+        "Kasse",
+        "Programm",
+        "Buchhaltung",
+        "gutscheine-form",
+        "Gutscheine"
+    ],
+    "pflegeort_text": "buchhaltung-beleg-form",
+    "pflegeort_href": "\/app?page=buchhaltung-beleg-form",
+    "videos": []
+}

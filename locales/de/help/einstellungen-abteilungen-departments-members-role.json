@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-abteilungen-departments-members-role",
+    "label": "Rolle",
+    "bereich": "Abteilungen",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Rolle gehört zum Bereich Abteilungen. Der Wert wird unter Einstellungen, Abteilungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Abteilungen",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Einstellungen",
+        "rezeptur-form"
+    ],
+    "pflegeort_text": "Einstellungen, Abteilungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=abteilungen",
+    "videos": []
+}

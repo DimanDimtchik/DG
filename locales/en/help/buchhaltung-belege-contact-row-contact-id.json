@@ -1,0 +1,21 @@
+{
+    "id": "buchhaltung-belege-contact-row-contact-id",
+    "label": "contact id",
+    "bereich": "Belege",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 1. step: 1.",
+    "zweck": "contact id belongs to Belege. You enter or change the value at Belege. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Belege",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Belege",
+    "pflegeort_href": "\/app?page=buchhaltung-belege",
+    "videos": []
+}

@@ -1,0 +1,17 @@
+{
+    "id": "zeiterfassung-stundenimport-on-conflict",
+    "label": "Wenn für den Tag schon Stempelzeiten existieren",
+    "bereich": "zeiterfassung-stundenimport",
+    "feld": "Auswahl",
+    "typ": "Auswahl",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Wenn für den Tag schon Stempelzeiten existieren gehört zum Bereich zeiterfassung-stundenimport. Der Wert wird unter zeiterfassung-stundenimport eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-stundenimport",
+        "Programm"
+    ],
+    "pflegeort_text": "zeiterfassung-stundenimport",
+    "pflegeort_href": "\/app?page=zeiterfassung-stundenimport",
+    "videos": []
+}

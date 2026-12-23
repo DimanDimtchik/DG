@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-abteilungen-departments-description",
+    "label": "Beschreibung",
+    "bereich": "Abteilungen",
+    "feld": "Textfeld",
+    "typ": "Langtext",
+    "muster": "",
+    "validierung": "Die Maske hinterlegt für dieses Feld keine eigene Prüfung. Fehlt eine Prüfung, steht das hier und wird nicht durch eine erfundene Regel ersetzt.",
+    "zweck": "Beschreibung gehört zum Bereich Abteilungen. Der Wert wird unter Einstellungen, Abteilungen eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Abteilungen",
+        "Kasse",
+        "Programm",
+        "Rechtstexte",
+        "Buchhaltung",
+        "Manuelle Buchungen"
+    ],
+    "pflegeort_text": "Einstellungen, Abteilungen",
+    "pflegeort_href": "\/app?page=einstellungen&tab=abteilungen",
+    "videos": []
+}

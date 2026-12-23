@@ -1,0 +1,16 @@
+{
+    "id": "website-kiosk-pin-set-pin",
+    "label": "New PIN (4–8 digits)",
+    "bereich": "Stempeluhr",
+    "feld": "Input",
+    "typ": "Password",
+    "muster": "The form checks this pattern: [0-9]*",
+    "validierung": "The form marks the field as required. maxlength: 8. minlength: 4.",
+    "zweck": "New PIN (4–8 digits) belongs to Stempeluhr. You enter or change the value at Stempeluhr. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Stempeluhr"
+    ],
+    "pflegeort_text": "Stempeluhr",
+    "pflegeort_href": "\/stempeluhr\/pin-setzen",
+    "videos": []
+}

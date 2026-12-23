@@ -1,0 +1,16 @@
+{
+    "id": "reklamation-form-apology-amount",
+    "label": "Betrag (€)",
+    "bereich": "reklamation-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Betrag (€) gehört zum Bereich reklamation-form. Der Wert wird unter reklamation-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "reklamation-form"
+    ],
+    "pflegeort_text": "reklamation-form",
+    "pflegeort_href": "\/app?page=reklamation-form",
+    "videos": []
+}

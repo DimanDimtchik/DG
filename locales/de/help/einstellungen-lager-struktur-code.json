@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-lager-struktur-code",
+    "label": "Ortkode *",
+    "bereich": "Lagerstruktur",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 32.",
+    "zweck": "Ortkode * gehört zum Bereich Lagerstruktur. Der Wert wird unter Einstellungen, Lagerstruktur eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, Lagerstruktur",
+        "Kasse",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "registerkasse-sitzung-schliessen"
+    ],
+    "pflegeort_text": "Einstellungen, Lagerstruktur",
+    "pflegeort_href": "\/app?page=einstellungen&tab=lager-struktur",
+    "videos": []
+}

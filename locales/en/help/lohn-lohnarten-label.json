@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnarten-label",
+    "label": "Label",
+    "bereich": "Lohnarten",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "The form marks the field as required. maxlength: 120.",
+    "zweck": "Label belongs to Lohnarten. You enter or change the value at Lohnarten. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnarten",
+        "Programm",
+        "Kontakte",
+        "Rechtstexte",
+        "Dokumente",
+        "Buchhaltung"
+    ],
+    "pflegeort_text": "Lohnarten",
+    "pflegeort_href": "\/app?page=lohn-lohnarten",
+    "videos": []
+}

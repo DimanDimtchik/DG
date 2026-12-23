@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-filiale-form-city",
+    "label": "Ort",
+    "bereich": "registerkasse-filiale-form",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 128.",
+    "zweck": "Ort gehört zum Bereich registerkasse-filiale-form. Der Wert wird unter registerkasse-filiale-form eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "registerkasse-filiale-form",
+        "Kasse",
+        "Kontakte",
+        "Programm",
+        "Rechtstexte",
+        "Dokumente"
+    ],
+    "pflegeort_text": "registerkasse-filiale-form",
+    "pflegeort_href": "\/app?page=registerkasse-filiale-form",
+    "videos": []
+}

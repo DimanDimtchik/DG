@@ -1,0 +1,16 @@
+{
+    "id": "buchhaltung-steuerberater-export-year",
+    "label": "Financial year",
+    "bereich": "Steuerberater-Export",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "Financial year belongs to Steuerberater-Export. You enter or change the value at Steuerberater-Export. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Steuerberater-Export"
+    ],
+    "pflegeort_text": "Steuerberater-Export",
+    "pflegeort_href": "\/app?page=buchhaltung-steuerberater-export",
+    "videos": []
+}

@@ -1,0 +1,21 @@
+{
+    "id": "lohn-lohnkonto-contact-id",
+    "label": "Employees",
+    "bereich": "Lohnkonto",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Employees belongs to Lohnkonto. You enter or change the value at Lohnkonto. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Lohnkonto",
+        "Programm",
+        "Kontakte",
+        "Dokumente",
+        "Buchhaltung",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Lohnkonto",
+    "pflegeort_href": "\/app?page=lohn-lohnkonto",
+    "videos": []
+}

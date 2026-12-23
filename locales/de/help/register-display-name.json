@@ -1,0 +1,21 @@
+{
+    "id": "register-display-name",
+    "label": "Anzeigename",
+    "bereich": "Registrierung",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Anzeigename gehört zum Bereich Registrierung. Der Wert wird unter Registrierung eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Registrierung",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Einstellungen",
+        "Akademie"
+    ],
+    "pflegeort_text": "Registrierung",
+    "pflegeort_href": "\/register",
+    "videos": []
+}

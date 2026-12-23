@@ -1,0 +1,19 @@
+{
+    "id": "buchhaltung-kontenuebersicht-empty",
+    "label": "View",
+    "bereich": "Kontenübersicht",
+    "feld": "Input",
+    "typ": "Yes\/No",
+    "muster": "",
+    "validierung": "The form stores no separate check for this field. A missing check is stated here and not replaced by an invented rule.",
+    "zweck": "View belongs to Kontenübersicht. You enter or change the value at Kontenübersicht. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Kontenübersicht",
+        "Kontakte",
+        "Programm",
+        "zeiterfassung-monat"
+    ],
+    "pflegeort_text": "Kontenübersicht",
+    "pflegeort_href": "\/app?page=buchhaltung-kontenuebersicht",
+    "videos": []
+}

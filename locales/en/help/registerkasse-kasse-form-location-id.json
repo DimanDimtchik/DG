@@ -1,0 +1,21 @@
+{
+    "id": "registerkasse-kasse-form-location-id",
+    "label": "Branch *",
+    "bereich": "registerkasse-kasse-form",
+    "feld": "Selection",
+    "typ": "Selection",
+    "muster": "",
+    "validierung": "The form marks the field as required.",
+    "zweck": "Branch * belongs to registerkasse-kasse-form. You enter or change the value at registerkasse-kasse-form. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "registerkasse-kasse-form",
+        "Kasse",
+        "Programm",
+        "Kassenmeldung",
+        "Lager",
+        "Kassen"
+    ],
+    "pflegeort_text": "registerkasse-kasse-form",
+    "pflegeort_href": "\/app?page=registerkasse-kasse-form",
+    "videos": []
+}

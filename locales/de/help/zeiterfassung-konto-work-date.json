@@ -1,0 +1,18 @@
+{
+    "id": "zeiterfassung-konto-work-date",
+    "label": "Datum",
+    "bereich": "zeiterfassung-konto",
+    "feld": "Eingabe",
+    "typ": "Datum",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Die Maske verwendet den Feldtyp date.",
+    "zweck": "Datum gehört zum Bereich zeiterfassung-konto. Der Wert wird unter zeiterfassung-konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-konto",
+        "Programm",
+        "auftrag"
+    ],
+    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_href": "\/app?page=zeiterfassung-konto",
+    "videos": []
+}

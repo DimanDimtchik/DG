@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-recruiting-mail-recruiting-notify-hr-email",
+    "label": "Empfänger (leer = Firmen-E-Mail)",
+    "bereich": "Recruiting E-Mail",
+    "feld": "Input",
+    "typ": "Email",
+    "muster": "",
+    "validierung": "The form uses the field type email.",
+    "zweck": "Empfänger (leer = Firmen-E-Mail) belongs to Recruiting E-Mail. You enter or change the value at Settings, Recruiting E-Mail. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Recruiting E-Mail",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Settings, Recruiting E-Mail",
+    "pflegeort_href": "\/app?page=einstellungen&tab=recruiting-mail",
+    "videos": []
+}

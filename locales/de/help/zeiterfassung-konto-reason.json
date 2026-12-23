@@ -1,0 +1,21 @@
+{
+    "id": "zeiterfassung-konto-reason",
+    "label": "Begründung",
+    "bereich": "zeiterfassung-konto",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht. Höchstlänge: 500. Mindestlänge: 5.",
+    "zweck": "Begründung gehört zum Bereich zeiterfassung-konto. Der Wert wird unter zeiterfassung-konto eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "zeiterfassung-konto",
+        "Kontakte",
+        "Programm",
+        "Buchhaltung",
+        "Lohnsteuer ELSTER",
+        "buchhaltung-anlagenbuch-form"
+    ],
+    "pflegeort_text": "zeiterfassung-konto",
+    "pflegeort_href": "\/app?page=zeiterfassung-konto",
+    "videos": []
+}

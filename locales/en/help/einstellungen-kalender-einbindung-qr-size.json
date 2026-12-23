@@ -1,0 +1,21 @@
+{
+    "id": "einstellungen-kalender-einbindung-qr-size",
+    "label": "Vorschau-Größe (px)",
+    "bereich": "Einbindung",
+    "feld": "Input",
+    "typ": "Number",
+    "muster": "",
+    "validierung": "The form uses the field type number. min: 160. max: 800. step: 10.",
+    "zweck": "Vorschau-Größe (px) belongs to Einbindung. You enter or change the value at Settings, Einbindung. The help entry describes the field as the form shows it.",
+    "abhaengigkeiten": [
+        "Settings, Einbindung",
+        "Programm",
+        "Kontakte",
+        "Buchhaltung",
+        "Einstellungen",
+        "bilder-edit"
+    ],
+    "pflegeort_text": "Settings, Einbindung",
+    "pflegeort_href": "\/app?page=einstellungen&tab=kalender-einbindung",
+    "videos": []
+}

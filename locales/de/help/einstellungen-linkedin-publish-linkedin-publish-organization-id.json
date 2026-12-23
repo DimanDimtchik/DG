@@ -1,0 +1,18 @@
+{
+    "id": "einstellungen-linkedin-publish-linkedin-publish-organization-id",
+    "label": "Organization ID",
+    "bereich": "LinkedIn Publish",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Höchstlänge: 32.",
+    "zweck": "Organization ID gehört zum Bereich LinkedIn Publish. Der Wert wird unter Einstellungen, LinkedIn Publish eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Einstellungen, LinkedIn Publish",
+        "Programm",
+        "Einstellungen"
+    ],
+    "pflegeort_text": "Einstellungen, LinkedIn Publish",
+    "pflegeort_href": "\/app?page=einstellungen&tab=linkedin-publish",
+    "videos": []
+}
