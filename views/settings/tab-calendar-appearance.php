@@ -54,7 +54,8 @@ foreach ($presets as $presetId => $preset) {
       <h3 class="dg-subsection-title"><?= SettingsUiText::e('Einzelne Farben') ?></h3>
       <div class="dg-form-grid dg-cal-appearance-fields">
         <?php foreach ($fields as $key => $field) : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= View::escape($field['label']) ?></span>
             <input
               type="color"
@@ -65,7 +66,15 @@ foreach ($presets as $presetId => $preset) {
               <?= !$dbConnected ? ' disabled' : '' ?>
             >
             <small class="dg-field-hint"><?= View::escape($field['hint']) ?></small>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-darstellung';
+            $helpFieldName = $key;
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php endforeach; ?>
       </div>
 

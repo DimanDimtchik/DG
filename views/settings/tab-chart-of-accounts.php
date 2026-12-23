@@ -22,7 +22,8 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
   <?php endif; ?>
 
   <div class="dg-form-grid">
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Kontenrahmen') ?></span>
       <select name="skr_type"<?= !$dbConnected ? ' disabled' : '' ?>>
         <?php foreach ($skrOptions as $value => $label) : ?>
@@ -32,9 +33,18 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
         <?php endforeach; ?>
       </select>
       <small class="dg-field-hint"><?= SettingsUiText::e('SKR03 ist der Standard für die meisten KMU in Deutschland.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'chart-of-accounts';
+      $helpFieldName = 'skr_type';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Kontonummern-Stellen') ?></span>
       <input
         type="number"
@@ -47,7 +57,15 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
         class="dg-input--readonly"
       >
       <small class="dg-field-hint"><?= SettingsUiText::e('Vierstellige Kontonummern (Standard SKR).') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'chart-of-accounts';
+      $helpFieldName = 'account_digits';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 
   <p class="dg-form-actions">
@@ -69,18 +87,36 @@ $accountDigits = (int) ($chartOfAccountsConfig['account_digits'] ?? 4);
   $datevExportSettings = $datevExportSettings ?? DatevExportSettings::forForm();
   ?>
   <div class="dg-form-grid">
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Beraternummer') ?></span>
       <input type="text" name="datev_consultant_number" maxlength="7" pattern="\d*"
              value="<?= View::escape((string) ($datevExportSettings['consultant_number'] ?? '')) ?>"
              placeholder="<?= SettingsUiText::e('z. B. 1001') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'chart-of-accounts';
+      $helpFieldName = 'datev_consultant_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Mandantennummer') ?></span>
       <input type="text" name="datev_client_number" maxlength="7" pattern="\d*"
              value="<?= View::escape((string) ($datevExportSettings['client_number'] ?? '')) ?>"
              placeholder="<?= SettingsUiText::e('z. B. 101') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'chart-of-accounts';
+      $helpFieldName = 'datev_client_number';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 </form>
 

@@ -52,9 +52,17 @@ $modeLabels = NotificationTemplateSettings::modeLabels();
         </span>
       </label>
     <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'abteilungen';
+  $helpFieldName = 'notification_department_modes[][mode]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
   </div>
 
-  <label class="dg-field dg-field--wide" data-dept-inherit-wrap<?= $mode === NotificationTemplateSettings::MODE_INHERIT ? '' : ' hidden' ?>>
+  <div class="dg-form-section dg-field--wide" data-dept-inherit-wrap<?= $mode === NotificationTemplateSettings::MODE_INHERIT ? '' : ' hidden' ?>>
+<label class="dg-field dg-field--wide">
     <span><?= SettingsUiText::e('Vorlagen übernehmen von') ?></span>
     <select name="notification_department_modes[<?= View::escape($deptId) ?>][inherit_from]" data-dept-inherit-select>
       <option value=""><?= SettingsUiText::e('— Bitte wählen —') ?></option>
@@ -63,6 +71,14 @@ $modeLabels = NotificationTemplateSettings::modeLabels();
         <option value="<?= View::escape((string) $source['id']) ?>"<?= $inheritFrom === $source['id'] ? ' selected' : '' ?>><?= View::escape((string) $source['name']) ?></option>
       <?php endforeach; ?>
     </select>
-  </label>
+    </label>
+    <?php
+    $helpFieldPage = 'einstellungen';
+    $helpFieldTab = 'abteilungen';
+    $helpFieldName = 'notification_department_modes[][inherit_from]';
+    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+    require DG_ROOT . '/views/partials/help-field.php';
+    ?>
+  </div>
 </fieldset>
 

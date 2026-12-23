@@ -93,6 +93,7 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
     <h3 class="dg-subsection-title"><?= SettingsUiText::e('Lohn-Stammdaten Arbeitgeber') ?></h3>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Bundesland (Lohnsteuer / KiSt)') ?></span>
         <select name="lohn[bundesland]"<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -104,8 +105,17 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
           <?php endforeach; ?>
         </select>
         <small class="dg-field-hint"><?= SettingsUiText::e('Bitte bewusst setzen — nicht automatisch aus der PLZ.') ?></small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[bundesland]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
 
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('SEPA-Absenderkonto') ?></span>
         <select name="lohn[payroll_bank_account_index]"<?= !$dbConnected ? ' disabled' : '' ?>>
@@ -116,47 +126,100 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
           <?php endforeach; ?>
         </select>
         <small class="dg-field-hint"><?= SettingsUiText::e('Konten aus Firmendaten. Produktiv-SEPA erst nach Freigabe unten.') ?></small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[payroll_bank_account_index]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
 
     <fieldset class="dg-form-section">
       <legend class="dg-subsection-title"><?= SettingsUiText::e('Umlagen') ?></legend>
       <p class="dg-field-hint"><?= SettingsUiText::e('Teilnahme bewusst setzen (auch „nein“). Die Sätze fließen in die Lohnberechnung.') ?></p>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[umlage_u1]" value="1"<?= !empty($lohn['umlage_u1']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('U1 (Krankheit / Ausgleichsverfahren)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[umlage_u1]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('U1-Erstattungssatz (Schlüssel)') ?></span>
         <input type="text" name="lohn[u1_erstattungssatz_key]" maxlength="64"
                value="<?= View::escape((string) ($lohn['u1_erstattungssatz_key'] ?? '')) ?>"
                placeholder="<?= SettingsUiText::e('z. B. Tarifkennzeichen') ?>"
                <?= !$dbConnected ? ' disabled' : '' ?>>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[u1_erstattungssatz_key]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[umlage_u2]" value="1"<?= !empty($lohn['umlage_u2']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('U2 (Mutterschaft)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[umlage_u2]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[umlage_u3]" value="1"<?= !empty($lohn['umlage_u3']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('U3 (Insolvenzgeldumlage)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[umlage_u3]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </fieldset>
 
     <fieldset class="dg-form-section">
       <legend class="dg-subsection-title"><?= SettingsUiText::e('Baulohn') ?></legend>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[baulohn_enabled]" value="1"<?= !empty($lohn['baulohn_enabled']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('Bauhauptgewerbe vormerken (Funktion folgt später)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[baulohn_enabled]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </fieldset>
 
     <fieldset class="dg-form-section">
@@ -165,25 +228,43 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
         <?= SettingsUiText::e('Produktiv erst nach Kontenfreigabe mit dem Steuerberater.
         Leer lassen = Standard des aktiven Kontenrahmens (SKR03/SKR04).') ?>
       </p>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[payroll_fibu_live]" value="1"<?= !empty($lohn['payroll_fibu_live']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('Lohnläufe ins Journal schreiben (produktiv)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[payroll_fibu_live]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <?php
         $fibuAcc = is_array($lohn['fibu_accounts'] ?? null) ? $lohn['fibu_accounts'] : [];
         $fibuLabels = PayrollFibuService::roleLabels();
       ?>
       <div class="dg-form-grid">
         <?php foreach ($fibuLabels as $role => $label) : ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= View::escape($label) ?></span>
             <input type="text" name="lohn[fibu_accounts][<?= View::escape($role) ?>]" maxlength="16"
                    value="<?= View::escape((string) ($fibuAcc[$role] ?? '')) ?>"
                    placeholder="<?= SettingsUiText::e('Standard-Konto') ?>"
                    <?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'lohn';
+            $helpFieldName = 'lohn[fibu_accounts][]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php endforeach; ?>
       </div>
     </fieldset>
@@ -194,12 +275,21 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
         <?= SettingsUiText::e('Sammeldatei (Netto) zum Upload bei der Bank. Absenderkonto siehe oben.
         Ohne Freigabe nur Testdateien — nicht an die Bank senden. Kein automatischer Versand.') ?>
       </p>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[payroll_sepa_live]" value="1"<?= !empty($lohn['payroll_sepa_live']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('SEPA-Dateien produktiv erzeugen (ohne Test-Kennzeichnung)') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[payroll_sepa_live]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </fieldset>
 
     <fieldset class="dg-form-section">
@@ -208,18 +298,36 @@ $firmaUrl = SettingsRegistry::tabUrl('firmendaten');
         <?= SettingsUiText::e('Zertifikat und Modus unter Einstellungen → ELSTER.
         Ohne Freigabe nur Test und Kontrolle — getrennt von der UStVA.') ?>
       </p>
+      <div class="dg-form-section">
       <label class="dg-field dg-field--checkbox">
         <span>
           <input type="checkbox" name="lohn[payroll_lsta_live]" value="1"<?= !empty($lohn['payroll_lsta_live']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
           <?= SettingsUiText::e('Lohnsteuer-Anmeldung live an ELSTER senden') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lohn';
+        $helpFieldName = 'lohn[payroll_lsta_live]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </fieldset>
 
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Interne Notiz') ?></span>
       <textarea name="lohn[notes]" rows="3" maxlength="2000"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($lohn['notes'] ?? '')) ?></textarea>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'lohn';
+      $helpFieldName = 'lohn[notes]';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </section>
 
   <div class="dg-form-actions">

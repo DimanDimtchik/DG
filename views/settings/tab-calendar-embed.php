@@ -38,34 +38,79 @@ $ctaPresets = [
   </p>
 
   <div class="dg-form-grid">
-    <label class="dg-field dg-field--checkbox dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
       <span>
         <input type="checkbox" name="online_booking_enabled" value="1"<?= $isEnabled ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
         <?= SettingsUiText::e('Terminvereinbarung online stellen') ?>
       </span>
       <small class="dg-field-hint"><?= SettingsUiText::e('Wenn aktiv, ist die öffentliche Seite erreichbar und Kunden können Termine buchen.') ?></small>
-    </label>
-    <label class="dg-field dg-field--wide">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'kalender-einbindung';
+      $helpFieldName = 'online_booking_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Seitentitel') ?></span>
       <input type="text" name="page_title" value="<?= View::escape((string) ($calendarEmbedConfig['page_title'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Termin online vereinbaren') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-    </label>
-    <label class="dg-field dg-field--wide">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'kalender-einbindung';
+      $helpFieldName = 'page_title';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Einleitungstext') ?></span>
       <textarea name="intro_text" rows="3"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($calendarEmbedConfig['intro_text'] ?? '')) ?></textarea>
-    </label>
-    <label class="dg-field dg-field--wide">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'kalender-einbindung';
+      $helpFieldName = 'intro_text';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Bestätigungstext nach Buchung') ?></span>
       <textarea name="success_message" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($calendarEmbedConfig['success_message'] ?? '')) ?></textarea>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'kalender-einbindung';
+      $helpFieldName = 'success_message';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 
   <div class="dg-panel dg-mail-signature-rules dg-mt-2">
     <h4 class="dg-subsection-title"><?= SettingsUiText::e('Öffentliche Adresse') ?></h4>
     <p class="dg-field-hint"><?= SettingsUiText::e('Diese URL können Sie auf Ihrer Webseite verlinken oder als QR-Code verwenden.') ?></p>
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Link zur Buchungsseite') ?></span>
       <input type="text" class="dg-input-copy" readonly value="<?= View::escape($publicUrl) ?>" onclick="this.select()" id="dg-booking-public-url">
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'kalender-einbindung';
+      $helpFieldName = 'dg-booking-public-url';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
     <p class="dg-form-actions dg-mt-0">
       <a class="dg-button" href="<?= View::escape($publicUrl) ?>" target="_blank" rel="noopener"><?= SettingsUiText::e('Seite öffnen') ?></a>
       <?php if ($isEnabled) : ?>
@@ -93,20 +138,47 @@ $ctaPresets = [
 
     <div class="dg-booking-qr-layout">
       <div class="dg-booking-qr-fields">
-        <label class="dg-field dg-field--wide">
+        <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
           <span><?= SettingsUiText::e('Text unter dem Code') ?></span>
           <input type="text" name="qr[caption]" id="dg-qr-caption" value="<?= View::escape((string) $qr['caption']) ?>" data-dg-qr-field maxlength="120">
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'kalender-einbindung';
+          $helpFieldName = 'qr[caption]';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
 
         <div class="dg-form-grid">
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Vordergrund') ?></span>
             <input type="color" name="qr[fg_color]" id="dg-qr-fg" value="<?= View::escape((string) $qr['fg_color']) ?>" data-dg-qr-field>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[fg_color]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Hintergrund') ?></span>
             <input type="color" name="qr[bg_color]" id="dg-qr-bg" value="<?= View::escape((string) $qr['bg_color']) ?>" data-dg-qr-field>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[bg_color]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
 
         <fieldset class="dg-form-section dg-field dg-field--wide">
@@ -117,6 +189,13 @@ $ctaPresets = [
           <label class="dg-radio"><input type="radio" name="qr[center_image_source]" value="custom"<?= $centerSource === 'custom' ? ' checked' : '' ?> data-dg-qr-field> <?= SettingsUiText::e('Bild aus Mediathek') ?></label>
           <label class="dg-radio"><input type="radio" name="qr[center_image_source]" value="lucide"<?= $centerSource === 'lucide' ? ' checked' : '' ?> data-dg-qr-field> <?= SettingsUiText::e('Icon') ?></label>
           <label class="dg-radio"><input type="radio" name="qr[center_image_source]" value="emoji"<?= $centerSource === 'emoji' ? ' checked' : '' ?> data-dg-qr-field> <?= SettingsUiText::e('Emoji') ?></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[center_image_source]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
 
           <input type="hidden" name="qr[center_media_id]" id="dg-qr-center-media-id" value="<?= View::escape((string) $qr['center_media_id']) ?>">
 
@@ -128,13 +207,22 @@ $ctaPresets = [
                 <img src="<?= View::escape($qrCenterCustomUrl) ?>" alt="" width="48" height="48">
               <?php endif; ?>
             </span>
-            <label class="dg-field dg-mt-2">
+            <div class="dg-form-section">
+      <label class="dg-field dg-mt-2">
               <span><?= SettingsUiText::e('Größe im Code') ?></span>
               <select name="qr[center_image_size]" id="dg-qr-center-size" data-dg-qr-field>
                 <option value="tiny"<?= ($qr['center_image_size'] ?? '') === 'tiny' ? ' selected' : '' ?>><?= SettingsUiText::e('Sehr klein (~14 %)') ?></option>
                 <option value="small"<?= ($qr['center_image_size'] ?? '') === 'small' ? ' selected' : '' ?>><?= SettingsUiText::e('Klein (~18 %)') ?></option>
               </select>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'qr[center_image_size]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
 
           <div id="dg-qr-center-lucide-wrap" class="dg-booking-qr-sub"<?= $centerSource === 'lucide' ? '' : ' hidden' ?>>
@@ -155,7 +243,21 @@ $ctaPresets = [
           <div id="dg-qr-center-emoji-wrap" class="dg-booking-qr-sub"<?= $centerSource === 'emoji' ? '' : ' hidden' ?>>
             <div class="dg-booking-qr-emoji-toolbar">
               <input type="text" name="qr[center_emoji]" id="dg-qr-emoji" value="<?= View::escape((string) $qr['center_emoji']) ?>" maxlength="32" data-dg-qr-field class="dg-booking-qr-emoji-input" aria-label="<?= SettingsUiText::e('Gewähltes Emoji') ?>">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[center_emoji]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               <input type="search" id="dg-qr-emoji-search" class="dg-booking-qr-emoji-search" placeholder="<?= SettingsUiText::e('Suchen …') ?>" autocomplete="off">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'dg-qr-emoji-search';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
             </div>
             <div id="dg-qr-emoji-tabs" class="dg-booking-qr-emoji-tabs" role="tablist"></div>
             <div id="dg-qr-emoji-picks" class="dg-booking-qr-emoji-picks" role="listbox" aria-label="<?= SettingsUiText::e('Emoji-Auswahl') ?>"></div>
@@ -174,37 +276,73 @@ $ctaPresets = [
         ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS) ?></script>
 
         <div class="dg-form-grid">
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Modul-Form') ?></span>
             <select name="qr[dots_type]" id="dg-qr-dots" data-dg-qr-field>
               <?php foreach (['square' => 'Quadratisch', 'rounded' => 'Abgerundet', 'dots' => 'Punkte', 'classy' => 'Classy', 'classy-rounded' => 'Classy abgerundet', 'extra-rounded' => 'Extra rund'] as $val => $lab) : ?>
                 <option value="<?= $val ?>"<?= ($qr['dots_type'] ?? '') === $val ? ' selected' : '' ?>><?= $lab ?></option>
               <?php endforeach; ?>
             </select>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[dots_type]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Gesamtform') ?></span>
             <select name="qr[shape]" id="dg-qr-shape" data-dg-qr-field>
               <option value="square"<?= ($qr['shape'] ?? '') === 'square' ? ' selected' : '' ?>><?= SettingsUiText::e('Quadratisch') ?></option>
               <option value="circle"<?= ($qr['shape'] ?? '') === 'circle' ? ' selected' : '' ?>><?= SettingsUiText::e('Kreis') ?></option>
             </select>
             <small class="dg-field-hint"><?= SettingsUiText::e('Bei Kreis werden eckige Module automatisch weicher dargestellt.') ?></small>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[shape]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Eck-Rahmen') ?></span>
             <select name="qr[corners_square_type]" id="dg-qr-corners-sq" data-dg-qr-field>
               <option value="square"<?= ($qr['corners_square_type'] ?? '') === 'square' ? ' selected' : '' ?>><?= SettingsUiText::e('Quadrat') ?></option>
               <option value="dot"<?= ($qr['corners_square_type'] ?? '') === 'dot' ? ' selected' : '' ?>><?= SettingsUiText::e('Punkt') ?></option>
               <option value="extra-rounded"<?= ($qr['corners_square_type'] ?? '') === 'extra-rounded' ? ' selected' : '' ?>><?= SettingsUiText::e('Extra rund') ?></option>
             </select>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[corners_square_type]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Eck-Punkt') ?></span>
             <select name="qr[corners_dot_type]" id="dg-qr-corners-dot" data-dg-qr-field>
               <option value="square"<?= ($qr['corners_dot_type'] ?? '') === 'square' ? ' selected' : '' ?>><?= SettingsUiText::e('Quadrat') ?></option>
               <option value="dot"<?= ($qr['corners_dot_type'] ?? '') === 'dot' ? ' selected' : '' ?>><?= SettingsUiText::e('Punkt') ?></option>
             </select>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[corners_dot_type]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
 
         <fieldset class="dg-form-section dg-field dg-field--wide">
@@ -214,21 +352,74 @@ $ctaPresets = [
           <label class="dg-radio"><input type="radio" name="qr[frame_preset]" value="soft"<?= ($qr['frame_preset'] ?? '') === 'soft' ? ' checked' : '' ?> data-dg-qr-preset data-dg-qr-field> <?= SettingsUiText::e('Weich') ?></label>
           <label class="dg-radio"><input type="radio" name="qr[frame_preset]" value="bold"<?= ($qr['frame_preset'] ?? '') === 'bold' ? ' checked' : '' ?> data-dg-qr-preset data-dg-qr-field> <?= SettingsUiText::e('Kräftig') ?></label>
           <label class="dg-radio"><input type="radio" name="qr[frame_preset]" value="card"<?= ($qr['frame_preset'] ?? '') === 'card' ? ' checked' : '' ?> data-dg-qr-preset data-dg-qr-field> <?= SettingsUiText::e('Karte') ?></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[frame_preset]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
           <input type="hidden" name="qr[frame_enabled]" id="dg-qr-frame-enabled" value="<?= !empty($qr['frame_enabled']) ? '1' : '0' ?>">
           <div class="dg-form-grid dg-mt-2">
-            <label class="dg-field"><span><?= SettingsUiText::e('Rahmenfarbe') ?></span><input type="color" name="qr[frame_color]" id="dg-qr-frame-color" value="<?= View::escape((string) $qr['frame_color']) ?>" data-dg-qr-field></label>
-            <label class="dg-field"><span><?= SettingsUiText::e('Stärke (px)') ?></span><input type="number" name="qr[frame_width]" id="dg-qr-frame-width" value="<?= (int) $qr['frame_width'] ?>" min="0" max="24" data-dg-qr-field></label>
-            <label class="dg-field"><span><?= SettingsUiText::e('Radius (px)') ?></span><input type="number" name="qr[frame_radius]" id="dg-qr-frame-radius" value="<?= (int) $qr['frame_radius'] ?>" min="0" max="80" data-dg-qr-field></label>
-            <label class="dg-field"><span><?= SettingsUiText::e('Innenabstand (px)') ?></span><input type="number" name="qr[frame_padding]" id="dg-qr-frame-padding" value="<?= (int) $qr['frame_padding'] ?>" min="0" max="80" data-dg-qr-field></label>
+            <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Rahmenfarbe') ?></span><input type="color" name="qr[frame_color]" id="dg-qr-frame-color" value="<?= View::escape((string) $qr['frame_color']) ?>" data-dg-qr-field></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[frame_color]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
+            <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Stärke (px)') ?></span><input type="number" name="qr[frame_width]" id="dg-qr-frame-width" value="<?= (int) $qr['frame_width'] ?>" min="0" max="24" data-dg-qr-field></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[frame_width]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
+            <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Radius (px)') ?></span><input type="number" name="qr[frame_radius]" id="dg-qr-frame-radius" value="<?= (int) $qr['frame_radius'] ?>" min="0" max="80" data-dg-qr-field></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[frame_radius]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
+            <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Innenabstand (px)') ?></span><input type="number" name="qr[frame_padding]" id="dg-qr-frame-padding" value="<?= (int) $qr['frame_padding'] ?>" min="0" max="80" data-dg-qr-field></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'kalender-einbindung';
+  $helpFieldName = 'qr[frame_padding]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
           </div>
         </fieldset>
 
         <div class="dg-form-grid">
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Vorschau-Größe (px)') ?></span>
             <input type="number" name="qr[size]" id="dg-qr-size" value="<?= (int) $qr['size'] ?>" min="160" max="800" step="10" data-dg-qr-field>
-          </label>
-          <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'qr[size]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Quiet Zone / weißer Rand (px)') ?></span>
             <input type="number" name="qr[margin]" id="dg-qr-margin" value="<?= (int) $qr['margin'] ?>" min="0" max="80" data-dg-qr-field>
             <small class="dg-field-hint">
@@ -236,16 +427,43 @@ $ctaPresets = [
               Scanner brauchen diesen Rand, sonst wird der Code oft nicht erkannt.
               Empfehlung: mindestens 16–24 px; nicht auf 0 setzen.') ?>
             </small>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[margin]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Download-Auflösung (px)') ?></span>
             <input type="number" name="qr[export_size]" id="dg-qr-export-size" value="<?= (int) $qr['export_size'] ?>" min="400" max="2400" step="50" data-dg-qr-field>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[export_size]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Dateiname') ?></span>
             <input type="text" name="qr[download_name]" id="dg-qr-download-name" value="<?= View::escape((string) $qr['download_name']) ?>" data-dg-qr-field>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[download_name]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Fehlerkorrektur') ?></span>
             <select name="qr[error_correction]" id="dg-qr-ec" data-dg-qr-field>
               <option value="L"<?= ($qr['error_correction'] ?? '') === 'L' ? ' selected' : '' ?>><?= SettingsUiText::e('L (~7 %)') ?></option>
@@ -253,11 +471,20 @@ $ctaPresets = [
               <option value="Q"<?= ($qr['error_correction'] ?? '') === 'Q' ? ' selected' : '' ?>><?= SettingsUiText::e('Q (~25 %)') ?></option>
               <option value="H"<?= ($qr['error_correction'] ?? '') === 'H' ? ' selected' : '' ?>><?= SettingsUiText::e('H (~30 %)') ?></option>
             </select>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'qr[error_correction]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
         <fieldset class="dg-form-section dg-field dg-field--wide dg-mt-4">
           <legend><?= SettingsUiText::e('Flyer-Text & Layout') ?></legend>
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Überschrift (Headline)') ?></span>
             <input type="text" name="flyer[headline]" id="dg-flyer-headline" value="<?= View::escape((string) $flyer['headline']) ?>" maxlength="120" data-dg-qr-field data-dg-flyer-field>
             <small class="dg-field-hint"><?= SettingsUiText::e('Kurz und nutzenorientiert — z. B. „Wunschtermin in 60 Sekunden sichern!“') ?></small>
@@ -266,8 +493,17 @@ $ctaPresets = [
                 <button type="button" class="dg-button dg-button--small" data-flyer-set="headline" data-value="<?= View::escape($hp) ?>"><?= View::escape($hp) ?></button>
               <?php endforeach; ?>
             </div>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'flyer[headline]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Handlungsaufforderung (CTA)') ?></span>
             <input type="text" name="flyer[cta]" id="dg-flyer-cta" value="<?= View::escape((string) $flyer['cta']) ?>" maxlength="80" data-dg-qr-field data-dg-flyer-field>
             <div class="dg-booking-flyer-presets">
@@ -275,51 +511,131 @@ $ctaPresets = [
                 <button type="button" class="dg-button dg-button--small" data-flyer-set="cta" data-value="<?= View::escape($cp) ?>"><?= View::escape($cp) ?></button>
               <?php endforeach; ?>
             </div>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'flyer[cta]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('CTA-Position') ?></span>
               <select name="flyer[cta_position]" id="dg-flyer-cta-pos" data-dg-qr-field data-dg-flyer-field>
                 <option value="below"<?= ($flyer['cta_position'] ?? '') === 'below' ? ' selected' : '' ?>><?= SettingsUiText::e('Unter dem QR-Code') ?></option>
                 <option value="above"<?= ($flyer['cta_position'] ?? '') === 'above' ? ' selected' : '' ?>><?= SettingsUiText::e('Über dem QR-Code') ?></option>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[cta_position]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Format') ?></span>
               <select name="flyer[format]" id="dg-flyer-format" data-dg-qr-field data-dg-flyer-field>
                 <option value="a6"<?= ($flyer['format'] ?? '') === 'a6' ? ' selected' : '' ?>><?= SettingsUiText::e('A6 Hochformat') ?></option>
                 <option value="a5"<?= ($flyer['format'] ?? '') === 'a5' ? ' selected' : '' ?>><?= SettingsUiText::e('A5 Hochformat') ?></option>
                 <option value="square"<?= ($flyer['format'] ?? '') === 'square' ? ' selected' : '' ?>><?= SettingsUiText::e('Quadrat (Social/Aufkleber)') ?></option>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[format]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Quiet Zone / Weißraum um QR (mm)') ?></span>
               <input type="number" name="flyer[quiet_mm]" id="dg-flyer-quiet" value="<?= (int) ($flyer['quiet_mm'] ?? 8) ?>" min="5" max="20" data-dg-qr-field data-dg-flyer-field>
               <small class="dg-field-hint">
                 <?= SettingsUiText::e('Gleicher Sinn wie oben: freier Rand um den Code auf dem Flyer.
                 Empfohlen 5–12 mm — zu wenig Rand erschwert das Scannen.') ?>
               </small>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[quiet_mm]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Akzentfarbe (CTA)') ?></span>
               <input type="color" name="flyer[accent_color]" id="dg-flyer-accent" value="<?= View::escape($flyerAccent) ?>" data-dg-qr-field data-dg-flyer-field>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[accent_color]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Headline-Farbe') ?></span>
               <input type="color" name="flyer[text_color]" id="dg-flyer-text" value="<?= View::escape((string) $flyer['text_color']) ?>" data-dg-qr-field data-dg-flyer-field>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[text_color]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Headline-Größe (pt)') ?></span>
               <input type="number" name="flyer[headline_size]" id="dg-flyer-headline-size" value="<?= (int) ($flyer['headline_size'] ?? 18) ?>" min="12" max="32" data-dg-qr-field data-dg-flyer-field>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[headline_size]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('CTA-Größe (pt)') ?></span>
               <input type="number" name="flyer[cta_size]" id="dg-flyer-cta-size" value="<?= (int) ($flyer['cta_size'] ?? 13) ?>" min="10" max="22" data-dg-qr-field data-dg-flyer-field>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[cta_size]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Hintergrundfarbe') ?></span>
               <input type="color" name="flyer[bg_color]" id="dg-flyer-bg" value="<?= View::escape((string) $flyer['bg_color']) ?>" data-dg-qr-field data-dg-flyer-field>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'kalender-einbindung';
+              $helpFieldName = 'flyer[bg_color]';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Hintergrundbild (optional)') ?></span>
@@ -335,13 +651,22 @@ $ctaPresets = [
             </div>
             <small class="dg-field-hint"><?= SettingsUiText::e('Bild deckt den Flyer ab (cover). QR bleibt auf weißem Feld lesbar.') ?></small>
           </div>
-          <label class="dg-field dg-field--checkbox dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="hidden" name="flyer[show_logo]" value="0">
               <input type="checkbox" name="flyer[show_logo]" id="dg-flyer-show-logo" value="1"<?= !empty($flyer['show_logo']) ? ' checked' : '' ?> data-dg-qr-field data-dg-flyer-field>
               <?= SettingsUiText::e('Logo oben anzeigen (CRM-Logo)') ?>
             </span>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'kalender-einbindung';
+            $helpFieldName = 'flyer[show_logo]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </fieldset>
       </div>
 

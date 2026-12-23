@@ -37,7 +37,8 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
 
   <fieldset class="dg-fieldset dg-form-grid"<?= !$dbConnected ? ' disabled' : '' ?>>
     <legend><?= SettingsUiText::e('Betriebsmodus') ?></legend>
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('ELSTER-Modus') ?></span>
       <select name="elster_mode">
         <option value="csv"<?= $mode === ElsterSettings::MODE_CSV ? ' selected' : '' ?>>
@@ -53,29 +54,64 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
           <code>config/elster.local.php</code> <?= SettingsUiText::e('anlegen und') ?> <code><?= SettingsUiText::e('server_ready = true') ?></code> setzen.
         </small>
       <?php endif; ?>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_mode';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Hersteller-Kennung (Software)') ?></span>
       <input type="text" name="elster_manufacturer_id" value="<?= View::escape((string) ($cfg['manufacturer_id'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. 34573') ?>">
       <small class="dg-field-hint">
         <?= SettingsUiText::e('Kennung für ERiC — nur für die Software-Anbindung, nicht für Endnutzer im CRM.') ?>
       </small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_manufacturer_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('ERiC-Worker-URL (Vorbereitung)') ?></span>
       <input type="url" name="elster_eric_worker_url" value="<?= View::escape((string) ($cfg['eric_worker_url'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('http://127.0.0.1:9109') ?>">
       <small class="dg-field-hint"><?= SettingsUiText::e('Interner Worker nach ERiC-Installation — nicht öffentlich ohne Absicherung.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_eric_worker_url';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Testmodus (für spätere ERiC-Tests)') ?></span>
       <select name="elster_eric_test_mode">
         <option value="1"<?= !empty($cfg['eric_test_mode']) ? ' selected' : '' ?>><?= SettingsUiText::e('Ja — Testmerker + Test-Zertifikat') ?></option>
         <option value="0"<?= empty($cfg['eric_test_mode']) ? ' selected' : '' ?>><?= SettingsUiText::e('Nein — Produktions-Abgaben') ?></option>
       </select>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_eric_test_mode';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </fieldset>
 
   <p class="dg-form-actions">
@@ -137,11 +173,20 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
       <?php endif; ?>
     </div>
 
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Zertifikatsdatei (.pfx / .p12)') ?></span>
       <input type="file" name="elster_certificate" accept=".pfx,.p12,application/x-pkcs12">
       <small class="dg-field-hint"><?= SettingsUiText::e('Beim Upload Passwort angeben — das CRM prüft die Datei und liest das Ablaufdatum.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_certificate';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <label class="dg-field">
       <span><?= SettingsUiText::e('Ablaufdatum') ?></span>
@@ -149,7 +194,8 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
       <small class="dg-field-hint"><?= SettingsUiText::e('Wird beim Upload aus dem Zertifikat übernommen; bei Bedarf manuell korrigieren.') ?></small>
     </label>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Erinnerungen') ?></span>
       <select name="elster_certificate_reminder_enabled">
         <option value="1"<?= !empty($cfg['reminder_enabled']) ? ' selected' : '' ?>><?= SettingsUiText::e('Ja — 90 / 40 / 30 / 2 Tage vorher') ?></option>
@@ -158,36 +204,80 @@ $previewRecipients = is_array($cfg['reminder_recipients_preview'] ?? null) ? $cf
       <small class="dg-field-hint">
         <?= SettingsUiText::e('E-Mail an Buchhaltung. An die Geschäftsführung nur, wenn im CRM keine Buchhaltungs-Mitarbeiter hinterlegt sind.') ?>
       </small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_certificate_reminder_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Passwort (Zertifikatsdatei)') ?></span>
       <input type="password" name="elster_certificate_password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="<?= !empty($cfg['certificate_password_set']) ? '•••••••• (unverändert lassen)' : '' ?>">
       <small class="dg-field-hint">
         <?= SettingsUiText::e('10–128 Zeichen, Buchstaben und Ziffern, erlaubte ELSTER-Sonderzeichen.
         Wird verschlüsselt gespeichert (für spätere ERiC-Abgaben) — nicht im Klartext angezeigt.') ?>
       </small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_certificate_password';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Passwort wiederholen') ?></span>
       <input type="password" name="elster_certificate_password_confirm" autocomplete="new-password" minlength="10" maxlength="128">
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_certificate_password_confirm';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span class="dg-checkbox">
         <input type="checkbox" name="elster_certificate_clear_password" value="1">
         <?= SettingsUiText::e('Gespeichertes Passwort löschen') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'elster';
+      $helpFieldName = 'elster_certificate_clear_password';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <?php if (!empty($cfg['certificate_uploaded'])) : ?>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span class="dg-checkbox">
           <input type="checkbox" name="elster_certificate_remove" value="1">
           <?= SettingsUiText::e('Zertifikatsdatei aus dem CRM entfernen') ?>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'elster';
+        $helpFieldName = 'elster_certificate_remove';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     <?php endif; ?>
 
     <div class="dg-field dg-field--wide">

@@ -30,7 +30,8 @@ $selectedContactId = (int) ($taxAdvisorConfig['contact_id'] ?? 0);
   <?php endif; ?>
 
   <div class="dg-form-grid">
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Steuerkanzlei (Firma aus Kontakten)') ?></span>
       <select name="tax_advisor_contact_id"<?= !$dbConnected ? ' disabled' : '' ?>>
         <option value="0"><?= SettingsUiText::e('— keine Steuerkanzlei hinterlegt —') ?></option>
@@ -42,7 +43,15 @@ $selectedContactId = (int) ($taxAdvisorConfig['contact_id'] ?? 0);
         <?php endforeach; ?>
       </select>
       <small class="dg-field-hint"><?= SettingsUiText::e('Nur Kontakte mit Anrede „Firma“ stehen zur Auswahl.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'steuerkanzlei';
+      $helpFieldName = 'tax_advisor_contact_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 
   <p class="dg-form-actions">

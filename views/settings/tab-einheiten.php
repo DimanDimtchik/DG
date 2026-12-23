@@ -78,6 +78,13 @@ foreach ($catalogUnits as $unit) {
             <?php endforeach; ?>
           </tbody>
         </table>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'einheiten';
+  $helpFieldName = 'units_active[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
       </div>
     </section>
 
@@ -113,6 +120,13 @@ foreach ($catalogUnits as $unit) {
               <?php endforeach; ?>
             </tbody>
           </table>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'einheiten';
+  $helpFieldName = 'units_active[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
         </div>
       </section>
     <?php endif; ?>
@@ -128,16 +142,34 @@ foreach ($catalogUnits as $unit) {
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="units_create" value="1">
       <div class="dg-form-grid">
-        <label class="dg-field">
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Bezeichnung *') ?></span>
           <input type="text" name="unit_label" maxlength="64" required placeholder="<?= SettingsUiText::e('z. B. Bund') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'einheiten';
+          $helpFieldName = 'unit_label';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
         <label class="dg-field dg-field--actions">
           <span>&nbsp;</span>
-          <label class="dg-checkbox">
+          <div class="dg-form-section">
+      <label class="dg-checkbox">
             <input type="checkbox" name="unit_active" value="1" checked<?= !$dbConnected ? ' disabled' : '' ?>>
             <span><?= SettingsUiText::e('Sofort aktiv') ?></span>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'einheiten';
+            $helpFieldName = 'unit_active';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </label>
       </div>
       <p class="dg-form-actions">

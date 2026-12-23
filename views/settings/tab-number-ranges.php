@@ -97,6 +97,7 @@ $historyArchive = array_values(array_filter(
     </section>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Prefix') ?></span>
         <input
@@ -107,7 +108,16 @@ $historyArchive = array_values(array_filter(
           placeholder="<?= SettingsUiText::e('z. B. RE-{JJJJ}-') ?>"
           data-number-range-part
         >
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[prefix]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Nummer') ?></span>
         <input
@@ -119,7 +129,16 @@ $historyArchive = array_values(array_filter(
           data-number-range-part
         >
         <small class="dg-field-hint"><?= SettingsUiText::e('Laufende Nummer über') ?> <code>{NR}</code> <?= SettingsUiText::e('— Format unten (Dezimal/Hex, führende Nullen).') ?></small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[number_pattern]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Suffix') ?></span>
         <input
@@ -130,10 +149,19 @@ $historyArchive = array_values(array_filter(
           placeholder="<?= SettingsUiText::e('z. B. -{LAND}') ?>"
           data-number-range-part
         >
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[suffix]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Aktueller Zählerstand') ?></span>
         <input
@@ -148,7 +176,16 @@ $historyArchive = array_values(array_filter(
         <small class="dg-field-hint" data-number-range-counter-hint>
           Dezimal <?= View::escape((string) $seqDecimal) ?> → Anzeige für <code>{NR}</code>: <?= View::escape($seqDisplay) ?>
         </small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[counter]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Zähler-Darstellung für') ?> <code>{NR}</code></span>
         <select name="number_range[number_display]" data-number-range-display>
@@ -158,7 +195,16 @@ $historyArchive = array_values(array_filter(
             </option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[number_display]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Mindestlänge (Dezimal, führende Nullen)') ?></span>
         <input
@@ -171,7 +217,16 @@ $historyArchive = array_values(array_filter(
           value="<?= View::escape((string) (int) ($numberRangeDoc['number_pad'] ?? 0)) ?>"
           data-number-range-pad
         >
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[number_pad]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Standard-Länderkürzel für') ?> <code>{LAND}</code></span>
         <select name="number_range[country_code]" data-number-range-country>
@@ -192,7 +247,15 @@ $historyArchive = array_values(array_filter(
         <small class="dg-field-hint" id="dg-number-range-country-hint"<?= $usesCountry ? '' : ' hidden' ?>>
           <?= SettingsUiText::e('Wird verwendet, wenn') ?> <code>{LAND}</code> <?= SettingsUiText::e('in Prefix, Nummer oder Suffix steht.') ?>
         </small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'nummernkreise';
+        $helpFieldName = 'number_range[country_code]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
 
     <fieldset class="dg-form-section dg-field dg-field--wide dg-number-range-increment">
@@ -200,6 +263,13 @@ $historyArchive = array_values(array_filter(
       <label><input type="radio" name="number_range[increment_part]" value="prefix"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'prefix' ? ' checked' : '' ?>> <?= SettingsUiText::e('Prefix') ?></label>
       <label><input type="radio" name="number_range[increment_part]" value="number"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'number' ? ' checked' : '' ?>> <?= SettingsUiText::e('Nummer (Standard)') ?></label>
       <label><input type="radio" name="number_range[increment_part]" value="suffix"<?= ($numberRangeDoc['increment_part'] ?? 'number') === 'suffix' ? ' checked' : '' ?>> <?= SettingsUiText::e('Suffix') ?></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'nummernkreise';
+  $helpFieldName = 'number_range[increment_part]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
     </fieldset>
 
     <p class="dg-field dg-field--wide">
@@ -294,7 +364,8 @@ $paymentReferencePreview = PaymentReferenceFormula::resolve($paymentReferenceFor
       </ul>
     </section>
 
-    <label class="dg-field dg-field--wide">
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Formel') ?></span>
       <input
         type="text"
@@ -307,7 +378,15 @@ $paymentReferencePreview = PaymentReferenceFormula::resolve($paymentReferenceFor
       <small class="dg-field-hint">
         <?= SettingsUiText::e('Beispiel:') ?> <code class="dg-payment-reference-preview" id="dg-payment-reference-preview"><?= View::escape($paymentReferencePreview) ?></code>
       </small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'nummernkreise';
+      $helpFieldName = 'payment_reference_formula';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <div class="dg-form-actions">
       <button type="submit" name="payment_reference_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Verwendungszweck-Formel speichern') ?></button>

@@ -47,6 +47,7 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$skr] ?? $skr;
   <fieldset class="dg-fieldset dg-form-grid"<?= !$dbConnected ? ' disabled' : '' ?>>
     <legend><?= CashRegisterUiText::e('Konten je Zahlart') ?></legend>
     <?php foreach (CashRegisterFiBuSettings::PAYMENT_METHODS as $method) : ?>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= View::escape((string) ($labels[$method] ?? $method)) ?></span>
         <input
@@ -60,7 +61,15 @@ $skrLabel = ChartOfAccountsSettings::skrTypeOptions()[$skr] ?? $skr;
           placeholder="<?= View::escape((string) (CashRegisterFiBuSettings::defaultsForSkr($skr)[$method] ?? '')) ?>"
         >
         <small class="dg-field-hint"><?= View::escape((string) ($hints[$method] ?? '')) ?></small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'registerkasse-fibu';
+        $helpFieldName = 'accounts[]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     <?php endforeach; ?>
   </fieldset>
 

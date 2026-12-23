@@ -41,14 +41,35 @@ $fmt = static fn (float $v): string => number_format($v, 2, '.', '');
               <td>
                 <input type="number" name="payment_term_tiers[<?= (int) $index ?>][days]" min="1" max="365" step="1"
                        value="<?= (int) ($tier['days'] ?? 1) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'payment_term_tiers[][days]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <input type="text" name="payment_term_tiers[<?= (int) $index ?>][adjustment_percent]" inputmode="decimal"
                        value="<?= View::escape($fmt((float) ($tier['adjustment_percent'] ?? 0))) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'payment_term_tiers[][adjustment_percent]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <input type="text" name="payment_term_tiers[<?= (int) $index ?>][label]" maxlength="80"
                        value="<?= View::escape((string) ($tier['label'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'payment_term_tiers[][label]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <button type="button" class="dg-button dg-button--ghost dg-payment-term-tier-remove" aria-label="<?= SettingsUiText::e('Stufe entfernen') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>×</button>
@@ -75,17 +96,35 @@ $fmt = static fn (float $v): string => number_format($v, 2, '.', '');
       Platzhalter:') ?> <code>{RECHNUNGSNR}</code>, <code>{BELEGDATUM}</code>, <code>{FAELLIG}</code>, <code>{OFFEN}</code>, <code>{MAHNGEBUEHR}</code>, <code>{FIRMA}</code>.
     </p>
 
-    <label class="dg-checkbox">
+    <div class="dg-form-section">
+      <label class="dg-checkbox">
       <input type="checkbox" name="dunning_auto_send" value="1"<?= !empty($dunning['auto_send']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
       <span><?= SettingsUiText::e('Automatischen Mahnversand aktivieren') ?></span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'payment-terms';
+      $helpFieldName = 'dunning_auto_send';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field dg-mt-3">
+    <div class="dg-form-section">
+      <label class="dg-field dg-mt-3">
       <span><?= SettingsUiText::e('Mahngebühren-Konto (SKR)') ?></span>
       <input type="text" name="dunning_fee_account" maxlength="8" pattern="\d*"
              value="<?= View::escape((string) ($dunning['fee_account'] ?? '4970')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
       <small class="dg-field-hint"><?= SettingsUiText::e('z. B. 4970 Mahngebühren (SKR03)') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'payment-terms';
+      $helpFieldName = 'dunning_fee_account';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <div class="dg-table-wrap dg-mt-4">
       <table class="dg-table" id="dg-dunning-levels-table">
@@ -103,26 +142,63 @@ $fmt = static fn (float $v): string => number_format($v, 2, '.', '');
               <td>
                 <input type="number" name="dunning_levels[<?= (int) $index ?>][days_after_due]" min="0" max="365" step="1"
                        value="<?= (int) ($level['days_after_due'] ?? 0) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][days_after_due]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <input type="text" name="dunning_levels[<?= (int) $index ?>][label]" maxlength="120"
                        value="<?= View::escape((string) ($level['label'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][label]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <input type="text" name="dunning_levels[<?= (int) $index ?>][fee_amount]" inputmode="decimal"
                        value="<?= View::escape($fmt((float) ($level['fee_amount'] ?? 0))) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][fee_amount]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
               <td>
                 <input type="text" name="dunning_levels[<?= (int) $index ?>][subject]" maxlength="255"
                        value="<?= View::escape((string) ($level['subject'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][subject]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
               </td>
             </tr>
             <tr class="dg-dunning-level-intro-row">
               <td colspan="4">
-                <label class="dg-field dg-field--wide">
+                <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
                   <span><?= SettingsUiText::e('E-Mail-Text') ?></span>
                   <textarea name="dunning_levels[<?= (int) $index ?>][intro]" rows="4"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($level['intro'] ?? '')) ?></textarea>
-                </label>
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'payment-terms';
+                  $helpFieldName = 'dunning_levels[][intro]';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </td>
             </tr>
           <?php endforeach; ?>
@@ -143,26 +219,84 @@ $fmt = static fn (float $v): string => number_format($v, 2, '.', '');
 
 <template id="dg-payment-term-tier-template">
   <tr class="dg-payment-term-tier-row">
-    <td><input type="number" name="payment_term_tiers[__INDEX__][days]" min="1" max="365" step="1" value="30"></td>
-    <td><input type="text" name="payment_term_tiers[__INDEX__][adjustment_percent]" inputmode="decimal" value="0"></td>
-    <td><input type="text" name="payment_term_tiers[__INDEX__][label]" maxlength="80" value="Netto"></td>
+    <td><input type="number" name="payment_term_tiers[__INDEX__][days]" min="1" max="365" step="1" value="30">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'payment_term_tiers[][days]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
+    <td><input type="text" name="payment_term_tiers[__INDEX__][adjustment_percent]" inputmode="decimal" value="0">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'payment_term_tiers[][adjustment_percent]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
+    <td><input type="text" name="payment_term_tiers[__INDEX__][label]" maxlength="80" value="Netto">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'payment_term_tiers[][label]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
     <td><button type="button" class="dg-button dg-button--ghost dg-payment-term-tier-remove" aria-label="<?= SettingsUiText::e('Stufe entfernen') ?>">×</button></td>
   </tr>
 </template>
 
 <template id="dg-dunning-level-template">
   <tr class="dg-dunning-level-row">
-    <td><input type="number" name="dunning_levels[__INDEX__][days_after_due]" min="0" max="365" step="1" value="14"></td>
-    <td><input type="text" name="dunning_levels[__INDEX__][label]" maxlength="120" value="Mahnung"></td>
-    <td><input type="text" name="dunning_levels[__INDEX__][fee_amount]" inputmode="decimal" value="0.00"></td>
-    <td><input type="text" name="dunning_levels[__INDEX__][subject]" maxlength="255" value=""></td>
+    <td><input type="number" name="dunning_levels[__INDEX__][days_after_due]" min="0" max="365" step="1" value="14">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][days_after_due]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
+    <td><input type="text" name="dunning_levels[__INDEX__][label]" maxlength="120" value="Mahnung">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][label]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
+    <td><input type="text" name="dunning_levels[__INDEX__][fee_amount]" inputmode="decimal" value="0.00">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][fee_amount]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
+    <td><input type="text" name="dunning_levels[__INDEX__][subject]" maxlength="255" value="">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'payment-terms';
+  $helpFieldName = 'dunning_levels[][subject]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?></td>
   </tr>
   <tr class="dg-dunning-level-intro-row">
     <td colspan="4">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('E-Mail-Text') ?></span>
         <textarea name="dunning_levels[__INDEX__][intro]" rows="4"></textarea>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'payment-terms';
+        $helpFieldName = 'dunning_levels[][intro]';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </td>
   </tr>
 </template>

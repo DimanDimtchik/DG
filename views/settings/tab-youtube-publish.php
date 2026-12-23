@@ -25,37 +25,82 @@ $dbConnected = (bool) ($dbConnected ?? Database::isConfigured());
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('Schalter') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--checkbox dg-field--wide">
         <span class="dg-checkbox">
           <input type="checkbox" name="youtube_enabled" value="1"<?= !empty($form['enabled']) ? ' checked' : '' ?>>
           <span><?= SettingsUiText::e('YouTube-Publish aktivieren') ?></span>
         </span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'youtube-publish';
+        $helpFieldName = 'youtube_enabled';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('OAuth-Modus') ?></span>
         <select name="youtube_oauth_mode">
           <option value="testing"<?= ($form['oauth_mode'] ?? '') === 'testing' ? ' selected' : '' ?>><?= SettingsUiText::e('Testing (Google Consent)') ?></option>
           <option value="production"<?= ($form['oauth_mode'] ?? '') === 'production' ? ' selected' : '' ?>><?= SettingsUiText::e('Production (Verification nötig)') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'youtube-publish';
+        $helpFieldName = 'youtube_oauth_mode';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
   <section class="dg-form-section">
     <h2 class="dg-subsection-title"><?= SettingsUiText::e('GCP OAuth-Client') ?></h2>
     <div class="dg-form-grid">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Client-ID') ?></span>
         <input type="text" name="youtube_client_id" value="<?= View::escape((string) ($form['client_id'] ?? '')) ?>" autocomplete="off">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'youtube-publish';
+        $helpFieldName = 'youtube_client_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span>Client-Secret<?= !empty($form['client_secret_set']) ? ' (gesetzt — leer lassen zum Behalten)' : '' ?></span>
         <input type="password" name="youtube_client_secret" value="" autocomplete="new-password">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'youtube-publish';
+        $helpFieldName = 'youtube_client_secret';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span><?= SettingsUiText::e('Redirect-URI (in GCP eintragen)') ?></span>
         <input type="text" readonly value="<?= View::escape((string) ($form['redirect_uri'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'youtube-publish';
+        $helpFieldName = 'Redirect-URI (in GCP eintragen)';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <p class="dg-muted dg-field--wide">Scopes: <?= View::escape((string) ($form['scopes'] ?? '')) ?></p>
     </div>
   </section>

@@ -60,6 +60,13 @@ foreach ($zones as $zone) {
         </span>
       </label>
     <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'datum-uhrzeit';
+  $helpFieldName = 'date_format';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
   </section>
 
   <section class="dg-form-section">
@@ -79,11 +86,19 @@ foreach ($zones as $zone) {
         </span>
       </label>
     <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'datum-uhrzeit';
+  $helpFieldName = 'time_format';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
   </section>
 
   <section class="dg-form-section">
     <h3 class="dg-subsection-title"><?= SettingsUiText::e('Zeitzone für Uhrzeiten') ?></h3>
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Zeitzone') ?></span>
       <select name="timezone" id="dg-date-display-timezone" <?= !$dbConnected ? ' disabled' : '' ?>>
         <?php foreach ($zones as $zone) : ?>
@@ -91,7 +106,15 @@ foreach ($zones as $zone) {
         <?php endforeach; ?>
       </select>
       <small class="dg-field-hint"><?= SettingsUiText::e('Standard ist Europe/Berlin. Ein Belegdatum bleibt derselbe Kalendertag.') ?></small>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'datum-uhrzeit';
+      $helpFieldName = 'timezone';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </section>
 
   <section class="dg-panel dg-panel--muted">

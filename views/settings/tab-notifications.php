@@ -46,22 +46,49 @@ $tokenGroups = CalendarEmailTokens::referenceGroups();
           <?= SettingsUiText::e('Farben und Linkgestaltung kommen aus') ?> <a href="<?= View::escape($softwareDesignUrl) ?>"><?= SettingsUiText::e('Software Design') ?></a>.
         </p>
         <div class="dg-form-grid">
-          <label class="dg-field dg-field--checkbox dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="checkbox" name="header_show_logo" value="1"<?= !empty($layout['header_show_logo']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
               <?= SettingsUiText::e('Logo in der Kopfzeile anzeigen') ?>
             </span>
             <small class="dg-field-hint"><?= SettingsUiText::e('Das Logo wird unter') ?> <a href="/app?page=bilder"><?= SettingsUiText::e('Media') ?></a> <?= SettingsUiText::e('als Firmenlogo hinterlegt. Für Dark Mode in Mail-Apps: helles Logo auf transparentem Hintergrund verwenden — der farbige Balken bleibt sichtbar.') ?></small>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'header_show_logo';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Titel in der Kopfzeile') ?></span>
             <input type="text" name="header_title" value="<?= View::escape((string) ($layout['header_title'] ?? '')) ?>" placeholder="<?= View::escape(CompanySettings::displayName()) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint"><?= SettingsUiText::e('Leer = Firmenname aus den') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('firmendaten')) ?>"><?= SettingsUiText::e('Firmendaten') ?></a><?= SettingsUiText::e('. Platzhalter wie {firma} möglich.') ?></small>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'header_title';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Unterzeile (optional)') ?></span>
             <input type="text" name="header_subline" value="<?= View::escape((string) ($layout['header_subline'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. Ihr Termin bei uns') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'header_subline';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
 
         <section class="dg-email-layout-preview" aria-label="<?= SettingsUiText::e('Vorschau Kopfzeile') ?>">
@@ -81,68 +108,168 @@ $tokenGroups = CalendarEmailTokens::referenceGroups();
           <?= SettingsUiText::e('Farben und Linkgestaltung kommen aus') ?> <a href="<?= View::escape($softwareDesignUrl) ?>"><?= SettingsUiText::e('Software Design') ?></a>.
         </p>
         <div class="dg-form-grid">
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Anrede (E-Mail-Anfang)') ?></span>
             <input type="text" name="body_opening_greeting" value="<?= View::escape((string) ($layout['body_opening_greeting'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Sehr geehrte Damen und Herren,') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint"><?= SettingsUiText::e('Leer = Standardtext. Gilt für Post-Versand und E-Mail-Vorlagen.') ?></small>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'body_opening_greeting';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Danke-Zeile') ?></span>
             <input type="text" name="footer_thanks_line" value="<?= View::escape((string) ($layout['footer_thanks_line'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Vielen Dank im Voraus') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint"><?= SettingsUiText::e('Leer = Standardtext.') ?></small>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_thanks_line';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Grußformel') ?></span>
             <input type="text" name="footer_salutation" value="<?= View::escape((string) ($layout['footer_salutation'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Mit freundlichen Grüßen') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint"><?= SettingsUiText::e('Leer = Standardtext.') ?></small>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_salutation';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Signatur (allgemeine Postfächer)') ?></span>
             <input type="text" name="footer_signature" value="<?= View::escape((string) ($layout['footer_signature'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Ihr {firma} Team') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
             <small class="dg-field-hint">
               <?= SettingsUiText::e('Gilt für Postfächer') ?> <strong>ohne</strong> <?= SettingsUiText::e('Adress-Formel (z. B. info@).
               Bei Postfächern nach') ?> <a href="<?= View::escape(SettingsRegistry::tabUrl('email')) ?>"><?= SettingsUiText::e('Mitarbeiter-Formel') ?></a> <?= SettingsUiText::e('wird automatisch der') ?> <strong><?= SettingsUiText::e('Anzeigename des Kontakts') ?></strong> verwendet.
             </small>
-          </label>
-          <label class="dg-field dg-field--checkbox dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_signature';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
             <span>
               <input type="checkbox" name="footer_show_company_block" value="1"<?= !empty($layout['footer_show_company_block']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
               <?= SettingsUiText::e('Firmenblock unter der Signatur anzeigen') ?>
             </span>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_show_company_block';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Firmenname im Fuß') ?></span>
             <input type="text" name="footer_company_name" value="<?= View::escape((string) ($layout['footer_company_name'] ?? '')) ?>" placeholder="<?= View::escape(CompanySettings::displayName()) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_company_name';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Straße') ?></span>
             <input type="text" name="footer_street" value="<?= View::escape((string) ($layout['footer_street'] ?? '')) ?>" placeholder="<?= View::escape((string) (CompanySettings::config()['street'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_street';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span>PLZ</span>
             <input type="text" name="footer_postal" value="<?= View::escape((string) ($layout['footer_postal'] ?? '')) ?>" placeholder="<?= View::escape((string) (CompanySettings::config()['postal'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
-          <label class="dg-field">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_postal';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Ort') ?></span>
             <input type="text" name="footer_city" value="<?= View::escape((string) ($layout['footer_city'] ?? '')) ?>" placeholder="<?= View::escape((string) (CompanySettings::config()['city'] ?? '')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
-          <label class="dg-field dg-field--wide">
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_city';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Website') ?></span>
             <input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="footer_website" value="<?= View::escape((string) ($layout['footer_website'] ?? '')) ?>" placeholder="<?= View::escape((string) (CompanySettings::config()['website'] ?? 'https://')) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_website';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
           <fieldset class="dg-fieldset dg-field--wide">
             <legend class="dg-subsection-title"><?= SettingsUiText::e('Social Media') ?></legend>
-            <label class="dg-field dg-field--checkbox dg-field--wide">
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
               <span>
                 <input type="checkbox" name="footer_show_social_links" value="1"<?= !empty($layout['footer_show_social_links']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
                 <?= SettingsUiText::e('Social-Media-Leiste im Fuß anzeigen') ?>
               </span>
               <small class="dg-field-hint"><?= SettingsUiText::e('Nur ausgefüllte Profile erscheinen in der E-Mail.') ?></small>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'benachrichtigungen';
+              $helpFieldName = 'footer_show_social_links';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
             <div class="dg-form-grid">
               <?php foreach (EmailLayoutSettings::socialNetworkLabels() as $networkKey => $networkLabel) : ?>
-                <label class="dg-field dg-field--wide">
+                <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
                   <span><?= View::escape($networkLabel) ?></span>
                   <input
                     type="text"
@@ -154,40 +281,93 @@ $tokenGroups = CalendarEmailTokens::referenceGroups();
                     placeholder="<?= SettingsUiText::e('linkedin.com/company/…') ?>"
                     <?= !$dbConnected ? 'disabled' : '' ?>
                   >
-                </label>
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'benachrichtigungen';
+                  $helpFieldName = 'footer_social_' . $networkKey;
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               <?php endforeach; ?>
             </div>
           </fieldset>
 
           <fieldset class="dg-fieldset dg-field--wide">
             <legend class="dg-subsection-title"><?= SettingsUiText::e('Rechtliche Links') ?></legend>
-            <label class="dg-field dg-field--checkbox dg-field--wide">
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
               <span>
                 <input type="checkbox" name="footer_show_legal_links" value="1"<?= !empty($layout['footer_show_legal_links']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
                 <?= SettingsUiText::e('Impressum, Datenschutz und AGB verlinken') ?>
               </span>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'benachrichtigungen';
+              $helpFieldName = 'footer_show_legal_links';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
             <div class="dg-form-grid">
-              <label class="dg-field dg-field--wide">
+              <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
                 <span><?= SettingsUiText::e('Impressum (URL)') ?></span>
                 <input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="footer_url_impressum" value="<?= View::escape((string) ($layout['footer_url_impressum'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://ihre-domain.de/impressum') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-              </label>
-              <label class="dg-field dg-field--wide">
+                </label>
+                <?php
+                $helpFieldPage = 'einstellungen';
+                $helpFieldTab = 'benachrichtigungen';
+                $helpFieldName = 'footer_url_impressum';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
+              <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
                 <span><?= SettingsUiText::e('Datenschutz (URL)') ?></span>
                 <input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="footer_url_datenschutz" value="<?= View::escape((string) ($layout['footer_url_datenschutz'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://ihre-domain.de/datenschutz') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-              </label>
-              <label class="dg-field dg-field--wide">
+                </label>
+                <?php
+                $helpFieldPage = 'einstellungen';
+                $helpFieldTab = 'benachrichtigungen';
+                $helpFieldName = 'footer_url_datenschutz';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
+              <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
                 <span><?= SettingsUiText::e('AGB (URL)') ?></span>
                 <input type="text" inputmode="url" autocomplete="url" data-website-url="1" name="footer_url_agb" value="<?= View::escape((string) ($layout['footer_url_agb'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('https://ihre-domain.de/agb') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-              </label>
+                </label>
+                <?php
+                $helpFieldPage = 'einstellungen';
+                $helpFieldTab = 'benachrichtigungen';
+                $helpFieldName = 'footer_url_agb';
+                $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                require DG_ROOT . '/views/partials/help-field.php';
+                ?>
+              </div>
             </div>
           </fieldset>
 
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
             <span><?= SettingsUiText::e('Zusätzlicher Text') ?></span>
             <textarea name="footer_extra_text" rows="3" placeholder="<?= SettingsUiText::e('z. B. Öffnungszeiten oder Hinweise') ?>"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($layout['footer_extra_text'] ?? '')) ?></textarea>
             <small class="dg-field-hint"><?= SettingsUiText::e('Erscheint unter den Link-Leisten. Leere Felder oben werden aus den Firmendaten übernommen.') ?></small>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'benachrichtigungen';
+            $helpFieldName = 'footer_extra_text';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
 
         <section class="dg-email-layout-preview" aria-label="<?= SettingsUiText::e('Vorschau Fußzeile') ?>">
@@ -249,22 +429,49 @@ $tokenGroups = CalendarEmailTokens::referenceGroups();
             <section class="dg-panel dg-panel--compact">
               <h4 class="dg-subsection-title"><?= SettingsUiText::e('Automatischer Versand') ?></h4>
               <div class="dg-form-grid">
-                <label class="dg-field dg-field--checkbox dg-field--wide">
+                <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
                   <span>
                     <input type="checkbox" name="calendar_send_customer_email" value="1"<?= !empty($delivery['send_customer_email']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
                     <?= SettingsUiText::e('Kunden-E-Mails senden (Bestätigung und Storno)') ?>
                   </span>
-                </label>
-                <label class="dg-field dg-field--checkbox dg-field--wide">
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'benachrichtigungen';
+                  $helpFieldName = 'calendar_send_customer_email';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
+                <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
                   <span>
                     <input type="checkbox" name="calendar_send_admin_email" value="1"<?= !empty($delivery['send_admin_email']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>>
                     <?= SettingsUiText::e('Interne Benachrichtigung bei neuer Buchung') ?>
                   </span>
-                </label>
-                <label class="dg-field dg-field--wide">
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'benachrichtigungen';
+                  $helpFieldName = 'calendar_send_admin_email';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
+                <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
                   <span><?= SettingsUiText::e('Empfänger interne Benachrichtigung') ?></span>
                   <input type="email" name="calendar_notify_admin_email" value="<?= View::escape((string) ($delivery['notify_admin_email'] ?? '')) ?>" placeholder="<?= View::escape(CompanySettings::mailEmail() ?: 'studio@beispiel.de') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-                </label>
+                  </label>
+                  <?php
+                  $helpFieldPage = 'einstellungen';
+                  $helpFieldTab = 'benachrichtigungen';
+                  $helpFieldName = 'calendar_notify_admin_email';
+                  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                  require DG_ROOT . '/views/partials/help-field.php';
+                  ?>
+                </div>
               </div>
             </section>
           <?php endif; ?>
@@ -342,6 +549,7 @@ $tokenGroups = CalendarEmailTokens::referenceGroups();
       <p class="dg-dialog__lead"><?= SettingsUiText::e('Für welche Einheit soll die Vorlage gelten?') ?></p>
     </header>
     <div class="dg-dialog__body" id="dg-tpl-owner-panel">
+      <div class="dg-form-section dg-field--wide">
       <label class="dg-field dg-field--wide">
         <span class="dg-field__label"><?= SettingsUiText::e('Terminkalender oder Abteilung') ?></span>
         <select id="dg-tpl-owner-select" class="dg-dialog__select">
@@ -353,7 +561,15 @@ $tokenGroups = CalendarEmailTokens::referenceGroups();
           <?php endforeach; ?>
         </select>
         <small class="dg-field-hint"><?= SettingsUiText::e('Der Terminkalender zählt hier als eigene Einheit — wie eine Abteilung.') ?></small>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'benachrichtigungen';
+        $helpFieldName = 'dg-tpl-owner-select';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
       <footer class="dg-dialog__footer">
         <button type="button" class="dg-button" id="dg-tpl-owner-cancel"><?= SettingsUiText::e('Abbrechen') ?></button>
         <button type="button" class="dg-button dg-button--primary" id="dg-tpl-owner-confirm"><?= SettingsUiText::e('Vorlage erstellen') ?></button>

@@ -21,44 +21,107 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
       (30 min ab 6 h, 45 min ab 9 h Arbeitszeit — Standard).') ?>
     </p>
 
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="auto_break_enabled" value="1"<?= !empty($settings['auto_break_enabled']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Automatische Pause bei Tagesberechnung anwenden') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'auto_break_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="force_break_before_clock_out" value="1"<?= !empty($settings['force_break_before_clock_out']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Zwangspause: Ausstempeln nur nach ausreichender manueller Pause') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'force_break_before_clock_out';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="auto_close_open_days" value="1"<?= !empty($settings['auto_close_open_days']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Offene Tage automatisch schließen (vergessen auszustempeln — Autostart beim ersten Request)') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'auto_close_open_days';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Schwelle 6 h (Minuten Arbeitszeit)') ?></span>
         <input type="number" name="break_threshold_6h_minutes" min="60" max="720" value="<?= (int) ($settings['break_threshold_6h_minutes'] ?? 360) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'break_threshold_6h_minutes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Pause ab 6 h (Minuten)') ?></span>
         <input type="number" name="break_after_6h_minutes" min="0" max="120" value="<?= (int) ($settings['break_after_6h_minutes'] ?? 30) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'break_after_6h_minutes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Schwelle 9 h (Minuten Arbeitszeit)') ?></span>
         <input type="number" name="break_threshold_9h_minutes" min="60" max="960" value="<?= (int) ($settings['break_threshold_9h_minutes'] ?? 540) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'break_threshold_9h_minutes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Pause ab 9 h (Minuten)') ?></span>
         <input type="number" name="break_after_9h_minutes" min="0" max="120" value="<?= (int) ($settings['break_after_9h_minutes'] ?? 45) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'break_after_9h_minutes';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
@@ -70,29 +133,66 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
       Personal + Abteilungsleiter (Fallback: Geschäftsführung, dann Admin) sowie an den betroffenen Mitarbeiter.') ?>
     </p>
 
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="overtime_reminder_enabled" value="1"<?= !empty($settings['overtime_reminder_enabled']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('ArbZG-Erinnerung aktivieren') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'overtime_reminder_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="overtime_reminder_email" value="1"<?= !empty($settings['overtime_reminder_email']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('E-Mail an Verantwortliche (Sammelliste) und an betroffene Mitarbeiter senden') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'overtime_reminder_email';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
 
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Ausgleichszeitraum (Kalendermonate)') ?></span>
         <input type="number" name="overtime_compensation_months" min="1" max="24" value="<?= (int) ($settings['overtime_compensation_months'] ?? 6) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'overtime_compensation_months';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Max. Wochendurchschnitt (Stunden, Standard 48)') ?></span>
         <input type="number" name="arbzg_max_weekly_hours" min="1" max="168" value="<?= (int) ($settings['arbzg_max_weekly_hours'] ?? 48) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'arbzg_max_weekly_hours';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Nicht auszahlbare Überstunden (Stunden)') ?></span>
         <?php
@@ -104,7 +204,15 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
         <input type="number" name="ot_payout_reserve_hours" min="0" max="9999" step="0.5"
                value="<?= View::escape($reserveHoursDisplay) ?>">
         <span class="dg-field-hint"><?= SettingsUiText::e('Zeitkontoregelung: alles oberhalb fließt als Auszahlungsvorschlag in den Lohn-Export. 0 = alles vorschlagen (z. B. Handwerk 80).') ?></span>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'ot_payout_reserve_hours';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 
@@ -115,17 +223,35 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
       Jahresanspruchs (beantragt + genehmigt) eine Erinnerungs-E-Mail. HR sieht die Statistik unter
       Zeiterfassung → Urlaub und kann manuell versenden.') ?>
     </p>
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="vacation_planning_reminder_enabled" value="1"<?= !empty($settings['vacation_planning_reminder_enabled']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Automatische Urlaubsplanungs-Erinnerung aktivieren') ?>
       </span>
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'vacation_planning_reminder_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Schwelle (Prozent des Jahresanspruchs + Übertrag)') ?></span>
       <input type="number" name="vacation_planning_reminder_threshold" min="1" max="100" step="1"
              value="<?= View::escape((string) (int) round((float) ($settings['vacation_planning_reminder_threshold'] ?? 60))) ?>">
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'vacation_planning_reminder_threshold';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </section>
 
   <section class="dg-form-section">
@@ -135,24 +261,51 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
       <strong><?= SettingsUiText::e('Urlaub') ?></strong> und <strong><?= SettingsUiText::e('Krankheit') ?></strong> <?= SettingsUiText::e('sind immer verfügbar.
       Die übrigen Typen können Sie abschalten.') ?>
     </p>
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="absence_enable_ot_comp" value="1"<?= !empty($settings['absence_enable_ot_comp']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Überstundenabbau anbieten') ?>
       </span>
-    </label>
-    <label class="dg-field dg-field--checkbox">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'absence_enable_ot_comp';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="absence_enable_unpaid_leave" value="1"<?= !empty($settings['absence_enable_unpaid_leave']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Unbezahlten Urlaub anbieten') ?>
       </span>
-    </label>
-    <label class="dg-field dg-field--checkbox">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'absence_enable_unpaid_leave';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="absence_enable_special_leave" value="1"<?= !empty($settings['absence_enable_special_leave']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Sonderurlaub anbieten') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'absence_enable_special_leave';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </section>
 
   <?php
@@ -180,7 +333,8 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
       <strong><?= SettingsUiText::e('Standard:') ?></strong> <?= SettingsUiText::e('Abteilungsleiter → sonst Personal/HR → sonst Geschäftsführung.
       Optional können Sie einen festen Freigeber für alle oder je Abteilung setzen.') ?>
     </p>
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Fester Freigeber für alle (leer = Automatik)') ?></span>
       <select name="absence_approver_contact_id">
         <option value="0"><?= SettingsUiText::e('— Automatik (Leiter → HR → Chef) —') ?></option>
@@ -190,7 +344,15 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
           </option>
         <?php endforeach; ?>
       </select>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'absence_approver_contact_id';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
     <?php if ($approverDepts !== []) : ?>
       <p class="dg-field-hint dg-mt-4">
         <?= SettingsUiText::e('Optional je Abteilung (überschreibt die Automatik und ggf. den globalen Freigeber nur für diese Abteilung):') ?>
@@ -201,7 +363,8 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
             $did = (string) $dept['id'];
             $sel = (int) ($byDept[$did] ?? 0);
           ?>
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= View::escape((string) $dept['name']) ?></span>
             <select name="absence_approver_by_department[<?= View::escape($did) ?>]">
               <option value="0"><?= SettingsUiText::e('— Automatik / global —') ?></option>
@@ -211,7 +374,15 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
                 </option>
               <?php endforeach; ?>
             </select>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'zeiterfassung';
+            $helpFieldName = 'absence_approver_by_department[]';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>
@@ -225,51 +396,123 @@ $settings = $timeTrackingSettings ?? TimeTrackingSettings::forForm();
       Keine automatische Buchung.') ?>
     </p>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Tageskostensatz Firma (€, Default)') ?></span>
         <input type="number" name="provision_daily_cost" step="0.01" min="0" max="99999"
                value="<?= View::escape(number_format((float) ($settings['provision_daily_cost'] ?? 0), 2, '.', '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_daily_cost';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Methode Kostensatz') ?></span>
         <select name="provision_cost_method">
           <option value="workdays_260"<?= ($settings['provision_cost_method'] ?? '') === 'workdays_260' ? ' selected' : '' ?>><?= SettingsUiText::e('/ 260 Arbeitstage') ?></option>
           <option value="calendar_365"<?= ($settings['provision_cost_method'] ?? '') === 'calendar_365' ? ' selected' : '' ?>><?= SettingsUiText::e('/ 365 Kalendertage') ?></option>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_cost_method';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Sozialfaktor (Default 1,00)') ?></span>
         <input type="number" name="provision_social_factor" step="0.01" min="0.5" max="3"
                value="<?= View::escape(number_format((float) ($settings['provision_social_factor'] ?? 1), 2, '.', '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_social_factor';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
-    <label class="dg-field dg-field--checkbox">
+    <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
       <span>
         <input type="checkbox" name="provision_ot_enabled" value="1"<?= !empty($settings['provision_ot_enabled']) ? ' checked' : '' ?>>
         <?= SettingsUiText::e('Überstunden-Rückstellung in Preview einbeziehen (optional)') ?>
       </span>
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = 'zeiterfassung';
+      $helpFieldName = 'provision_ot_enabled';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
     <div class="dg-form-grid">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Konto Aufwand Urlaub (SKR-Vorschlag)') ?></span>
         <input type="text" name="provision_account_vacation_expense" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_vacation_expense'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_account_vacation_expense';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Konto Rückstellung Urlaub') ?></span>
         <input type="text" name="provision_account_vacation_liability" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_vacation_liability'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_account_vacation_liability';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Konto Aufwand Überstunden') ?></span>
         <input type="text" name="provision_account_ot_expense" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_ot_expense'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_account_ot_expense';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Konto Rückstellung Überstunden') ?></span>
         <input type="text" name="provision_account_ot_liability" maxlength="20"
                value="<?= View::escape((string) ($settings['provision_account_ot_liability'] ?? '')) ?>">
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'zeiterfassung';
+        $helpFieldName = 'provision_account_ot_liability';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </div>
   </section>
 

@@ -58,21 +58,39 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
       <input type="hidden" name="lager_tab" value="einkauf">
       <input type="hidden" name="stock_purchase_save" value="1">
       <div class="dg-form-grid">
-        <label class="dg-field">
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Unterbestand') ?></span>
           <select name="shortage_policy"<?= !$dbConnected ? ' disabled' : '' ?>>
             <option value="warn"<?= ($stockPurchaseForm['shortage_policy'] ?? '') === 'warn' ? ' selected' : '' ?>><?= SettingsUiText::e('Nur warnen (Speichern erlaubt)') ?></option>
             <option value="block"<?= ($stockPurchaseForm['shortage_policy'] ?? '') === 'block' ? ' selected' : '' ?>><?= SettingsUiText::e('Strenger Hinweis (Policy blockieren)') ?></option>
           </select>
           <small class="dg-field-hint dg-mt-2"><?= SettingsUiText::e('„Blockieren“ zeigt einen stärkeren Hinweis; Belegspeichern bleibt vorerst möglich (GoBD-Nacharbeit geplant).') ?></small>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'shortage_policy';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Aktion bei Fehlmenge') ?></span>
           <select name="shortage_action"<?= !$dbConnected ? ' disabled' : '' ?>>
             <option value="purchase_list"<?= ($stockPurchaseForm['shortage_action'] ?? '') === 'purchase_list' ? ' selected' : '' ?>><?= SettingsUiText::e('Auf Einkaufsliste setzen') ?></option>
             <option value="purchase_list_and_open_url"<?= ($stockPurchaseForm['shortage_action'] ?? '') === 'purchase_list_and_open_url' ? ' selected' : '' ?>><?= SettingsUiText::e('Einkaufsliste + Shop-URL bevorzugt') ?></option>
           </select>
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'shortage_action';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
       </div>
       <div class="dg-form-actions">
         <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Speichern') ?></button>
@@ -89,57 +107,129 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
       <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
       <input type="hidden" name="lager_tab" value="einkauf">
       <div class="dg-form-grid">
+        <div class="dg-form-section">
         <label class="dg-field">
           <span><?= SettingsUiText::e('Status') ?></span>
           <input type="text" value="<?= View::escape((string) ($amazonBusinessForm['status_label'] ?? '')) ?>" readonly>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'Status';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Integration') ?></span>
           <select name="amazon_enabled"<?= !$dbConnected ? ' disabled' : '' ?>>
             <option value="0"<?= empty($amazonBusinessForm['enabled']) ? ' selected' : '' ?>><?= SettingsUiText::e('Deaktiviert') ?></option>
             <option value="1"<?= !empty($amazonBusinessForm['enabled']) ? ' selected' : '' ?>><?= SettingsUiText::e('Aktiv') ?></option>
           </select>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_enabled';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Region') ?></span>
           <select name="amazon_region"<?= !$dbConnected ? ' disabled' : '' ?>>
             <option value="EU"<?= ($amazonBusinessForm['region'] ?? '') === 'EU' ? ' selected' : '' ?>><?= SettingsUiText::e('EU (u. a. DE)') ?></option>
             <option value="NA"<?= ($amazonBusinessForm['region'] ?? '') === 'NA' ? ' selected' : '' ?>><?= SettingsUiText::e('Nordamerika') ?></option>
             <option value="FE"<?= ($amazonBusinessForm['region'] ?? '') === 'FE' ? ' selected' : '' ?>><?= SettingsUiText::e('Fernost') ?></option>
           </select>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_region';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Max. Bestellwert pro Klick (€)') ?></span>
           <input type="text" name="amazon_max_order_amount" inputmode="decimal"
             value="<?= View::escape(number_format((float) ($amazonBusinessForm['max_order_amount'] ?? 500), 2, ',', '')) ?>"
             <?= !$dbConnected ? ' disabled' : '' ?>>
           <small class="dg-field-hint"><?= SettingsUiText::e('CRM-Schutzlimit — Amazon-Safeguards zusätzlich empfohlen.') ?></small>
-        </label>
-        <label class="dg-field dg-field--wide">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_max_order_amount';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
           <span><?= SettingsUiText::e('Client-ID (LWA)') ?></span>
           <input type="text" name="amazon_client_id" autocomplete="off"
             value="<?= View::escape((string) ($amazonBusinessForm['client_id'] ?? '')) ?>"
             placeholder="<?= SettingsUiText::e('amzn1.application-oa2-client.…') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-        </label>
-        <label class="dg-field dg-field--wide">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_client_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
           <span><?= SettingsUiText::e('Client-Secret') ?></span>
           <input type="password" name="amazon_client_secret" autocomplete="new-password" value=""
             placeholder="<?= !empty($amazonBusinessForm['client_secret_set']) ? '•••••••• (gespeichert — leer lassen zum Behalten)' : '' ?>"
             <?= !$dbConnected ? ' disabled' : '' ?>>
-        </label>
-        <label class="dg-field dg-field--wide">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_client_secret';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
           <span><?= SettingsUiText::e('Refresh-Token') ?></span>
           <input type="password" name="amazon_refresh_token" autocomplete="new-password" value=""
             placeholder="<?= !empty($amazonBusinessForm['refresh_token_set']) ? '•••••••• (gespeichert — leer lassen zum Behalten)' : '' ?>"
             <?= !$dbConnected ? ' disabled' : '' ?>>
-        </label>
-        <label class="dg-field dg-field--wide">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_refresh_token';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
           <span><?= SettingsUiText::e('Amazon-Nutzer-E-Mail (x-amz-user-email)') ?></span>
           <input type="email" name="amazon_user_email"
             value="<?= View::escape((string) ($amazonBusinessForm['user_email'] ?? '')) ?>"
             placeholder="<?= SettingsUiText::e('einkauf@firma.de') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
           <small class="dg-field-hint"><?= SettingsUiText::e('E-Mail des Amazon-Business-Nutzers, der bestellen darf (Gruppe mit Ordering API).') ?></small>
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'amazon_user_email';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
       </div>
       <div class="dg-form-actions">
         <button type="submit" name="amazon_business_save" value="1" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= SettingsUiText::e('Amazon speichern') ?></button>
@@ -161,33 +251,96 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
             <input type="hidden" name="id" value="<?= (int) $editLocation['id'] ?>">
           <?php endif; ?>
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Ortkode *') ?></span>
               <input name="code" required maxlength="32" value="<?= View::escape((string) ($editLocation['code'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. WH1') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'code';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Bezeichnung') ?></span>
               <input name="name" maxlength="255" value="<?= View::escape((string) ($editLocation['name'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. Hauptlager') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--wide">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'name';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
               <span><?= SettingsUiText::e('Adresse') ?></span>
               <textarea name="address" rows="2" placeholder="<?= SettingsUiText::e('Straße, PLZ Ort') ?>"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($editLocation['address'] ?? '')) ?></textarea>
-            </label>
-            <label class="dg-field dg-field--wide">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'address';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
               <span><?= SettingsUiText::e('Funktion / Nutzung') ?></span>
               <input name="function_text" maxlength="500" value="<?= View::escape((string) ($editLocation['function_text'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. Baustofflager, Kühlhalle') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--wide">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'function_text';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
               <span><?= SettingsUiText::e('Besonderheiten') ?></span>
               <textarea name="notes" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($editLocation['notes'] ?? '')) ?></textarea>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'notes';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Sortierung') ?></span>
               <input type="number" name="sort_order" value="<?= (int) ($editLocation['sort_order'] ?? 0) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--checkbox">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'sort_order';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
               <span><input type="checkbox" name="is_active" value="1"<?= !$editLocation || !empty($editLocation['is_active']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>> <?= SettingsUiText::e('Aktiv') ?></span>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'is_active';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= $editLocation ? 'Speichern' : 'Anlegen' ?></button>
@@ -254,6 +407,7 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
       <input type="hidden" name="page" value="einstellungen">
       <input type="hidden" name="tab" value="lager-struktur">
       <input type="hidden" name="lager_tab" value="hallen">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Filter Lagerort') ?></span>
         <select name="location_id" onchange="this.form.submit()">
@@ -262,7 +416,15 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
             <option value="<?= (int) $opt['id'] ?>"<?= $filterLocationId === (int) $opt['id'] ? ' selected' : '' ?>><?= View::escape($opt['label']) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lager-struktur';
+        $helpFieldName = 'location_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </form>
 
     <details class="dg-notify-section"<?= $editHall ? ' open' : '' ?>>
@@ -279,7 +441,8 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
             <input type="hidden" name="id" value="<?= (int) $editHall['id'] ?>">
           <?php endif; ?>
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Lagerort *') ?></span>
               <select name="location_id" required<?= !$dbConnected ? ' disabled' : '' ?>>
                 <option value=""><?= SettingsUiText::e('— wählen —') ?></option>
@@ -287,26 +450,79 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
                   <option value="<?= (int) $opt['id'] ?>"<?= (int) ($editHall['location_id'] ?? $filterLocationId) === (int) $opt['id'] ? ' selected' : '' ?>><?= View::escape($opt['label']) ?></option>
                 <?php endforeach; ?>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'location_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Hallenkode *') ?></span>
               <input name="code" required maxlength="32" value="<?= View::escape((string) ($editHall['code'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. H02') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--wide">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'code';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
               <span><?= SettingsUiText::e('Nutzung') ?></span>
               <input name="usage_text" maxlength="255" value="<?= View::escape((string) ($editHall['usage_text'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. Trockenlager, Katzenfutter, Tiernahrung') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--wide">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'usage_text';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
               <span><?= SettingsUiText::e('Besonderheiten') ?></span>
               <textarea name="notes" rows="2"<?= !$dbConnected ? ' disabled' : '' ?>><?= View::escape((string) ($editHall['notes'] ?? '')) ?></textarea>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'notes';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Sortierung') ?></span>
               <input type="number" name="sort_order" value="<?= (int) ($editHall['sort_order'] ?? 0) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--checkbox">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'sort_order';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
               <span><input type="checkbox" name="is_active" value="1"<?= !$editHall || !empty($editHall['is_active']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>> <?= SettingsUiText::e('Aktiv') ?></span>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'is_active';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= $editHall ? 'Speichern' : 'Anlegen' ?></button>
@@ -373,6 +589,7 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
       <input type="hidden" name="page" value="einstellungen">
       <input type="hidden" name="tab" value="lager-struktur">
       <input type="hidden" name="lager_tab" value="regale">
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Lagerort') ?></span>
         <select name="location_id" id="dg_lager_filter_location" onchange="this.form.submit()">
@@ -381,7 +598,16 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
             <option value="<?= (int) $opt['id'] ?>"<?= $filterLocationId === (int) $opt['id'] ? ' selected' : '' ?>><?= View::escape($opt['label']) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lager-struktur';
+        $helpFieldName = 'location_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
       <label class="dg-field">
         <span><?= SettingsUiText::e('Halle') ?></span>
         <select name="hall_id" onchange="this.form.submit()">
@@ -391,7 +617,15 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
             <option value="<?= (int) $hall['id'] ?>"<?= $filterHallId === (int) $hall['id'] ? ' selected' : '' ?>><?= View::escape((string) ($hall['location_code'] ?? '') . ' / ' . (string) $hall['code']) ?></option>
           <?php endforeach; ?>
         </select>
-      </label>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'lager-struktur';
+        $helpFieldName = 'hall_id';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
     </form>
 
     <details class="dg-notify-section"<?= $editShelf ? ' open' : '' ?>>
@@ -408,7 +642,8 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
             <input type="hidden" name="id" value="<?= (int) $editShelf['id'] ?>">
           <?php endif; ?>
           <div class="dg-form-grid">
-            <label class="dg-field">
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Lagerort *') ?></span>
               <select name="location_id" id="dg_shelf_location" required<?= !$dbConnected ? ' disabled' : '' ?>>
                 <option value=""><?= SettingsUiText::e('— wählen —') ?></option>
@@ -416,8 +651,17 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
                   <option value="<?= (int) $opt['id'] ?>"<?= (int) ($editShelf['location_id'] ?? $filterLocationId) === (int) $opt['id'] ? ' selected' : '' ?>><?= View::escape($opt['label']) ?></option>
                 <?php endforeach; ?>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'location_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Halle *') ?></span>
               <select name="hall_id" id="dg_shelf_hall" required<?= !$dbConnected ? ' disabled' : '' ?>>
                 <option value=""><?= SettingsUiText::e('— wählen —') ?></option>
@@ -425,34 +669,96 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
                   <option value="<?= (int) $hall['id'] ?>" data-location-id="<?= (int) $hall['location_id'] ?>"<?= (int) ($editShelf['hall_id'] ?? $filterHallId) === (int) $hall['id'] ? ' selected' : '' ?>><?= View::escape((string) ($hall['location_code'] ?? '') . ' / ' . (string) $hall['code']) ?></option>
                 <?php endforeach; ?>
               </select>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'hall_id';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Regalkode *') ?></span>
               <input name="code" required maxlength="32" value="<?= View::escape((string) ($editShelf['code'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. R03 oder PAL-A') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'code';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Stellplätze Paletten') ?></span>
               <input type="number" name="slots_pallets" min="0" value="<?= (int) ($editShelf['slots_pallets'] ?? 0) ?>" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
               <small class="dg-field-hint"><?= SettingsUiText::e('Freie Palettenplätze als Regal — Codes PAL01, PAL02 …') ?></small>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'slots_pallets';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Stellplätze Kartons') ?></span>
               <input type="number" name="slots_cartons" min="0" value="<?= (int) ($editShelf['slots_cartons'] ?? 0) ?>" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
               <small class="dg-field-hint"><?= SettingsUiText::e('Codes KRT01, KRT02 …') ?></small>
-            </label>
-            <label class="dg-field">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'slots_cartons';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Stellplätze Einheiten') ?></span>
               <input type="number" name="slots_units" min="0" value="<?= (int) ($editShelf['slots_units'] ?? 0) ?>" placeholder="0"<?= !$dbConnected ? ' disabled' : '' ?>>
               <small class="dg-field-hint"><?= SettingsUiText::e('Codes EIN01, EIN02 …') ?></small>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'slots_units';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
             <p class="dg-field dg-field--wide dg-field-hint"><?= SettingsUiText::e('Mindestens eine Art mit Anzahl > 0. Ein Regal kann Paletten-, Karton- und Einheitsplätze gleichzeitig haben.') ?></p>
-            <label class="dg-field">
+            <div class="dg-form-section">
+      <label class="dg-field">
               <span><?= SettingsUiText::e('Sortierung') ?></span>
               <input type="number" name="sort_order" value="<?= (int) ($editShelf['sort_order'] ?? 0) ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
-            </label>
-            <label class="dg-field dg-field--checkbox">
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'sort_order';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
               <span><input type="checkbox" name="is_active" value="1"<?= !$editShelf || !empty($editShelf['is_active']) ? ' checked' : '' ?><?= !$dbConnected ? ' disabled' : '' ?>> <?= SettingsUiText::e('Aktiv') ?></span>
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'lager-struktur';
+              $helpFieldName = 'is_active';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
           </div>
           <div class="dg-form-actions">
             <button type="submit" class="dg-button dg-button--primary"<?= !$dbConnected ? ' disabled' : '' ?>><?= $editShelf ? 'Speichern' : 'Anlegen' ?></button>
@@ -507,9 +813,23 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
                           <option value="flexible"<?= ($place['place_mode'] ?? '') === 'flexible' ? ' selected' : '' ?>>flexibel</option>
                           <option value="fixed"<?= ($place['place_mode'] ?? '') === 'fixed' ? ' selected' : '' ?>>fest</option>
                         </select>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'lager-struktur';
+  $helpFieldName = 'places[][place_mode]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
                       </td>
                       <td>
                         <input type="number" name="places[<?= (int) $pi ?>][fixed_article_id]" min="0" value="<?= (int) ($place['fixed_article_id'] ?? 0) ?>" placeholder="<?= SettingsUiText::e('Artikel-ID') ?>"<?= !$dbConnected ? ' disabled' : '' ?>>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'lager-struktur';
+  $helpFieldName = 'places[][fixed_article_id]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
                       </td>
                       <td><?= !empty($place['is_occupied']) ? 'ja' : 'nein' ?></td>
                     </tr>
@@ -595,23 +915,42 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
         <input type="hidden" name="page" value="einstellungen">
         <input type="hidden" name="tab" value="lager-struktur">
         <input type="hidden" name="download" value="labels">
-        <label class="dg-field">
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Ebene *') ?></span>
           <select name="label_level" id="dg_label_level">
             <?php foreach (StockLabelService::levelOptions() as $levelKey => $levelLabel) : ?>
               <option value="<?= View::escape($levelKey) ?>"<?= $labelLevel === $levelKey ? ' selected' : '' ?>><?= View::escape($levelLabel) ?></option>
             <?php endforeach; ?>
           </select>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'label_level';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Etikettenformat *') ?></span>
           <select name="label_format">
             <?php foreach (StockLabelService::formatPresets() as $formatKey => $format) : ?>
               <option value="<?= View::escape($formatKey) ?>"<?= $labelFormat === $formatKey ? ' selected' : '' ?>><?= View::escape((string) ($format['label'] ?? $formatKey)) ?></option>
             <?php endforeach; ?>
           </select>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'label_format';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Lagerort') ?></span>
           <select name="location_id" id="dg_label_location">
             <option value="0"><?= SettingsUiText::e('— alle —') ?></option>
@@ -619,8 +958,17 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
               <option value="<?= (int) $opt['id'] ?>"<?= $labelLocationId === (int) $opt['id'] ? ' selected' : '' ?>><?= View::escape($opt['label']) ?></option>
             <?php endforeach; ?>
           </select>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'location_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Halle') ?></span>
           <select name="hall_id" id="dg_label_hall">
             <option value="0"><?= SettingsUiText::e('— alle —') ?></option>
@@ -629,8 +977,17 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
               <option value="<?= (int) $hall['id'] ?>" data-location-id="<?= (int) ($hall['location_id'] ?? 0) ?>"<?= $labelHallId === (int) $hall['id'] ? ' selected' : '' ?>><?= View::escape((string) ($hall['location_code'] ?? '') . ' / ' . (string) $hall['code']) ?></option>
             <?php endforeach; ?>
           </select>
-        </label>
-        <label class="dg-field">
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'hall_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
+        <div class="dg-form-section">
+      <label class="dg-field">
           <span><?= SettingsUiText::e('Regal') ?></span>
           <select name="shelf_id" id="dg_label_shelf">
             <option value="0"><?= SettingsUiText::e('— alle —') ?></option>
@@ -642,7 +999,15 @@ $tabBase = SettingsRegistry::tabUrl('lager-struktur');
               <option value="<?= (int) $shelf['id'] ?>" data-hall-id="<?= (int) ($shelf['hall_id'] ?? 0) ?>" data-location-id="<?= (int) ($shelf['location_id'] ?? 0) ?>"<?= $labelShelfId === (int) $shelf['id'] ? ' selected' : '' ?>><?= View::escape((string) ($shelf['position_prefix'] ?? $shelf['code'])) ?></option>
             <?php endforeach; ?>
           </select>
-        </label>
+          </label>
+          <?php
+          $helpFieldPage = 'einstellungen';
+          $helpFieldTab = 'lager-struktur';
+          $helpFieldName = 'shelf_id';
+          $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+          require DG_ROOT . '/views/partials/help-field.php';
+          ?>
+        </div>
         <div class="dg-field dg-field--actions dg-field--wide">
           <button type="submit" class="dg-button dg-button--primary"><?= SettingsUiText::e('Vorschau / Drucken') ?></button>
         </div>

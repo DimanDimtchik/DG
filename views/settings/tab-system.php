@@ -14,30 +14,84 @@
   <?php endif; ?>
 
   <div class="dg-form-grid">
-    <label class="dg-field">
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Host') ?></span>
       <input type="text" name="host" value="<?= View::escape((string) $dbConfig['host']) ?>" required>
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'host';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Port') ?></span>
       <input type="number" name="port" value="<?= (int) $dbConfig['port'] ?>" min="1" max="65535">
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'port';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Datenbank') ?></span>
       <input type="text" name="database" value="<?= View::escape((string) $dbConfig['database']) ?>" required>
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'database';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Benutzer') ?></span>
       <input type="text" name="username" value="<?= View::escape((string) $dbConfig['username']) ?>" required>
-    </label>
-    <label class="dg-field dg-field--wide">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'username';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
       <span><?= SettingsUiText::e('Passwort') ?></span>
       <input type="password" name="password" value="" autocomplete="new-password" placeholder="<?= $dbConfig['password'] !== '' ? '•••••••• (gespeichert)' : '' ?>">
-    </label>
-    <label class="dg-field">
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'password';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
+    <div class="dg-form-section">
+      <label class="dg-field">
       <span><?= SettingsUiText::e('Zeichensatz') ?></span>
       <input type="text" name="charset" value="<?= View::escape((string) $dbConfig['charset']) ?>">
-    </label>
+      </label>
+      <?php
+      $helpFieldPage = 'einstellungen';
+      $helpFieldTab = '';
+      $helpFieldName = 'charset';
+      $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+      require DG_ROOT . '/views/partials/help-field.php';
+      ?>
+    </div>
   </div>
 
   <div class="dg-form-actions">

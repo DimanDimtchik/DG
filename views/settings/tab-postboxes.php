@@ -51,7 +51,8 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
       <form class="dg-form" method="post" action="<?= View::escape(SettingsRegistry::tabUrl('postfaecher')) ?>">
         <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
         <div class="dg-form-grid">
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
             <span><?= SettingsUiText::e('Nachrichten pro Seite') ?></span>
             <input
               type="number"
@@ -63,7 +64,15 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
               required
             >
             <span class="dg-field-hint">Standard <?= (int) PostUiSettings::DEFAULT_PER_PAGE ?> · erlaubt <?= (int) PostUiSettings::MIN_PER_PAGE ?>–<?= (int) PostUiSettings::MAX_PER_PAGE ?></span>
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'messages_per_page';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
         </div>
         <div class="dg-form-actions">
           <button type="submit" name="post_ui_save" value="1" class="dg-button dg-button--primary"><?= SettingsUiText::e('Darstellung speichern') ?></button>
@@ -123,31 +132,59 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
         <div class="dg-form-grid">
 
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
 
             <span><?= SettingsUiText::e('Bezeichnung') ?></span>
 
             <input name="mailbox_name" value="<?= View::escape((string) ($editBox['name'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('z. B. Google / Legacy Info') ?>">
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'mailbox_name';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
 
             <span><?= SettingsUiText::e('E-Mail-Adresse *') ?></span>
 
             <input type="email" name="mailbox_email" required value="<?= View::escape((string) ($editBox['email_address'] ?? '')) ?>"<?= $editBox ? ' readonly' : '' ?>>
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'mailbox_email';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
 
             <span><?= SettingsUiText::e('Absendername (optional)') ?></span>
 
             <input name="from_name" value="<?= View::escape((string) ($editBox['from_name'] ?? '')) ?>" placeholder="<?= SettingsUiText::e('Anzeige beim Versand') ?>">
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'from_name';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
 
             <span><?= SettingsUiText::e('Mail-Anbieter') ?></span>
 
@@ -175,15 +212,32 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
             <small class="dg-field-hint" id="dg-provider-preset-note"<?= $presetNote === '' ? ' hidden' : '' ?>><?= View::escape($presetNote) ?></small>
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'provider_preset';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
           <?php if (!$editBox && $kasConfigured) : ?>
 
-            <label class="dg-field dg-field--checkbox dg-field--wide">
+            <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--checkbox dg-field--wide">
 
               <span><input type="checkbox" name="provision_kas" value="1"> <?= SettingsUiText::e('Stattdessen bei Kasserver per KAS-API anlegen') ?></span>
 
-            </label>
+              </label>
+              <?php
+              $helpFieldPage = 'einstellungen';
+              $helpFieldTab = 'postfaecher';
+              $helpFieldName = 'provision_kas';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
 
           <?php endif; ?>
 
@@ -195,11 +249,30 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
         <div class="dg-form-grid">
 
-          <label class="dg-field"><span><?= SettingsUiText::e('Host') ?></span><input name="imap_host" value="<?= View::escape((string) ($editBox['imap_host'] ?? $presetHints['imap_host'])) ?>" placeholder="<?= View::escape($presetHints['imap_host']) ?>"></label>
+          <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Host') ?></span><input name="imap_host" value="<?= View::escape((string) ($editBox['imap_host'] ?? $presetHints['imap_host'])) ?>" placeholder="<?= View::escape($presetHints['imap_host']) ?>"></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'imap_host';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
-          <label class="dg-field"><span><?= SettingsUiText::e('Port') ?></span><input type="number" name="imap_port" value="<?= (int) ($editBox['imap_port'] ?? $presetHints['imap_port']) ?>"></label>
+          <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Port') ?></span><input type="number" name="imap_port" value="<?= (int) ($editBox['imap_port'] ?? $presetHints['imap_port']) ?>"></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'imap_port';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
 
             <span><?= SettingsUiText::e('Verschlüsselung') ?></span>
 
@@ -213,17 +286,43 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
             </select>
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'imap_encryption';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
-          <label class="dg-field"><span><?= SettingsUiText::e('Benutzer') ?></span><input name="imap_username" value="<?= View::escape((string) ($editBox['imap_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['imap_username_hint']) ?>"></label>
+          <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Benutzer') ?></span><input name="imap_username" value="<?= View::escape((string) ($editBox['imap_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['imap_username_hint']) ?>"></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'imap_username';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
 
             <span><?= SettingsUiText::e('Passwort') ?></span>
 
             <input type="password" name="imap_password" value="" placeholder="<?= ($editBox && ($editBox['imap_password'] ?? '') !== '') ? 'Leer = gespeichertes Passwort' : 'App-Passwort / Postfach-Passwort' ?>">
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'imap_password';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
         </div>
 
@@ -233,11 +332,30 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
         <div class="dg-form-grid">
 
-          <label class="dg-field"><span><?= SettingsUiText::e('Host') ?></span><input name="smtp_host" value="<?= View::escape((string) ($editBox['smtp_host'] ?? $presetHints['smtp_host'])) ?>"></label>
+          <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Host') ?></span><input name="smtp_host" value="<?= View::escape((string) ($editBox['smtp_host'] ?? $presetHints['smtp_host'])) ?>"></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'smtp_host';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
-          <label class="dg-field"><span><?= SettingsUiText::e('Port') ?></span><input type="number" name="smtp_port" value="<?= (int) ($editBox['smtp_port'] ?? $presetHints['smtp_port']) ?>"></label>
+          <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Port') ?></span><input type="number" name="smtp_port" value="<?= (int) ($editBox['smtp_port'] ?? $presetHints['smtp_port']) ?>"></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'smtp_port';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
-          <label class="dg-field">
+          <div class="dg-form-section">
+      <label class="dg-field">
 
             <span><?= SettingsUiText::e('Verschlüsselung') ?></span>
 
@@ -251,17 +369,43 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
 
             </select>
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'smtp_encryption';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
-          <label class="dg-field"><span><?= SettingsUiText::e('Benutzer') ?></span><input name="smtp_username" value="<?= View::escape((string) ($editBox['smtp_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['smtp_username_hint']) ?>"></label>
+          <div class="dg-form-section">
+      <label class="dg-field"><span><?= SettingsUiText::e('Benutzer') ?></span><input name="smtp_username" value="<?= View::escape((string) ($editBox['smtp_username'] ?? '')) ?>" placeholder="<?= View::escape($presetHints['smtp_username_hint']) ?>"></label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'smtp_username';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
+</div>
 
-          <label class="dg-field dg-field--wide">
+          <div class="dg-form-section dg-field--wide">
+      <label class="dg-field dg-field--wide">
 
             <span><?= SettingsUiText::e('Passwort') ?></span>
 
             <input type="password" name="smtp_password" value="" placeholder="<?= ($editBox && ($editBox['smtp_password'] ?? '') !== '') ? 'Leer = gespeichertes Passwort' : '' ?>">
 
-          </label>
+            </label>
+            <?php
+            $helpFieldPage = 'einstellungen';
+            $helpFieldTab = 'postfaecher';
+            $helpFieldName = 'smtp_password';
+            $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+            require DG_ROOT . '/views/partials/help-field.php';
+            ?>
+          </div>
 
         </div>
 
@@ -328,6 +472,13 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
                             <?= SettingsUiText::e('Lesen') ?>
 
                           </label>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'mailbox_member_read[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
 
                         </td>
 
@@ -346,6 +497,13 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
                       </tr>
 
                     <?php endforeach; ?>
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'mailbox_member_send[]';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
 
                   </tbody>
 
@@ -508,6 +666,13 @@ $postUiConfig = $postUiConfig ?? PostUiSettings::config();
                   <td>
 
                     <input type="text" class="dg-input-copy" readonly value="<?= View::escape(MailboxRepository::inboundWebhookUrl($box)) ?>" onclick="this.select()">
+<?php
+  $helpFieldPage = 'einstellungen';
+  $helpFieldTab = 'postfaecher';
+  $helpFieldName = 'dg-input-copy';
+  $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+  require DG_ROOT . '/views/partials/help-field.php';
+?>
 
                   </td>
 
