@@ -1,0 +1,23 @@
+{
+    "id": "kontakte-ust-id",
+    "label": "USt-IdNr.",
+    "bereich": "Kontakte",
+    "feld": "Eingabe",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Beim Speichern werden nur Leerzeichen am Anfang und am Ende entfernt. Das Programm prüft weder den Aufbau noch die Prüfziffer der Umsatzsteueridentifikationsnummer. Das Feld darf leer bleiben.",
+    "zweck": "Hier steht die Umsatzsteueridentifikationsnummer dieses Kontakts, also des Kunden, Lieferanten oder der anderen Firma. Die Nummer kennzeichnet den Kontakt für den innergemeinschaftlichen Handel und für die Rechnung. Sie ist nicht die Steuernummer und nicht die Umsatzsteueridentifikationsnummer der eigenen Firma. Eingetragen wird sie in der Kontaktmaske, im Abschnitt Kunde / Lieferant, im Feld USt-IdNr. Leerzeichen am Rand fallen beim Speichern weg. Ob die Nummer zum Kontakt passt, prüft das Programm nicht. Deshalb die Nummer vom Bescheid oder von der Rechnung des Kontakts übernehmen und vor dem Speichern vergleichen.",
+    "abhaengigkeiten": [
+        "Kontaktakte",
+        "Belegdruck, Empfänger",
+        "E-Rechnung, Empfänger",
+        "Kontaktvorschlag am Beleg",
+        "Kontaktimport und Duplikatprüfung",
+        "Kontaktexport",
+        "Steuerkanzlei",
+        "Entwurf der Sozialversicherungsanmeldung"
+    ],
+    "pflegeort_text": "Kontaktmaske",
+    "pflegeort_href": "/app?page=kontakte",
+    "videos": []
+}

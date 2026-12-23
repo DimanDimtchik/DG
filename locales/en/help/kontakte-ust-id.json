@@ -1,0 +1,23 @@
+{
+    "id": "kontakte-ust-id",
+    "label": "VAT ID",
+    "bereich": "Contacts",
+    "feld": "Input",
+    "typ": "Text",
+    "muster": "",
+    "validierung": "Saving only removes spaces at the start and at the end. The program checks neither the structure nor the check digit of the VAT ID. The field may stay empty.",
+    "zweck": "This is the VAT ID of this contact, that is the customer, the supplier or the other company. The number identifies the contact for intra-Community trade and for the invoice. It is not the tax number and not the VAT ID of your own company. You enter it on the contact form, in the section Customer / supplier, in the field VAT ID. Spaces at the edges are removed when saving. The program does not check whether the number belongs to the contact. Copy the number from the notice or from the contact's invoice and compare it before saving.",
+    "abhaengigkeiten": [
+        "Contact record",
+        "Document print, recipient",
+        "E-invoice, recipient",
+        "Contact suggestion on a document",
+        "Contact import and duplicate check",
+        "Contact export",
+        "Tax office settings",
+        "Draft of the social security registration"
+    ],
+    "pflegeort_text": "Contact form",
+    "pflegeort_href": "/app?page=kontakte",
+    "videos": []
+}

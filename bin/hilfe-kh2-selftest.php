@@ -73,16 +73,14 @@ ok(str_contains($view, "UiLocale::text('crm.help.empty'"), 'Leerer Katalog hat e
 ok(str_contains($view, 'Noch keine Einträge da.'), 'Leerer Katalog sagt, dass noch keine Einträge da sind');
 ok(str_contains($view, 'eintrag='), 'Liste öffnet die Detailansicht');
 ok(!preg_match('/\bKH[0-9]/', $view), 'Hilfeseite zeigt keinen Plan-Code');
-ok(!str_contains($catalogSource, 'kontakte-ust-id'), 'Katalog legt in diesem Schritt keine Feldeinträge an');
-ok(!is_dir(DG_ROOT . '/locales/de/help') || (glob(DG_ROOT . '/locales/de/help/*.json') ?: []) === [], 'Deutscher Hilfeordner hat noch keine Feldeinträge');
-ok(!is_dir(DG_ROOT . '/locales/en/help') || (glob(DG_ROOT . '/locales/en/help/*.json') ?: []) === [], 'Englischer Hilfeordner hat noch keine Feldeinträge');
+ok(!str_contains($catalogSource, 'kontakte-ust-id'), 'Katalog legt die Feldeinträge nicht im Programmcode an');
 
 UiLocale::reset();
 UiLocale::use('de');
 HelpCatalog::setRoot(null);
-$liveEmpty = HelpCatalog::all();
-ok($liveEmpty === [], 'Ohne Feldeinträge ist der Katalog leer');
-ok(HelpCatalog::search('') === [], 'Leere Suche zeigt die leere Liste');
+$liveEntries = HelpCatalog::all();
+ok(is_array($liveEntries), 'Live-Katalog liefert eine Liste');
+ok(HelpCatalog::search('') === $liveEntries, 'Leere Suche zeigt die ganze Live-Liste');
 
 $tmp = sys_get_temp_dir() . '/dg-hilfe-kh2-' . bin2hex(random_bytes(4));
 hilfeKh2Write($tmp . '/de/help/kontakt-name.json', [

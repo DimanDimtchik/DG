@@ -76,9 +76,7 @@ ok(str_contains($detailView, "UiLocale::text('crm.help.care_place'"), 'Pflegeort
 ok(str_contains($detailView, "UiLocale::text('crm.help.videos'"), 'Videos stehen in der Detailansicht');
 ok(str_contains($detailView, 'Keines geprüft.'), 'Fehlendes Muster sagt, dass keines geprüft wird');
 ok(!preg_match('/\bKH[0-9]/', $listView . $detailView), 'Hilfeseiten zeigen keinen Plan-Code');
-ok(!str_contains($catalogSource, 'kontakte-ust-id'), 'Katalog legt in diesem Schritt keine Feldeinträge an');
-ok(!is_dir(DG_ROOT . '/locales/de/help') || (glob(DG_ROOT . '/locales/de/help/*.json') ?: []) === [], 'Deutscher Hilfeordner hat noch keine Feldeinträge');
-ok(!is_dir(DG_ROOT . '/locales/en/help') || (glob(DG_ROOT . '/locales/en/help/*.json') ?: []) === [], 'Englischer Hilfeordner hat noch keine Feldeinträge');
+ok(!str_contains($catalogSource, 'kontakte-ust-id'), 'Katalog legt die Feldeinträge nicht im Programmcode an');
 
 $de = json_decode((string) file_get_contents(DG_ROOT . '/locales/de/frame.json'), true);
 $en = json_decode((string) file_get_contents(DG_ROOT . '/locales/en/frame.json'), true);
