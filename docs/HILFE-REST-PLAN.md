@@ -7,7 +7,7 @@
 > Videos bleiben die Akademie-Clips nach [`akademie/VIDEO-REGELN.md`](akademie/VIDEO-REGELN.md).
 > **Nicht** diese Serie: Vorankündigung nach dem Login · phpDocumentor · neue Suche mit eigenem Dienst · ComfyUI · Hilfe für Kundenkonten.
 
-Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken · **KH5 ✅** Akademie-Links · **KH6 ✅** Browser auf Dev · **KG1 ✅** Regeln · **KG2 ✅** Branch `dev` · **KG3 ✅** Upload getrennt. Als Nächstes **KG4**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
+Stand: **2026-12-23** — **KH0 ✅** Plan · **KH1 ✅** Menü · **KH2 ✅** Katalog, Liste, Suche · **KH3 ✅** Detailansicht · **KH4 ✅** alle Felder der CRM-Masken · **KH5 ✅** Akademie-Links · **KH6 ✅** Browser auf Dev · **KG1 ✅** Regeln · **KG2 ✅** Branch `dev` · **KG3 ✅** Upload getrennt · **KG4 ✅** Dev-Instanz liest den Dev-Baum. Als Nächstes **KG5**. Git-Umbau steht in diesem Plan, Welle danach. Letzte Migration auf diesem Stand: `196_team_asset_location.sql`. Die Hilfe-Seiten brauchen keine Migration.
 
 ---
 
@@ -142,7 +142,7 @@ kurzer Branch  →  dev  →  master
 | KG1 | Regeln: `master`, `dev`, kurzer Branch von `dev`, Rückführung nach dem Live-Gang | `AGENTS.md`, `docs/TODOS.md`, `docs/HILFE-REST-PLAN.md` | Regeln nennen den neuen Ablauf. Noch kein Server-Schnitt. | [x] |
 | KG2 | Branch `dev` von `master` anlegen und nach `origin` schieben | kein Produktcode | `origin/dev` zeigt auf denselben Stand wie `master` beim Anlegen | [x] |
 | KG3 | Upload trennen: `shared/` bleibt `master`, Dev-Baum wird `dev` | `bin/*-shared-core.sh`, `bin/*-shared-core.bat`, `docs/CLOUD-AGENT-ACCESS.md` | Skript schreibt `master` nur nach `shared/`. Dev-Upload schreibt nur nach `/var/www/dg-crm/dev/`. | [x] |
-| KG4 | Dev-Instanz liest den Dev-Baum. Live-Instanzen lesen weiter `shared/` | Server: nginx, `DG_SHARED_ROOT`, Cron von `ganz-om.de`. Ops-Notiz in `docs/CLOUD-AGENT-ACCESS.md` | `ganz-om.de` liefert den `dev`-Stand. Eine Live-Instanz liefert weiter `master`. | [ ] |
+| KG4 | Dev-Instanz liest den Dev-Baum. Live-Instanzen lesen weiter `shared/` | Server: nginx, `DG_SHARED_ROOT`, Cron von `ganz-om.de`. Ops-Notiz in `docs/CLOUD-AGENT-ACCESS.md` | `ganz-om.de` liefert den `dev`-Stand. Eine Live-Instanz liefert weiter `master`. | [x] |
 | KG5 | Closeout: `dev` nach `master`, danach `master` zurück nach `dev`. Plan und `TODOS.md` abhaken | `docs/HILFE-REST-PLAN.md`, `docs/TODOS.md` | Beide Branches stehen. Plan nennt den Umbau erledigt. | [ ] |
 
 **Chat-Prompt Git:** `Nur Mini-ID KG1 laut docs/HILFE-REST-PLAN.md. Keine anderen Dateien außer den genannten.`
@@ -154,6 +154,8 @@ KG1 ändert die Arbeitsregeln. KG2 legt nur den Branch an. KG3 ändert die Uploa
 **KG2 2026-12-23:** `origin/dev` zeigt auf denselben Stand wie `master` beim Anlegen (`b96338ea`, Merge von KG1). Kein Produktcode.
 
 **KG3 2026-12-23:** `bin/*-shared-core.sh` schreibt `master` nur nach `/var/www/dg-crm/shared/`. `--dev` schreibt `dev` nur nach `/var/www/dg-crm/dev/`. Anderer Branch oder schmutziger Arbeitsbaum wird abgelehnt. Bis **KG4** liest `ganz-om.de` weiter `shared/`.
+
+**KG4 2026-12-23:** `ganz-om.de` liest `/var/www/dg-crm/dev/`. nginx, `DG_SHARED_ROOT` und der Instanz-Stub zeigen auf den Dev-Baum. Für diese Instanz gibt es keinen eigenen System-Cron. `dg.ganz-om.de` und `ganz-soft.de` lesen weiter `/var/www/dg-crm/shared/`. Vor dem Schnitt lag `origin/dev` noch auf dem KG1-Stand; der Branch wurde auf den damaligen `master` (`c7e10a30`) vorgespult, damit Dev nach dem Schnitt denselben Produktstand behält.
 
 Eine Migration darf zuerst nur die Dev-Datenbank ändern. Gleicher Produktcode bleibt die Regel. Der Unterschied ist der Git-Stand, kein Sondercode pro Domain.
 

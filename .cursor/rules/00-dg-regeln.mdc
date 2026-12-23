@@ -10,7 +10,7 @@ alwaysApply: true
 
 ## Kurzfassung (verbindlich)
 
-1. **Dev** `ganz-om.de` (GEX Shared Core) · **Live-Code** `/var/www/dg-crm/shared/` per `bin/*-shared-core.sh` · All-Inkl-`sync-crm-from-master.sh` nur Notfall/Orphan · weitere Hosts nur in Ops-Docs (keine Kundenfirma als Produkt-Default)
+1. **Dev** `ganz-om.de` liest `/var/www/dg-crm/dev/` · **Live-Code** `/var/www/dg-crm/shared/` · Upload `master` nach `shared/`, `dev` per `--dev` nach `dev/` · All-Inkl-`sync-crm-from-master.sh` nur Notfall/Orphan · weitere Hosts nur in Ops-Docs (keine Kundenfirma als Produkt-Default)
 2. **Gleicher Code** überall · **eigene DB** + eigene Instanz-Dateien · **kein Sondercode** pro Domain · **nie** fremde Instanz-DB
 3. **Kein Tenant im Kern:** keine Kunden-/Instanz-Firmen und keine Personen aus Kundenakten in `src/`/`views/`/UI/Feature-Plänen; Daten nur aus Instanz-Settings/DB
 4. **Wartungsmodus:** ein `WebsiteMaintenanceRenderer` · Kontakt aus CRM (Wartung → Firma) · sonst „Öffentliche Kontaktdaten noch nicht gesetzt.“
