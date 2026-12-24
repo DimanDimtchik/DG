@@ -6,7 +6,7 @@
 > Hilfe: [`HILFE-REST-PLAN.md`](HILFE-REST-PLAN.md) · Feldhilfe [`VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md`](VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md).
 > **Nicht** diese Serie: eigenes CAD-Produkt · SaaS-Abo · TypeScript-Build · Konva als Startwahl · Three.js · DXF · IFC · PV · Produkt-Explosion · Offline-Sync · Plugin-Markt · stilles Buchen · AfA aus dem Plan · Beleg aus dem Plan.
 
-Stand: **2026-12-24** — **VP0** dieser Plan. `TODOS.md` bleibt in diesem Schritt unverändert. Als Nächstes **VP1**, erst nach Freigabe. Letzte Migration auf diesem `dev`-Stand: `197_user_notice_acks.sql`. Produktvorrang bleibt Cutover; der Planer gehört in den Backlog.
+Stand: **2026-12-24** — **VP0** dieser Plan. `TODOS.md` nennt den Planer im Backlog, ohne den Cutover zu verdrängen. Als Nächstes **VP1**, erst nach Freigabe. Letzte Migration auf diesem `dev`-Stand: `197_user_notice_acks.sql`. Produktvorrang bleibt Cutover; der Planer gehört in den Backlog.
 
 Geprüft am Stand `origin/dev` (`13eca095`). Die genannten Ist-Stellen stimmen.
 
@@ -95,7 +95,7 @@ Es gibt keinen zweiten Mandanten-Workspace im Kern. Eine Instanz bleibt eine Dom
 
 | ID | Status |
 |----|--------|
-| VP0 | [x] 2026-12-24 Plan. Verweis in `TODOS.md` folgt im eigenen Schritt. |
+| VP0 | [x] 2026-12-24 Plan und Verweis in `TODOS.md`. |
 | VP1 | [ ] Schalter, Menü, Recht, leere Seite, noch ohne Zeichenfläche |
 | VP2 | [ ] Schema Plan, Blatt, Objekt, optionale Stammdaten-Referenz |
 | VP3 | [ ] Speichern und Laden, serverseitige Prüfung, CSRF, Recht |
@@ -170,7 +170,7 @@ Schalter aus blendet die Seite. Die Tabellen bleiben.
 
 ### VP0 — Plan
 
-Dieser Text. Kein Code. Keine Migration. `TODOS.md` ändert dieser Schritt nicht.
+Dieser Text. Kein Code. Keine Migration. `TODOS.md` nennt den Planer im Backlog. Cutover bleibt vorn.
 
 ### VP1 — Schalter und Zugang
 
