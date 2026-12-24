@@ -4,6 +4,8 @@ Stand: **2026-09-21** · Status: **R7 erledigt (Modul komplett)** · Zielsystem:
 Quellen: `Systemspezifikation_Rezeptur_Modul.pdf` · Markt-/UX-Notiz (SAP / Odoo / Lexware) · Session 2026-09-21
 
 > Agent-Regel: Bei Arbeit an diesem Modul **nur diese Spec** und die in der jeweiligen Phase genannten Dateien lesen. Kein erneutes Einlesen der PDF. Kein Scope außerhalb der Phase.
+>
+> Erweiterung der Standorte: [`REZEPTUR-ERWEITERUNG-REST-PLAN.md`](REZEPTUR-ERWEITERUNG-REST-PLAN.md). R0–R7 bleiben die Kalkulation. Die Erweiterung startet erst nach Freigabe.
 
 ---
 
