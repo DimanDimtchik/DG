@@ -14941,6 +14941,10 @@ switch ($path) {
                 $mailId = (int) $_GET['mail_archive'];
                 $row = MailLogRepository::findById($mailId);
                 $mailboxId = (int) ($row['mailbox_id'] ?? 0);
+                if (is_array($row)) {
+                    $row = MailInboundArchive::ensure($row);
+                    $mailboxId = (int) ($row['mailbox_id'] ?? 0);
+                }
                 if (
                     $row === null
                     || empty($row['storage_path'])
@@ -14964,6 +14968,10 @@ switch ($path) {
                 if ($mailId > 0) {
                     $row = MailLogRepository::findById($mailId);
                     $mailboxId = (int) ($row['mailbox_id'] ?? 0);
+                    if (is_array($row)) {
+                        $row = MailInboundArchive::ensure($row);
+                        $mailboxId = (int) ($row['mailbox_id'] ?? 0);
+                    }
                     if ($row === null || empty($row['storage_path']) || !MailboxRepository::userCanAccess($user, $mailboxId)) {
                         http_response_code(404);
                         header('Content-Type: text/plain; charset=utf-8');
@@ -15142,6 +15150,9 @@ switch ($path) {
                 }
             } elseif (!$postCompose && $mailViewId > 0) {
                 $postMessage = MailLogRepository::findById($mailViewId);
+                if (is_array($postMessage)) {
+                    $postMessage = MailInboundArchive::ensure($postMessage);
+                }
                 $msgMailboxId = (int) ($postMessage['mailbox_id'] ?? 0);
                 if (
                     $postMessage === null
