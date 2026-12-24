@@ -56,7 +56,7 @@ final class WebsiteFormSubmissionRepository
         $total = min((int) $countStmt->fetchColumn(), max(1, $hardCap));
         $meta = ListPagination::sliceMeta($total, $page, $perPageKey);
         $stmt = Database::pdo()->prepare(
-            'SELECT id, form_id, payload_json, files_json, ip, is_read, created_at
+            'SELECT id, form_id, contact_id, payload_json, files_json, ip, is_read, created_at
              FROM dg_website_form_submissions
              WHERE form_id = :fid
              ORDER BY created_at DESC
@@ -96,6 +96,18 @@ final class WebsiteFormSubmissionRepository
         WebsiteFormRepository::ensureTables();
         $stmt = Database::pdo()->prepare('UPDATE dg_website_form_submissions SET is_read = :r WHERE id = :id');
         $stmt->execute(['r' => $read ? 1 : 0, 'id' => $id]);
+    }
+
+    public static function setContactId(int $id, int $contactId): void
+    {
+        if ($id < 1 || $contactId < 1) {
+            throw new InvalidArgumentException('Einsendung oder Kunde fehlt.');
+        }
+        WebsiteFormRepository::ensureTables();
+        $stmt = Database::pdo()->prepare(
+            'UPDATE dg_website_form_submissions SET contact_id = :contact_id WHERE id = :id'
+        );
+        $stmt->execute(['contact_id' => $contactId, 'id' => $id]);
     }
 
     public static function delete(int $id): void
@@ -141,6 +153,7 @@ final class WebsiteFormSubmissionRepository
         return [
             'id' => (int) ($row['id'] ?? 0),
             'form_id' => (int) ($row['form_id'] ?? 0),
+            'contact_id' => (int) ($row['contact_id'] ?? 0),
             'payload' => is_array($payload) ? $payload : [],
             'files' => is_array($files) ? $files : [],
             'ip' => (string) ($row['ip'] ?? ''),
