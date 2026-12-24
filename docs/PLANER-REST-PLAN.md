@@ -39,7 +39,7 @@ Token: 🟢 Docs · 🟡 Service/UI · 🔴 Schema, Rechte, Speichern
 
 ## Fachziel (eine Story)
 
-Eine berechtigte Person legt einen Plan an. Sie zeichnet ein Rechteck. Sie wählt es. Sie verschiebt es. Sie dreht es. Sie ändert das Maß. Sie speichert. Sie lädt neu. Sie öffnet den Plan wieder.
+Eine berechtigte Person legt einen Plan an. Sie zeichnet ein Rechteck. Sie wählt es. Sie verschiebt es. Sie dreht es. Sie ändert das Maß. Sie speichert. Sie lädt neu. Sie öffnet den Plan wieder. Sie darf den Plan umbenennen und löschen.
 
 Das Rechteck ist ein grafisches Objekt. Es zeigt auf keinen Stammsatz. Verschieben auf dem Plan bucht keinen Bestand. Es ändert keine AfA und keinen Beleg.
 
@@ -96,13 +96,13 @@ Es gibt keinen zweiten Mandanten-Workspace im Kern. Eine Instanz bleibt eine Dom
 | # | Fest |
 |---|------|
 | E1 | **Name:** Menü, Seite und Hilfe sagen **Planer**. Kein Plan-Code in der Oberfläche. |
-| E2 | **Schalter:** SettingsStore-Schlüssel `planer`. Klasse `PlannerSettings` in `src/Settings/PlannerSettings.php`. Feld `enabled`, Standard `false`. Tab `planer`, Label **Planer**, Gruppe Lager in `SettingsRegistry`. Speichern nur Admin, mit CSRF, POST-Feld `planer_save`. |
-| E3 | **Recht:** Modul `planer` in `DepartmentAccess::MODULE_LABELS` und `defaultModules()`, Standard `none`. Stufen `none` / `partial` / `full`. Administrator hat `full`. `partial` liest. `full` legt an und speichert. Katalogrecht allein öffnet den Planer nicht. |
+| E2 | **Schalter:** SettingsStore-Schlüssel `planer`. Klasse `PlannerSettings` in `src/Settings/PlannerSettings.php`. Feld `enabled`, Standard `false`. Tab `planer`, Label **Planer**, Gruppe Lager in `SettingsRegistry`. Speichern nur Admin. POST-Feld `planer_save`. CSRF-Feld `_csrf`. `SettingsRegistry` mappt `planer_save` auf Tab `planer`. |
+| E3 | **Recht:** Modul `planer` in `DepartmentAccess::MODULE_LABELS` und `defaultModules()`, Standard `none`. Stufen `none` / `partial` / `full`. Administrator hat `full`. `partial` liest Liste und Plan. `full` legt an, speichert, benennt um und löscht. Katalogrecht allein öffnet den Planer nicht. |
 | E4 | **Menü:** Seite `planer`, Adresse `/app?page=planer`, View `views/modules/planer.php`. Bei Schalter an und Recht unter **Warenwirtschaft** der Eintrag **Planer**. `warenwirtschaftSection` darf den Eintrag nicht am Katalogrecht festmachen. Konto mit Schalter und Planer-Recht sieht den Eintrag auch ohne Katalogrecht. Seite ohne Schalter oder ohne Recht: zurück nach `/app`, keine Teilmaske. Kundenkonto sieht den Planer nicht. |
 | E5 | **Objekt:** Das Rechteck ist nur Grafik. Es trägt keine Kennung auf Lagerplatz, Arbeitsplatz, Anlage oder Artikel. |
 | E6 | **Keine Buchung:** Verschieben, Drehen und Maßändern schreiben nur den Plan. Bestand, Belegung, AfA, Beleg und `space_m2` bleiben. |
 | E7 | **Maß:** Lage, Breite, Höhe und Blattmaß als ganze Millimeter, ganze Zahl. Drehung als ganze Grad, 0 bis 359. Anzeige darf Meter mit Nachkommastellen zeigen. Gespeichert wird der Millimeterwert. |
-| E8 | **Umfang:** Plan anlegen, Rechteck zeichnen, wählen, verschieben, drehen, Maß ändern, speichern, neu laden, wieder öffnen. Ein Blatt je Plan. Blattmaß beim Anlegen: `width_mm` 1000, `height_mm` 1000. Nur die Form `rect`. |
+| E8 | **Umfang:** Plan anlegen, umbenennen, löschen, Rechteck zeichnen, wählen, verschieben, drehen, Maß ändern, speichern, neu laden, wieder öffnen. Ein Blatt je Plan. Blattmaß beim Anlegen: `width_mm` 1000, `height_mm` 1000. Nur die Form `rect`. |
 | E9 | **Zeichenkern:** eigenes Vanilla-JS plus SVG, ohne neue Bibliothek. Datei ab VP4: `assets/js/planer-editor.js`. Einbindung in `views/layout/app.php`, wenn `$contentTemplate` `modules/planer` ist. Konva nur, wenn der Editor ohne sie die Abnahme nicht schafft; dann lokal unter `assets/js/vendor/`, Lizenz MIT, mit Lizenzzeile. Kein CDN. Konva folgt Regel 9. |
 | E10 | **Undo:** VP7 hält Rückgängig nur in der offenen Sitzung. Nach Speichern und neuem Laden beginnt die Sitzung leer. |
 | E11 | **Prüfung:** benannte PHP-Selftests. Browser auf Dev erst am Blockende, Liste unten. |
@@ -163,7 +163,7 @@ Namen sind Vorgabe. Die Migration setzt die Vorgaben dieses Abschnitts um. Numme
 | Feld | Zweck |
 |------|--------|
 | `id` | PK |
-| `plan_id` | Plan, FK. Genau ein Blatt je Plan |
+| `plan_id` | Plan, FK, `ON DELETE CASCADE`. Genau ein Blatt je Plan |
 | `width_mm` / `height_mm` | Blattmaß, ganze Millimeter, größer als 0 |
 
 **`dg_planner_objects`**
@@ -171,7 +171,7 @@ Namen sind Vorgabe. Die Migration setzt die Vorgaben dieses Abschnitts um. Numme
 | Feld | Zweck |
 |------|--------|
 | `id` | PK |
-| `sheet_id` | Blatt, FK |
+| `sheet_id` | Blatt, FK, `ON DELETE CASCADE` |
 | `kind` | nur `rect` |
 | `x_mm` / `y_mm` | Lage der linken oberen Ecke vor der Drehung, ganze Millimeter |
 | `width_mm` / `height_mm` | Maß, ganze Millimeter, größer als 0 |
@@ -183,6 +183,76 @@ Namen sind Vorgabe. Die Migration setzt die Vorgaben dieses Abschnitts um. Numme
 Löschen eines Plans entfernt Blatt und Objekte. Stammsätze bleiben unberührt, weil diese Software sie nicht verknüpft.
 
 Schalter aus blendet die Seite. Die Tabellen bleiben.
+
+---
+
+## POST, Laden, Umbenennen, Löschen
+
+CSRF-Feldname im ganzen CRM: `_csrf`. Prüfung: `Csrf::verify($_POST['_csrf'] ?? null)`. Fehlt oder falsch: kein Schreiben.
+
+Liste laden und Plan öffnen sind GET. Sie brauchen kein CSRF.
+
+| Schritt | Art | Adresse und Felder | Wer |
+|---------|-----|--------------------|-----|
+| Liste laden | GET | `/app?page=planer` | Schalter an, Recht `partial` oder `full` |
+| Plan öffnen | GET | `/app?page=planer&plan_id=<id>` | wie Liste. Unbekannte oder ungültige `plan_id`: zurück zur Liste, kein Plan |
+| Plan anlegen | POST | `/app?page=planer`. `_csrf`. `planer_create` = `1`. `name` | `full` |
+| Plan speichern | POST | `/app?page=planer`. `_csrf`. `planer_plan_save` = `1`. `plan_id`. `name`. Ab VP6 zusätzlich die Objektfelder | `full` |
+| Plan umbenennen | POST | derselbe Weg wie Speichern. Feld `name`. Blatt und Rechtecke bleiben | `full` |
+| Plan löschen | POST | `/app?page=planer`. `_csrf`. `planer_delete` = `1`. `plan_id` | `full` |
+| Schalter speichern | POST | Einstellungen, Tab `planer`. `_csrf`. `planer_save` = `1`. `enabled` = `1` wenn an | nur Admin |
+
+`name` ist Pflicht, nach Trim nicht leer, höchstens 120 Zeichen. Sonst Ablehnung.
+
+Umbenennen: ja. Speichern schreibt `name` neu. `partial` darf nicht umbenennen.
+
+Löschen: ja. Der Plan verschwindet. Das eine Blatt und alle Rechtecke dieses Plans verschwinden mit. Andere Pläne bleiben. Stammsätze bleiben. `partial` darf nicht löschen.
+
+Objektfelder ab VP6, je Rechteck Index `<i>` ab 0:
+
+- `objects[<i>][id]` — leer bei neuem Rechteck, sonst die gespeicherte Objekt-`id` dieses Blatts
+- `objects[<i>][kind]` — nur `rect`
+- `objects[<i>][x_mm]`
+- `objects[<i>][y_mm]`
+- `objects[<i>][width_mm]`
+- `objects[<i>][height_mm]`
+- `objects[<i>][rotation_deg]`
+- `objects[<i>][label]`
+- `objects[<i>][sort_order]`
+
+Eine Objekt-`id`, die nicht zu diesem Blatt gehört: Ablehnung. Eine fehlende bisherige Objekt-`id` in der Speichern-Liste: dieses Rechteck wird vom Blatt entfernt.
+
+Blattmaß bleibt 1000 × 1000 mm. Speichern ändert `width_mm` und `height_mm` des Blatts nicht.
+
+---
+
+## Hilfe-Kennungen
+
+Kennung bildet `HelpCatalog::fieldId`. Datei: `locales/de/help/<kennung>.json` und `locales/en/help/<kennung>.json`.
+
+**VP1 legt an**
+
+| Maske | `helpFieldPage` | `helpFieldTab` | `helpFieldName` | Kennung |
+|-------|-----------------|----------------|-----------------|---------|
+| Einstellungen, Tab Planer, Schalter | `einstellungen` | `planer` | `enabled` | `einstellungen-planer-enabled` |
+
+Die Abteilungsseite zeigt eine neue Zeile **Planer**. Feldname `departments[<i>][modules][planer]`. Die Hilfe bleibt die vorhandene gemeinsame Taste. VP1 legt dafür keine neue Kennung an. Vorhandene Kennung: `einstellungen-abteilungen-departments-modules` aus `helpFieldName` `departments[][modules][]`. VP1 ändert diese Hilfedatei nicht.
+
+Die leere Planer-Seite in VP1 hat kein Eingabefeld. VP1 legt dort keine Hilfe-Kennung an.
+
+**VP8 legt an**
+
+| Feld | `helpFieldPage` | `helpFieldName` | Kennung |
+|------|-----------------|-----------------|---------|
+| Planbezeichnung | `planer` | `name` | `planer-name` |
+| Lage X | `planer` | `x_mm` | `planer-x-mm` |
+| Lage Y | `planer` | `y_mm` | `planer-y-mm` |
+| Breite Rechteck | `planer` | `width_mm` | `planer-width-mm` |
+| Höhe Rechteck | `planer` | `height_mm` | `planer-height-mm` |
+| Drehung | `planer` | `rotation_deg` | `planer-rotation-deg` |
+| Beschriftung | `planer` | `label` | `planer-label` |
+
+`helpFieldTab` auf der Planer-Seite bleibt leer. Der Schalter aus VP1 bleibt. Tasten ohne eigenes Feld, etwa Löschen und Rückgängig, bekommen keine Feldhilfe.
 
 ---
 
@@ -203,11 +273,11 @@ Jede Mini-ID nennt Start, Lesen, Ändern, Tun, Nicht und Abnahme. Fehlt ein Pfad
 ### VP1 — Schalter und Zugang
 
 - Start: VP0 ist `[x]`.
-- Lesen: `docs/PLANER-REST-PLAN.md`, `docs/UI-KLASSENKATALOG.md`, `src/Settings/DateDisplaySettings.php`, `src/Settings/SettingsRegistry.php`, `src/Settings/SettingsUiText.php`, `src/Department/DepartmentAccess.php`, `src/Menu/MenuRegistry.php`, `src/Csrf.php`, `src/autoload.php`, `index.php`, `views/modules/einstellungen.php`, `views/settings/tab-date-display.php`, `views/settings/tab-departments.php`, `views/partials/help-field.php`, `locales/de/frame.json`, `locales/en/frame.json`, `locales/de/settings.json`, `locales/en/settings.json`.
+- Lesen: `docs/PLANER-REST-PLAN.md`, `docs/UI-KLASSENKATALOG.md`, `src/Settings/DateDisplaySettings.php`, `src/Settings/SettingsRegistry.php`, `src/Settings/SettingsUiText.php`, `src/Department/DepartmentAccess.php`, `src/Menu/MenuRegistry.php`, `src/Csrf.php`, `src/autoload.php`, `index.php`, `views/modules/einstellungen.php`, `views/settings/tab-date-display.php`, `views/settings/tab-order-fulfillment.php`, `views/settings/tab-departments.php`, `views/partials/help-field.php`, `locales/de/frame.json`, `locales/en/frame.json`, `locales/de/settings.json`, `locales/en/settings.json`, `locales/de/help/einstellungen-abteilungen-departments-modules.json`.
 - Ändern: `src/Settings/PlannerSettings.php` neu, `src/Planner/PlannerUiText.php` neu, `src/Settings/SettingsRegistry.php`, `src/Department/DepartmentAccess.php`, `src/Menu/MenuRegistry.php`, `src/autoload.php`, `index.php` nur Einstellungs-POST, Laden der Planer-Einstellung und Route `planer`, `views/modules/einstellungen.php`, `views/settings/tab-planer.php` neu, `views/modules/planer.php` neu, `locales/de/planner.json` neu, `locales/en/planner.json` neu, `locales/de/frame.json`, `locales/en/frame.json`, `locales/de/settings.json`, `locales/en/settings.json`, `locales/de/help/einstellungen-planer-enabled.json` neu, `locales/en/help/einstellungen-planer-enabled.json` neu, `bin/planer-vp1-selftest.php` neu, `docs/PLANER-REST-PLAN.md` nur Status.
-- Tun: Schalter Standard aus. Sichtbarer Text **Planer**. Modul `planer` Standard `none`. Menü nur bei Schalter und Recht. Leere Seite: Überschrift, Hinweis dass die Fläche noch leer ist, Liste leer, kein Speichern. Hilfe am Schalter. `helpFieldPage` `einstellungen`, `helpFieldTab` `planer`, `helpFieldName` `enabled`. Kennung `einstellungen-planer-enabled`.
-- Nicht: keine Migration. Keine Tabelle. Keine Zeichenfläche. Kein Speichern eines Plans. Katalogrecht öffnet den Planer nicht. `views/settings/tab-departments.php` bleibt, weil sie `MODULE_LABELS` liest.
-- Abnahme: Selftest grün. Guard grün. Standard aus. Menü fehlt ohne Schalter. Menü fehlt ohne Recht. Seite ohne beides leitet nach `/app`. Katalogrecht allein reicht nicht. Planer-Recht ohne Katalogrecht zeigt den Eintrag, wenn der Schalter an ist.
+- Tun: Schalter Standard aus. Sichtbarer Text **Planer**. Modul `planer` Standard `none`. Menü nur bei Schalter und Recht. Leere Seite: Überschrift, Hinweis dass die Fläche noch leer ist, Liste leer, kein Speichern. Schalter speichern: POST, `_csrf`, `planer_save`, `enabled`. Nur Admin. `SettingsRegistry` mappt `planer_save` auf Tab `planer`. Hilfe am Schalter wie im Abschnitt Hilfe-Kennungen. Abteilungsseite zeigt die Zeile **Planer** aus `MODULE_LABELS`.
+- Nicht: keine Migration. Keine Tabelle. Keine Zeichenfläche. Kein Speichern eines Plans. Katalogrecht öffnet den Planer nicht. `views/settings/tab-departments.php` bleibt, weil sie `MODULE_LABELS` liest. Keine neue Hilfe-Kennung für die Abteilungsseite.
+- Abnahme: Selftest grün. Guard grün. Standard aus. Menü fehlt ohne Schalter. Menü fehlt ohne Recht. Seite ohne beides leitet nach `/app`. Katalogrecht allein reicht nicht. Planer-Recht ohne Katalogrecht zeigt den Eintrag, wenn der Schalter an ist. CSRF-Feld `_csrf`. Hilfe-Kennung `einstellungen-planer-enabled` da. Abteilungszeile **Planer** sichtbar.
 
 ### VP2 — Schema
 
@@ -223,9 +293,9 @@ Jede Mini-ID nennt Start, Lesen, Ändern, Tun, Nicht und Abnahme. Fehlt ein Pfad
 - Start: VP2 ist `[x]`.
 - Lesen: `docs/PLANER-REST-PLAN.md`, `src/Csrf.php`, `src/Settings/PlannerSettings.php`, `src/Planner/PlannerUiText.php`, `src/Department/DepartmentAccess.php`, `src/Menu/MenuRegistry.php`, `src/autoload.php`, `index.php`, `views/modules/planer.php`, `docs/UI-KLASSENKATALOG.md`, `locales/de/planner.json`, `locales/en/planner.json`.
 - Ändern: `src/Planner/PlannerStore.php` neu, `src/autoload.php`, `index.php` nur POST und Laden von `planer`, `views/modules/planer.php`, `locales/de/planner.json`, `locales/en/planner.json`, `bin/planer-vp3-selftest.php` neu, `docs/PLANER-REST-PLAN.md` nur Status.
-- Tun: Plan anlegen. Leeres Blatt mit Maß 1000 × 1000 mm. Plan laden. Speichern nur mit CSRF, Schalter, Recht `full` und gültigen Millimetern. `partial` darf laden, nicht speichern. Schlichte Liste und Formular. Katalog-Klassen. Submit in `.dg-form-actions`. Feldname Plan: `name`.
-- Nicht: keine Zeichenfläche. Kein Zoom. Kein Rechteck-Werkzeug. Kein Stammsatz-Feld.
-- Abnahme: Selftest grün. Guard grün. Speichern und Laden rund. CSRF fehlt = kein Schreiben. `partial` speichert nicht. Schalter aus = kein Zugang. Ungültiges Maß und fremde Kennung = Ablehnung. Lagerbestand und Anlagenkarte unverändert.
+- Tun: Liste laden per GET `/app?page=planer`. Plan öffnen per GET `/app?page=planer&plan_id=<id>`. Plan anlegen per POST `planer_create` mit `_csrf` und `name`. Leeres Blatt mit Maß 1000 × 1000 mm. Speichern per POST `planer_plan_save` mit `_csrf`, `plan_id` und `name`. Umbenennen ist dieses Speichern von `name`. Löschen per POST `planer_delete` mit `_csrf` und `plan_id`. Schreiben nur mit Schalter, Recht `full` und gültigem `_csrf`. `partial` darf Liste und Plan laden, nicht anlegen, speichern, umbenennen oder löschen. Schlichte Liste und Formular. Katalog-Klassen. Submit in `.dg-form-actions`. Feldnamen wie im Abschnitt POST, Laden, Umbenennen, Löschen.
+- Nicht: keine Zeichenfläche. Kein Zoom. Kein Rechteck-Werkzeug. Kein Stammsatz-Feld. Keine Objektfelder. Blattmaß bleibt 1000 × 1000 mm.
+- Abnahme: Selftest grün. Guard grün. Anlegen, Liste, Öffnen, Speichern, Umbenennen und Löschen rund. CSRF fehlt = kein Schreiben. `partial` speichert nicht, benennt nicht um, löscht nicht. Schalter aus = kein Zugang. Leerer `name` = Ablehnung. Unbekannte oder ungültige `plan_id` = Ablehnung. Löschen entfernt Plan, Blatt und Rechtecke dieses Plans. Lagerbestand und Anlagenkarte unverändert.
 
 ### VP4 — Editor-Rahmen
 
@@ -250,9 +320,9 @@ Jede Mini-ID nennt Start, Lesen, Ändern, Tun, Nicht und Abnahme. Fehlt ein Pfad
 - Start: VP5 ist `[x]`.
 - Lesen: `docs/PLANER-REST-PLAN.md`, `assets/js/planer-editor.js`, `views/modules/planer.php`, `src/Planner/PlannerStore.php`, `index.php`, `locales/de/planner.json`, `locales/en/planner.json`.
 - Ändern: `assets/js/planer-editor.js`, `views/modules/planer.php`, `src/Planner/PlannerStore.php`, `index.php` nur Speichern der Objekte, `locales/de/planner.json`, `locales/en/planner.json`, `bin/planer-vp6-selftest.php` neu, `docs/PLANER-REST-PLAN.md` nur Status. Konva nur nach E9, dann zusätzlich die Datei unter `assets/js/vendor/` und die Lizenzzeile in derselben Vendor-Datei oder einer daneben liegenden Lizenzdatei.
-- Tun: Rechteck anlegen, wählen, verschieben, drehen, Maß ändern. Eigenschaften zeigen Lage, Maß und Drehung. Feldnamen: `x_mm`, `y_mm`, `width_mm`, `height_mm`, `rotation_deg`, `label`. Speichern über denselben Weg wie VP3.
+- Tun: Rechteck anlegen, wählen, verschieben, drehen, Maß ändern. Eigenschaften zeigen Lage, Maß und Drehung. Speichern bleibt POST `planer_plan_save` mit `_csrf` und `plan_id`. Dazu die Objektfelder `objects[<i>][id]`, `objects[<i>][kind]`, `objects[<i>][x_mm]`, `objects[<i>][y_mm]`, `objects[<i>][width_mm]`, `objects[<i>][height_mm]`, `objects[<i>][rotation_deg]`, `objects[<i>][label]`, `objects[<i>][sort_order]`.
 - Nicht: Konva bleibt ungenutzt, solange SVG die Abnahme trägt. Kein Stammsatz setzen. Kein Lagerabgang, keine AfA, kein Beleg. Keine zweite Form.
-- Abnahme: Selftest grün. Anlegen, Verschieben, Drehen, Maß. Werte ganze Millimeter und ganze Grad. Stammsatz unverändert. Kein Lagerabgang, keine AfA, kein Beleg.
+- Abnahme: Selftest grün. Anlegen, Verschieben, Drehen, Maß. Werte ganze Millimeter und ganze Grad. Objekt-`id` eines anderen Blatts = Ablehnung. Stammsatz unverändert. Kein Lagerabgang, keine AfA, kein Beleg.
 
 ### VP7 — Rückgängig
 
@@ -275,9 +345,9 @@ Jede Mini-ID nennt Start, Lesen, Ändern, Tun, Nicht und Abnahme. Fehlt ein Pfad
   - `planer-y-mm.json`
   - `planer-rotation-deg.json`
   - `planer-label.json`
-- Tun: jedes neue Feld der Planseite hat einen Eintrag. Taste **Hilfe** öffnet den vorhandenen Eintrag. `helpFieldPage` `planer`. `helpFieldName` wie in VP3 und VP6: `name`, `width_mm`, `height_mm`, `x_mm`, `y_mm`, `rotation_deg`, `label`. Kennung `HelpCatalog::fieldId('planer', '<feldname>')`. Dateiname der Hilfe gleich der Kennung, Unterstrich wird Bindestrich: `planer-name.json`, `planer-width-mm.json`, `planer-height-mm.json`, `planer-x-mm.json`, `planer-y-mm.json`, `planer-rotation-deg.json`, `planer-label.json`. Endnutzertext ohne Plan-Code. Der Schalter aus VP1 bleibt.
-- Nicht: kein zweiter Hilfe-Weg. Keine neue Hilfeseite. Keine Hilfe für ein Stammsatz-Feld.
-- Abnahme: Selftest grün. Guard grün. Die sieben Einträge da, Deutsch und Englisch. Taste an den Feldern. Kennung folgt `HelpCatalog::fieldId`.
+- Tun: jedes neue Feld der Planseite hat einen Eintrag. Taste **Hilfe** öffnet den vorhandenen Eintrag. Kennungen wie im Abschnitt Hilfe-Kennungen, Tabelle VP8. `helpFieldPage` `planer`. `helpFieldTab` leer. `helpFieldName`: `name`, `x_mm`, `y_mm`, `width_mm`, `height_mm`, `rotation_deg`, `label`. Endnutzertext ohne Plan-Code. Der Schalter aus VP1 bleibt.
+- Nicht: kein zweiter Hilfe-Weg. Keine neue Hilfeseite. Keine Hilfe für ein Stammsatz-Feld. Keine neue Kennung für die Abteilungsseite. Keine Feldhilfe an Löschen oder Rückgängig.
+- Abnahme: Selftest grün. Guard grün. Die sieben Einträge da, Deutsch und Englisch. Taste an den Feldern. Kennung gleich `HelpCatalog::fieldId`. `einstellungen-planer-enabled` bleibt.
 
 ### VP9 — Closeout
 
@@ -302,7 +372,7 @@ Die Abnahme macht der Mensch nach dem Hochladen auf Dev. Offline-Selftests erset
 
 1. Schalter aus: Menü Planer fehlt, übriges CRM wie zuvor.
 2. Schalter an, ohne Recht: Menü fehlt, Seite bleibt zu.
-3. Schalter an und Recht: Plan anlegen, Rechteck zeichnen, speichern, neu laden, Rechteck liegt wieder da.
+3. Schalter an und Recht: Plan anlegen, Rechteck zeichnen, speichern, neu laden, Rechteck liegt wieder da. Plan umbenennen, speichern, neuer Name bleibt. Plan löschen: Plan, Blatt und Rechteck sind weg.
 4. Verschieben, drehen, Maß ändern, speichern, erneut öffnen: dieselben Millimeter.
 5. Rückgängig in der offenen Sitzung nimmt den letzten Schritt zurück. Nach neuem Laden ohne Speichern ist der ungespeicherte Schritt weg.
 6. Nutzer mit Katalogrecht und ohne Planer-Recht sieht den Planer nicht.
@@ -330,6 +400,7 @@ Die Abnahme macht der Mensch nach dem Hochladen auf Dev. Offline-Selftests erset
 | Bestand buchen, AfA rechnen, Beleg schreiben | Der Planer tut das nicht. |
 | `space_m2` überschreiben | Der Planer schreibt `space_m2` nicht. |
 | Kundenlogin, öffentliche Planseite | Bleibt intern. |
+| Blattmaß ändern | Blatt bleibt 1000 × 1000 mm. |
 | Andere Form als Rechteck | Diese Software kennt nur `rect`. |
 | Browser in jeder Mini-ID | Selftest dazwischen. Browser am Blockende. |
 | Subagenten in einer Mini-ID | Die Session arbeitet allein. |
