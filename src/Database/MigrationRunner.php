@@ -537,6 +537,11 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_signatures', 'signer_name')
                 && self::columnExists($pdo, 'dg_order_job_signatures', 'stored_path')
                 && self::columnExists($pdo, 'dg_order_job_signatures', 'signed_at'),
+            '202_complaint_rework_order.sql' => self::columnExists($pdo, 'dg_complaints', 'rework_job_id')
+                && self::columnExists($pdo, 'dg_complaints', 'rework_voucher_id')
+                && self::columnExists($pdo, 'dg_complaints', 'origin_job_id')
+                && self::columnExists($pdo, 'dg_order_jobs', 'complaint_id')
+                && self::columnExists($pdo, 'dg_order_jobs', 'origin_job_id'),
             '196_team_asset_location.sql' => self::tableExists($pdo, 'dg_team_asset_holders')
                 && self::tableExists($pdo, 'dg_team_asset_location_events')
                 && self::columnExists($pdo, 'dg_team_assets', 'license_plate')
@@ -752,6 +757,7 @@ final class MigrationRunner
             '196_team_asset_location.sql' => true,
             '200_order_job_acceptance_proof.sql' => true,
             '201_order_job_acceptance_signature.sql' => true,
+            '202_complaint_rework_order.sql' => true,
         ];
     }
 

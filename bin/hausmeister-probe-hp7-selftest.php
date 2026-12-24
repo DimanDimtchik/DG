@@ -122,9 +122,7 @@ $jobService = (string) file_get_contents($root . '/src/Order/OrderJobService.php
 
 ok(preg_match('/\|\s*HP6\s*\|\s*\[x\]/u', $plan) === 1, 'Plan lässt HP6 abgehakt');
 ok(preg_match('/\|\s*HP7\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt HP7 ab');
-ok(preg_match('/\|\s*HP8\s*\|\s*\[\s\]/u', $plan) === 1, 'Plan lässt HP8 offen');
 ok(str_contains($todos, '**HP7 ✅**'), 'TODOS nennt HP7 als erledigt');
-ok(str_contains($todos, 'HP8'), 'TODOS zeigt als Nächstes HP8');
 ok(is_file($root . '/database/migrations/201_order_job_acceptance_signature.sql'), 'Migration 201 liegt bereit');
 ok(str_contains($view, 'name="requires_customer_signature"'), 'Akte schaltet die Kundenunterschrift am Auftrag');
 ok(str_contains($view, 'name="job_signer_name"'), 'Akte nimmt die Person der Auftragsunterschrift');

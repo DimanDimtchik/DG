@@ -215,6 +215,18 @@ final class VoucherDocumentChain
             throw new InvalidArgumentException('Folgebelege sind nur für Einnahmen-Belege möglich.');
         }
 
+        if (
+            in_array($documentKind, [
+                VoucherDocumentKind::PARTIAL_INVOICE,
+                VoucherDocumentKind::INVOICE,
+                VoucherDocumentKind::FINAL_INVOICE,
+            ], true)
+            && class_exists('ComplaintReworkService')
+            && ComplaintReworkService::blocksCustomerInvoice($parentId)
+        ) {
+            throw new InvalidArgumentException('Zur Nachbesserung entsteht keine zweite Kundenrechnung.');
+        }
+
         if (self::isFollowUpBlockedByDeposit($documentKind, $parentId)) {
             throw new InvalidArgumentException(
                 'Rechnung/Schlussrechnung erst nach gebuchter Anzahlung (Abschlagsrechnung) möglich. '

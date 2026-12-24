@@ -316,6 +316,7 @@ spl_autoload_register(static function (string $class): void {
         'ComplaintRepository' => '/src/Complaint/ComplaintRepository.php',
         'ComplaintFileStorage' => '/src/Complaint/ComplaintFileStorage.php',
         'ComplaintApi' => '/src/Complaint/ComplaintApi.php',
+        'ComplaintReworkService' => '/src/Complaint/ComplaintReworkService.php',
         'FlyerService' => '/src/Flyer/FlyerService.php',
         'ArticleWarranty' => '/src/Calendar/ArticleWarranty.php',
         'VoucherAccrual' => '/src/Accounting/VoucherAccrual.php',
