@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. Als Nächstes **HP10**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. **HP10** Probefall auf Dev gelaufen, Mail-Anhang bleibt offen. Als Nächstes der Mail-Anhang, danach **HP11**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -108,7 +108,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP7 | [x] 2026-12-24 Unterschrift am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp7-selftest.php` |
 | HP8 | [x] 2026-12-24 Reklamation mit kostenloser Nachbesserung | 🔴 | `bin/hausmeister-probe-hp8-selftest.php` |
 | HP9 | [x] 2026-12-24 Stamm auf Dev | 🟡 | HTTP Dev |
-| HP10 | [ ] Probefall mit Bildanhang | 🔴 | HTTP Dev |
+| HP10 | [ ] Probefall gelaufen, Mail-Anhang 404 | 🔴 | HTTP Dev |
 | HP11 | [ ] Probefall andere Arbeit | 🔴 | HTTP Dev |
 | HP12 | [ ] Reklamationsfall | 🔴 | HTTP Dev |
 | HP13 | [ ] Dezember-Menge | 🔴 | HTTP Dev |
@@ -204,6 +204,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 - Termin Montag bis Donnerstag, Team, Fahrzeug, Gerät.
 - Ausführung, Qualität, Rechnung, Zahlung, Abschluss.
 - Freies Foto am Auftrag. Ein Kriterium Bestätigung ohne Foto. Ein Kriterium Foto hochladen. Ein Kriterium mit Foto als Nachweis. Kundenunterschrift am Auftragsende. Ein Kriterium zusätzlich mit Unterschrift.
+- HTTP 2026-12-24 auf Dev: Formular mit `baum-hp10.jpg`, Auftrag bis Abschluss, Rechnung RE 17 bezahlt. Die gelesene Mail zeigt Text und Anhangnamen. Der Anhang-Download antwortet mit 404, weil die Nachricht kein Archiv hat. Telefon, Anschrift, Text und Bild kamen über den Formular-Eingang an den Kunden. HP10 bleibt offen, bis der Mail-Anhang lädt und die Übernahme aus der Mail dieselben Daten trägt. Browsergang am Blockende.
 
 ### HP11 — Probefall andere Arbeit
 
