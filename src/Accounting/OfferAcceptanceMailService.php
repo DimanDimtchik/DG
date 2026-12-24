@@ -65,7 +65,10 @@ final class OfferAcceptanceMailService
             return ['ok' => false, 'reason' => 'rejection'];
         }
 
-        if (self::existingOrderConfirmationId($offerId) > 0) {
+        $existingId = self::existingOrderConfirmationId($offerId);
+        if ($existingId > 0) {
+            self::applyPlanning($existingId, null);
+
             return ['ok' => false, 'reason' => 'ab_exists'];
         }
 
@@ -79,16 +82,7 @@ final class OfferAcceptanceMailService
         ];
 
         try {
-            $form = VoucherDocumentChain::prefillFollowUp($offerId, VoucherDocumentKind::ORDER_CONFIRMATION);
-            $form['document_status'] = VoucherDocumentStatus::defaultForKind(VoucherDocumentKind::ORDER_CONFIRMATION);
-            $form['document_acceptance'] = $acceptance;
-            // notes nur intern
-            $note = '[Auto] Auftragsbestätigung aus E-Mail-Antwort #' . $inboundLogId;
-            $form['notes'] = trim((string) ($form['notes'] ?? ''));
-            $form['notes'] = $form['notes'] !== '' ? $form['notes'] . "\n" . $note : $note;
-
-            $abId = VoucherRepository::save($form, null, null);
-            VoucherRepository::updateDocumentAcceptance($abId, $acceptance);
+            $abId = self::createOrderConfirmation($offerId, $acceptance, null, '[Auto] Auftragsbestätigung aus E-Mail-Antwort #' . $inboundLogId);
 
             // Angebot immer auf „angenommen“ (auch aus Entwurf — Mail-Antwort = Annahme)
             try {
@@ -103,10 +97,110 @@ final class OfferAcceptanceMailService
             }
 
             MailLogRepository::setVoucherId($inboundLogId, $abId);
+            self::applyPlanning($abId, null);
 
             return ['ok' => true, 'created_voucher_id' => $abId];
         } catch (Throwable $e) {
             return ['ok' => false, 'reason' => 'save_failed:' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Annahme im CRM: Auftragsbestätigung falls sie fehlt, Kopf und Planung.
+     * Bucht nicht und ändert den Rechnungsstatus nicht.
+     *
+     * @return array{ok: bool, confirmation_id: int, created: bool, job_id: int, fulfillment_status: string}
+     */
+    public static function completeCrmAcceptance(int $offerId, ?int $userId = null): array
+    {
+        $empty = [
+            'ok' => false,
+            'confirmation_id' => 0,
+            'created' => false,
+            'job_id' => 0,
+            'fulfillment_status' => '',
+        ];
+        if (!Database::isConfigured() || $offerId < 1) {
+            return $empty;
+        }
+
+        try {
+            $offer = VoucherRepository::findById($offerId);
+            if ($offer === null) {
+                return $empty;
+            }
+            if (VoucherDocumentKind::sanitize((string) ($offer['document_kind'] ?? '')) !== VoucherDocumentKind::OFFER) {
+                return $empty;
+            }
+            $offerStatus = VoucherDocumentStatus::sanitize((string) ($offer['document_status'] ?? ''));
+            if ($offerStatus !== VoucherDocumentStatus::ACCEPTED) {
+                return $empty;
+            }
+
+            $existingId = self::existingOrderConfirmationId($offerId);
+            $created = false;
+            if ($existingId < 1) {
+                $acceptance = [
+                    'channel' => 'crm',
+                    'at' => date('c'),
+                    'by_email' => '',
+                    'by_name' => '',
+                    'mail_log_id' => 0,
+                    'outbound_mail_log_id' => 0,
+                ];
+                $existingId = self::createOrderConfirmation(
+                    $offerId,
+                    $acceptance,
+                    $userId,
+                    '[Auto] Auftragsbestätigung aus der Annahme im CRM'
+                );
+                $created = true;
+            }
+
+            $job = self::applyPlanning($existingId > 0 ? $existingId : $offerId, $userId);
+
+            return [
+                'ok' => $existingId > 0,
+                'confirmation_id' => $existingId,
+                'created' => $created,
+                'job_id' => (int) ($job['id'] ?? 0),
+                'fulfillment_status' => (string) ($job['fulfillment_status'] ?? ''),
+            ];
+        } catch (Throwable) {
+            return $empty;
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $acceptance
+     */
+    private static function createOrderConfirmation(int $offerId, array $acceptance, ?int $userId, string $note): int
+    {
+        $form = VoucherDocumentChain::prefillFollowUp($offerId, VoucherDocumentKind::ORDER_CONFIRMATION);
+        $form['document_status'] = VoucherDocumentStatus::defaultForKind(VoucherDocumentKind::ORDER_CONFIRMATION);
+        $form['document_acceptance'] = $acceptance;
+        $form['notes'] = trim((string) ($form['notes'] ?? ''));
+        $form['notes'] = $form['notes'] !== '' ? $form['notes'] . "\n" . $note : $note;
+
+        $abId = VoucherRepository::save($form, null, $userId);
+        VoucherRepository::updateDocumentAcceptance($abId, $acceptance);
+
+        return $abId;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private static function applyPlanning(int $voucherId, ?int $userId): ?array
+    {
+        if (!class_exists('OrderJobService') || $voucherId < 1) {
+            return null;
+        }
+
+        try {
+            return OrderJobService::applyAcceptedOfferPlanning($voucherId, $userId);
+        } catch (Throwable) {
+            return null;
         }
     }
 

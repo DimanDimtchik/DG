@@ -7320,7 +7320,7 @@ switch ($path) {
                 $savedStatus = VoucherDocumentStatus::sanitize((string) ($savedRow['document_status'] ?? $_POST['document_status'] ?? ''));
                 $wantPrint = isset($_POST['voucher_save_and_print']) || isset($_POST['voucher_save_print']);
 
-                // Angebot → angenommen: direkt zur Auftragsbestätigung
+                // Angebot → angenommen: Auftragsbestätigung falls sie fehlt, Auftrag auf Planung
                 if (
                     !$wantPrint
                     && $savedKind === VoucherDocumentKind::OFFER
@@ -7328,6 +7328,23 @@ switch ($path) {
                     && $previousStatus !== VoucherDocumentStatus::ACCEPTED
                     && !VoucherDocumentStatus::isClosed($previousStatus)
                 ) {
+                    $accepted = OfferAcceptanceMailService::completeCrmAcceptance($newId, (int) $user->id);
+                    $confirmId = (int) ($accepted['confirmation_id'] ?? 0);
+                    if ($confirmId > 0) {
+                        $planningNote = '';
+                        if (($accepted['fulfillment_status'] ?? '') === OrderJobService::planningStatusKey()) {
+                            $planningNote = ' Der Auftrag steht auf '
+                                . OrderJobService::catalogStatusLabel((string) $accepted['fulfillment_status'])
+                                . '.';
+                        }
+                        Flash::set('success', 'Angebot angenommen. Die Auftragsbestätigung ist angelegt.' . $planningNote);
+                        header(
+                            'Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $confirmId,
+                            true,
+                            302
+                        );
+                        exit;
+                    }
                     Flash::set('success', 'Angebot als angenommen gespeichert — bitte Auftragsbestätigung prüfen/speichern.');
                     header(
                         'Location: ' . VoucherDocumentChain::orderConfirmationFollowUpUrl($newId),
@@ -7915,6 +7932,28 @@ switch ($path) {
                     && $newStatus === VoucherDocumentStatus::ACCEPTED
                     && $previousStatus !== VoucherDocumentStatus::ACCEPTED
                 ) {
+                    $accepted = OfferAcceptanceMailService::completeCrmAcceptance($voucherId, (int) $user->id);
+                    $confirmId = (int) ($accepted['confirmation_id'] ?? 0);
+                    $planningNote = '';
+                    if (($accepted['fulfillment_status'] ?? '') === OrderJobService::planningStatusKey()) {
+                        $planningNote = ' Der Auftrag steht auf '
+                            . OrderJobService::catalogStatusLabel((string) $accepted['fulfillment_status'])
+                            . '.';
+                    }
+                    if ($confirmId > 0) {
+                        Flash::set(
+                            $stockWarnings !== [] ? 'warning' : 'success',
+                            'Angebot angenommen. Die Auftragsbestätigung ist angelegt.'
+                                . $planningNote
+                                . ($stockWarnings !== [] ? ' ' . implode(' ', $stockWarnings) : '')
+                        );
+                        header(
+                            'Location: /app?page=buchhaltung-beleg-form&action=edit&id=' . $confirmId,
+                            true,
+                            302
+                        );
+                        exit;
+                    }
                     Flash::set(
                         $stockWarnings !== [] ? 'warning' : 'success',
                         'Angebot als angenommen markiert — bitte Auftragsbestätigung prüfen/speichern.'
