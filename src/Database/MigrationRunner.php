@@ -520,6 +520,15 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'created_by')
                 && self::columnExists($pdo, 'dg_order_job_assignees', 'open_assignment'),
             '195_order_job_event_contact.sql' => self::columnExists($pdo, 'dg_order_job_events', 'created_by_contact_id'),
+            '200_order_job_acceptance_proof.sql' => self::columnExists($pdo, 'dg_order_job_acceptance_items', 'proof_kind')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'requires_photo')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'requires_file')
+                && self::tableExists($pdo, 'dg_order_job_photos')
+                && self::tableExists($pdo, 'dg_order_job_acceptance_files')
+                && self::columnExists($pdo, 'dg_order_job_photos', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_photos', 'stored_path')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_files', 'item_id')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_files', 'stored_path'),
             '196_team_asset_location.sql' => self::tableExists($pdo, 'dg_team_asset_holders')
                 && self::tableExists($pdo, 'dg_team_asset_location_events')
                 && self::columnExists($pdo, 'dg_team_assets', 'license_plate')
@@ -733,6 +742,7 @@ final class MigrationRunner
             '194_order_job_assignees.sql' => true,
             '195_order_job_event_contact.sql' => true,
             '196_team_asset_location.sql' => true,
+            '200_order_job_acceptance_proof.sql' => true,
         ];
     }
 
