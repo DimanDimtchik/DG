@@ -22,6 +22,15 @@ if ($websiteFormSubmissionsPaged !== null && isset($websiteFormSubmissionsPaged[
 $detail = $websiteFormSubmission ?? null;
 $formId = (int) ($formRow['id'] ?? 0);
 $inboxExtraQuery = ['id' => $formId];
+$inboxUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+$inboxLinkedContact = null;
+if (is_array($detail)) {
+    $linkedContactId = (int) ($detail['contact_id'] ?? 0);
+    if ($linkedContactId > 0) {
+        $inboxLinkedContact = ContactRepository::findById($linkedContactId);
+    }
+}
+$inboxCanCreateCustomer = $inboxUser instanceof User && ContactAccessResolver::canEditContact($inboxUser);
 ?>
 <div class="dg-wrap">
   <?php
@@ -76,6 +85,22 @@ $inboxExtraQuery = ['id' => $formId];
             </li>
           <?php endforeach; ?>
         </ul>
+      <?php endif; ?>
+      <?php if ($inboxLinkedContact instanceof Contact) : ?>
+        <p class="dg-mt-3">
+          <?= WebsiteUiText::e('Verknüpfter Kunde:') ?>
+          <a class="dg-button dg-button--small" href="/app?page=kontakte&amp;action=view&amp;id=<?= (int) $inboxLinkedContact->id ?>"><?= View::escape($inboxLinkedContact->displayName !== '' ? $inboxLinkedContact->displayName : ('#' . $inboxLinkedContact->id)) ?></a>
+        </p>
+      <?php elseif ($inboxCanCreateCustomer) : ?>
+        <form method="post" action="/app?page=website-formular-inbox&amp;id=<?= $formId ?>&amp;submission=<?= (int) $detail['id'] ?>" class="dg-form dg-mt-3">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="website_form_submission_create_contact" value="1">
+          <input type="hidden" name="submission_id" value="<?= (int) $detail['id'] ?>">
+          <p class="dg-field-hint"><?= WebsiteUiText::e('Ein Klick legt den Kunden an und übernimmt Name, E-Mail, Telefon, Anschrift, Nachricht und Dateien aus der Einsendung.') ?></p>
+          <div class="dg-form-actions">
+            <button type="submit" class="dg-button dg-button--primary"><?= WebsiteUiText::e('Kunde anlegen') ?></button>
+          </div>
+        </form>
       <?php endif; ?>
       <?php if ($canEdit) : ?>
         <form method="post" action="/app?page=website-formular-inbox&amp;id=<?= $formId ?>" class="dg-mt-3" onsubmit="return confirm(<?= json_encode(WebsiteUiText::shown('Einsendung löschen?'), JSON_UNESCAPED_UNICODE) ?>);">

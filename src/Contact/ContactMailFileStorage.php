@@ -76,7 +76,65 @@ final class ContactMailFileStorage
             if (!is_array($attachment)) {
                 continue;
             }
-            if (self::copyOne($actor, $contactId, $mailId, (int) $index, $attachment)) {
+            if (self::copyOne($actor, $contactId, $mailId, 0, (int) $index, $attachment)) {
+                $copied++;
+            }
+        }
+
+        return $copied;
+    }
+
+    /**
+     * Kopiert die Dateien der Einsendung an den Kunden.
+     * Das Original bleibt an der Einsendung. Ein zweiter Aufruf legt dieselbe Datei nicht noch einmal an.
+     */
+    public static function copyFromSubmission(User $actor, int $contactId, int $submissionId): int
+    {
+        if ($contactId < 1 || $submissionId < 1) {
+            throw new InvalidArgumentException('Kunde oder Einsendung fehlt.');
+        }
+        if (!ContactAccessResolver::canEditContact($actor)) {
+            throw new RuntimeException('Keine Berechtigung zum Anlegen von Kontakten.');
+        }
+        if (ContactRepository::findById($contactId) === null) {
+            throw new InvalidArgumentException('Kontakt nicht gefunden.');
+        }
+
+        $submission = WebsiteFormSubmissionRepository::find($submissionId);
+        if ($submission === null) {
+            throw new InvalidArgumentException('Einsendung nicht gefunden.');
+        }
+
+        MigrationRunner::runPending();
+        if (!self::tableReady()) {
+            throw new RuntimeException('Die Ablage der Kundenkopie ist noch nicht angelegt.');
+        }
+
+        $files = (array) ($submission['files'] ?? []);
+        if ($files === []) {
+            return 0;
+        }
+
+        $copied = 0;
+        foreach ($files as $index => $file) {
+            if (!is_array($file)) {
+                continue;
+            }
+            $relative = (string) ($file['path'] ?? '');
+            $absolute = $relative !== '' ? WebsiteFormFileStorage::absolutePath($relative) : null;
+            if ($absolute === null) {
+                throw new RuntimeException('Datei der Einsendung konnte nicht gelesen werden.');
+            }
+            $content = file_get_contents($absolute);
+            if (!is_string($content)) {
+                throw new RuntimeException('Datei der Einsendung konnte nicht gelesen werden.');
+            }
+            $attachment = [
+                'filename' => (string) ($file['original_name'] ?? 'anhang.bin'),
+                'mime' => (string) ($file['mime'] ?? 'application/octet-stream'),
+                'content' => $content,
+            ];
+            if (self::copyOne($actor, $contactId, 0, $submissionId, (int) $index, $attachment)) {
                 $copied++;
             }
         }
@@ -187,9 +245,9 @@ final class ContactMailFileStorage
     /**
      * @param array<string, mixed> $attachment
      */
-    private static function copyOne(User $actor, int $contactId, int $mailId, int $partIndex, array $attachment): bool
+    private static function copyOne(User $actor, int $contactId, int $mailId, int $submissionId, int $partIndex, array $attachment): bool
     {
-        if (self::findPart($contactId, $mailId, $partIndex) !== null) {
+        if (self::findPart($contactId, $mailId, $submissionId, $partIndex) !== null) {
             return false;
         }
 
@@ -220,13 +278,14 @@ final class ContactMailFileStorage
         try {
             $stmt = Database::pdo()->prepare(
                 'INSERT INTO dg_contact_mail_files
-                    (contact_id, mail_log_id, part_index, original_name, stored_name, mime, size_bytes, sha256, created_by)
+                    (contact_id, mail_log_id, submission_id, part_index, original_name, stored_name, mime, size_bytes, sha256, created_by)
                  VALUES
-                    (:contact_id, :mail_log_id, :part_index, :original_name, :stored_name, :mime, :size_bytes, :sha256, :created_by)'
+                    (:contact_id, :mail_log_id, :submission_id, :part_index, :original_name, :stored_name, :mime, :size_bytes, :sha256, :created_by)'
             );
             $stmt->execute([
                 'contact_id' => $contactId,
                 'mail_log_id' => $mailId,
+                'submission_id' => $submissionId,
                 'part_index' => $partIndex,
                 'original_name' => $filename,
                 'stored_name' => $stored,
@@ -237,7 +296,7 @@ final class ContactMailFileStorage
             ]);
         } catch (PDOException $e) {
             @unlink($dest);
-            if (self::findPart($contactId, $mailId, $partIndex) !== null) {
+            if (self::findPart($contactId, $mailId, $submissionId, $partIndex) !== null) {
                 return false;
             }
             throw $e;
@@ -256,16 +315,20 @@ final class ContactMailFileStorage
     /**
      * @return array<string, mixed>|null
      */
-    private static function findPart(int $contactId, int $mailId, int $partIndex): ?array
+    private static function findPart(int $contactId, int $mailId, int $submissionId, int $partIndex): ?array
     {
         $stmt = Database::pdo()->prepare(
             'SELECT id FROM dg_contact_mail_files
-             WHERE contact_id = :contact_id AND mail_log_id = :mail_log_id AND part_index = :part_index
+             WHERE contact_id = :contact_id
+               AND mail_log_id = :mail_log_id
+               AND submission_id = :submission_id
+               AND part_index = :part_index
              LIMIT 1'
         );
         $stmt->execute([
             'contact_id' => $contactId,
             'mail_log_id' => $mailId,
+            'submission_id' => $submissionId,
             'part_index' => $partIndex,
         ]);
         $id = (int) ($stmt->fetchColumn() ?: 0);

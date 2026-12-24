@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. Als Nächstes **HP4**. Letzte Migration auf diesem Stand: `198_contact_mail_files.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. Als Nächstes **HP5**. Letzte Migration auf diesem Stand: `199_website_form_submission_customer.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -102,7 +102,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP1 | [x] 2026-12-23 Formularmail trägt die Anhänge | 🔴 | `bin/hausmeister-probe-hp1-selftest.php` |
 | HP2 | [x] 2026-12-24 Taste Kunde anlegen, Daten aus der Mail | 🔴 | `bin/hausmeister-probe-hp2-selftest.php` |
 | HP3 | [x] 2026-12-24 Anhänge an den Kunden | 🔴 | `bin/hausmeister-probe-hp3-selftest.php` |
-| HP4 | [ ] Dieselbe Übernahme am Formular-Eingang | 🟡 | `bin/hausmeister-probe-hp4-selftest.php` |
+| HP4 | [x] 2026-12-24 Dieselbe Übernahme am Formular-Eingang | 🟡 | `bin/hausmeister-probe-hp4-selftest.php` |
 | HP5 | [ ] Annahme setzt den Auftrag auf Planung | 🔴 | `bin/hausmeister-probe-hp5-selftest.php` |
 | HP6 | [ ] Foto am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp6-selftest.php` |
 | HP7 | [ ] Unterschrift am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp7-selftest.php` |

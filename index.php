@@ -7727,6 +7727,32 @@ switch ($path) {
             }
         }
 
+        if ($page === 'website-formular-inbox' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['website_form_submission_create_contact'])) {
+            $guardWebsitePost();
+            $inboxFormId = (int) ($_GET['id'] ?? $_POST['form_id'] ?? 0);
+            $subId = (int) ($_POST['submission_id'] ?? 0);
+            $redirect = '/app?page=website-formular-inbox&id=' . $inboxFormId . ($subId > 0 ? '&submission=' . $subId : '');
+            try {
+                $submission = $subId > 0 ? WebsiteFormSubmissionRepository::find($subId) : null;
+                if ($submission === null || (int) ($submission['form_id'] ?? 0) !== $inboxFormId) {
+                    throw new InvalidArgumentException('Einsendung nicht gefunden.');
+                }
+                $result = PostMailLinkService::createAndLinkFromSubmission($user, $subId);
+                Flash::set(
+                    'success',
+                    WebsiteUiText::message(
+                        !empty($result['created'])
+                            ? 'Kunde angelegt und mit der Einsendung verknüpft.'
+                            : 'Vorhandener Kunde mit dieser E-Mail verknüpft.'
+                    )
+                );
+            } catch (Throwable $e) {
+                Flash::set('error', WebsiteUiText::message($e->getMessage()));
+            }
+            header('Location: ' . $redirect, true, 302);
+            exit;
+        }
+
         if ($page === 'website-formular-inbox' && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['website_form_submission_delete'])) {
             $guardWebsitePost();
             $inboxFormId = (int) ($_GET['id'] ?? $_POST['form_id'] ?? 0);
