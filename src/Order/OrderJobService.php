@@ -361,19 +361,33 @@ final class OrderJobService
 
     /**
      * Folgestände für Akte und Board. Offene Pflicht lässt nur den Abbruch.
+     * Fehlt die verlangte Kundenunterschrift, bleibt der Abschluss weg.
      *
      * @return array<string, string>
      */
     public static function nextStatusLabelsForJob(int $jobId, string $fromStatus): array
     {
         $labels = self::nextStatusLabels($fromStatus);
-        if ($jobId < 1 || !self::acceptanceBlocksChange($jobId)) {
+        if ($jobId < 1) {
+            return $labels;
+        }
+        if (self::acceptanceBlocksChange($jobId)) {
+            $kept = [];
+            foreach ($labels as $status => $label) {
+                if (self::statusRole((string) $status) === OrderFulfillmentSettings::ROLE_CANCEL) {
+                    $kept[$status] = $label;
+                }
+            }
+
+            return $kept;
+        }
+        if (!OrderJobAcceptanceService::blocksClose($jobId)) {
             return $labels;
         }
 
         $kept = [];
         foreach ($labels as $status => $label) {
-            if (self::statusRole((string) $status) === OrderFulfillmentSettings::ROLE_CANCEL) {
+            if (self::statusRole((string) $status) !== OrderFulfillmentSettings::ROLE_CLOSE) {
                 $kept[$status] = $label;
             }
         }
@@ -384,6 +398,11 @@ final class OrderJobService
     public static function acceptanceBlockMessage(): string
     {
         return 'Standwechsel ist gesperrt, solange ein Pflichtkriterium offen ist oder kein Foto hat.';
+    }
+
+    public static function signatureBlockMessage(): string
+    {
+        return 'Abschluss ist gesperrt, solange die Kundenunterschrift am Auftrag fehlt.';
     }
 
     /**
@@ -968,6 +987,12 @@ final class OrderJobService
             OrderJobAcceptanceService::ensureCurrentPassage($jobId, $userId);
             if (self::acceptanceBlocksChange($jobId)) {
                 throw new InvalidArgumentException(self::acceptanceBlockMessage());
+            }
+            if (
+                self::statusRole($toStatus) === OrderFulfillmentSettings::ROLE_CLOSE
+                && OrderJobAcceptanceService::blocksClose($jobId)
+            ) {
+                throw new InvalidArgumentException(self::signatureBlockMessage());
             }
         }
         if (!OrderJobRepository::eventsReady()) {

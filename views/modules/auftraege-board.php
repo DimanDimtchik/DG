@@ -73,6 +73,7 @@ CrmAppScreen::make(
                         ? OrderJobService::nextStatusLabels($fromStatus)
                         : [];
                     $acceptanceBlocksChange = $jobId > 0 && OrderJobService::acceptanceBlocksChange($jobId);
+                    $signatureBlocksClose = $jobId > 0 && OrderJobAcceptanceService::blocksClose($jobId);
                     if ($jobId > 0) {
                         $nextStatuses = OrderJobService::nextStatusLabelsForJob($jobId, $fromStatus);
                     }
@@ -94,6 +95,8 @@ CrmAppScreen::make(
                   <?php endif; ?>
                   <?php if ($acceptanceBlocksChange) : ?>
               <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown(OrderJobService::acceptanceBlockMessage())) ?> <?= OrderUiText::e('Abbruch bleibt möglich.') ?></p>
+                  <?php elseif ($signatureBlocksClose) : ?>
+              <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown(OrderJobService::signatureBlockMessage())) ?> <?= OrderUiText::e('Abbruch bleibt möglich.') ?></p>
                   <?php endif; ?>
                   <?php if ($jobId > 0 && $nextStatuses !== []) : ?>
               <form class="dg-form" method="post" action="/app?page=auftraege-board">

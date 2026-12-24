@@ -384,7 +384,8 @@ foreach ($statusCatalog as $statusRow) {
       Zusatzkriterien ergänzt der Vorgang selbst. Die Abnahme wirkt, wenn der Baustein Checkliste eingeschaltet ist.
       Ein ausgeblendeter Stand behält seine Vorlage.
       Bestätigung braucht kein Foto. Foto hochladen ist erfüllt, wenn das Foto am Kriterium hängt.
-      Foto als Nachweis gilt zusätzlich zur Bestätigung oder zur Datei. Die Datei, auch PDF, gilt nur wenn das Kriterium sie verlangt.') ?>
+      Foto als Nachweis gilt zusätzlich zur Bestätigung oder zur Datei. Die Datei, auch PDF, gilt nur wenn das Kriterium sie verlangt.
+      Unterschrift am Kriterium ist zusätzlich einstellbar. Ohne diesen Schalter braucht das Kriterium keine eigene Unterschrift.') ?>
     </p>
     <input type="hidden" name="acceptance_templates_set" value="1">
     <?php if ($acceptanceTemplates === []) : ?>
@@ -398,6 +399,7 @@ foreach ($statusCatalog as $statusRow) {
               <th><?= SettingsUiText::e('Bezeichnung') ?></th>
               <th><?= SettingsUiText::e('Art') ?></th>
               <th><?= SettingsUiText::e('Foto als Nachweis') ?></th>
+              <th><?= SettingsUiText::e('Unterschrift') ?></th>
               <th><?= SettingsUiText::e('Reihenfolge') ?></th>
               <th class="dg-table__actions"><?= SettingsUiText::e('Aktion') ?></th>
             </tr>
@@ -411,6 +413,7 @@ foreach ($statusCatalog as $statusRow) {
                 $acceptanceProof = OrderFulfillmentSettings::normalizeAcceptanceProof($acceptanceRow);
                 $acceptanceProofKind = $acceptanceProof['proof_kind'];
                 $acceptanceRequiresPhoto = !empty($acceptanceProof['requires_photo']);
+                $acceptanceRequiresSignature = !empty($acceptanceProof['requires_signature']);
                 $acceptanceProofLabels = OrderFulfillmentSettings::acceptanceProofKindLabels();
                 $acceptanceStatusLabel = $statusLabelByKey[$acceptanceStatus] ?? $acceptanceStatus;
                 $acceptanceHidden = false;
@@ -485,6 +488,28 @@ foreach ($statusCatalog as $statusRow) {
                     $helpFieldPage = 'einstellungen';
                     $helpFieldTab = 'auftragsbearbeitung';
                     $helpFieldName = 'acceptance_requires_photo[]';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
+                </td>
+                <td>
+                  <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
+                    <span>
+                      <input
+                        type="checkbox"
+                        name="acceptance_requires_signature[<?= (int) $acceptanceIndex ?>]"
+                        value="1"
+                        <?= $acceptanceRequiresSignature ? 'checked' : '' ?>
+                      >
+                      <?= SettingsUiText::e('Unterschrift verlangen') ?>
+                    </span>
+                    </label>
+                    <?php
+                    $helpFieldPage = 'einstellungen';
+                    $helpFieldTab = 'auftragsbearbeitung';
+                    $helpFieldName = 'acceptance_requires_signature[]';
                     $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
                     require DG_ROOT . '/views/partials/help-field.php';
                     ?>
@@ -605,6 +630,21 @@ foreach ($statusCatalog as $statusRow) {
         $helpFieldPage = 'einstellungen';
         $helpFieldTab = 'auftragsbearbeitung';
         $helpFieldName = 'acceptance_new_requires_photo';
+        $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+        require DG_ROOT . '/views/partials/help-field.php';
+        ?>
+      </div>
+      <div class="dg-form-section">
+      <label class="dg-field dg-field--checkbox">
+        <span>
+          <input type="checkbox" name="acceptance_new_requires_signature" value="1">
+          <?= SettingsUiText::e('Unterschrift verlangen') ?>
+        </span>
+        </label>
+        <?php
+        $helpFieldPage = 'einstellungen';
+        $helpFieldTab = 'auftragsbearbeitung';
+        $helpFieldName = 'acceptance_new_requires_signature';
         $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
         require DG_ROOT . '/views/partials/help-field.php';
         ?>

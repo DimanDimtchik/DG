@@ -529,6 +529,14 @@ final class MigrationRunner
                 && self::columnExists($pdo, 'dg_order_job_photos', 'stored_path')
                 && self::columnExists($pdo, 'dg_order_job_acceptance_files', 'item_id')
                 && self::columnExists($pdo, 'dg_order_job_acceptance_files', 'stored_path'),
+            '201_order_job_acceptance_signature.sql' => self::columnExists($pdo, 'dg_order_jobs', 'requires_customer_signature')
+                && self::columnExists($pdo, 'dg_order_job_acceptance_items', 'requires_signature')
+                && self::tableExists($pdo, 'dg_order_job_signatures')
+                && self::columnExists($pdo, 'dg_order_job_signatures', 'job_id')
+                && self::columnExists($pdo, 'dg_order_job_signatures', 'item_id')
+                && self::columnExists($pdo, 'dg_order_job_signatures', 'signer_name')
+                && self::columnExists($pdo, 'dg_order_job_signatures', 'stored_path')
+                && self::columnExists($pdo, 'dg_order_job_signatures', 'signed_at'),
             '196_team_asset_location.sql' => self::tableExists($pdo, 'dg_team_asset_holders')
                 && self::tableExists($pdo, 'dg_team_asset_location_events')
                 && self::columnExists($pdo, 'dg_team_assets', 'license_plate')
@@ -743,6 +751,7 @@ final class MigrationRunner
             '195_order_job_event_contact.sql' => true,
             '196_team_asset_location.sql' => true,
             '200_order_job_acceptance_proof.sql' => true,
+            '201_order_job_acceptance_signature.sql' => true,
         ];
     }
 
