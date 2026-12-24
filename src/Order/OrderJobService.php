@@ -937,7 +937,7 @@ final class OrderJobService
      *
      * @return array<string, mixed>
      */
-    public static function changeStatus(int $jobId, string $toStatus, ?int $userId = null, ?int $contactId = null): array
+    public static function changeStatus(int $jobId, string $toStatus, ?int $userId = null, ?int $contactId = null, string $note = ''): array
     {
         $job = self::findById($jobId);
         if ($job === null || (int) ($job['id'] ?? 0) < 1) {
@@ -991,7 +991,7 @@ final class OrderJobService
                 'kind' => 'status',
                 'from_value' => $fromStatus,
                 'to_value' => $toStatus,
-                'note' => '',
+                'note' => trim($note),
                 'created_by' => $userId !== null ? $userId : 0,
                 'created_by_contact_id' => $contactId !== null ? $contactId : 0,
             ]);
@@ -1319,6 +1319,92 @@ final class OrderJobService
         }
 
         return ['customer' => $customer, 'owner' => $owner];
+    }
+
+    /**
+     * Stand der Planung. Bezeichnung „Planung“ im Katalog, sonst der Startschlüssel planned.
+     */
+    public static function planningStatusKey(): string
+    {
+        foreach (self::statusCatalog() as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $key = strtolower(trim((string) ($row['key'] ?? '')));
+            $label = mb_strtolower(trim((string) ($row['label'] ?? '')));
+            if ($key !== '' && $label === 'planung') {
+                return $key;
+            }
+        }
+
+        $labels = self::catalogStatusLabels();
+
+        return isset($labels['planned']) ? 'planned' : '';
+    }
+
+    /**
+     * Nach der Angebotsannahme: Kopf falls er fehlt, Stand Neu nach Planung.
+     * Ein schon weitergelaufener Auftrag bleibt stehen. Kein Belegstatus, keine Buchung.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function applyAcceptedOfferPlanning(int $voucherId, ?int $userId = null): ?array
+    {
+        if ($voucherId < 1) {
+            return null;
+        }
+
+        $enabled = false;
+        try {
+            $enabled = OrderFulfillmentSettings::isEnabled();
+        } catch (Throwable) {
+            $enabled = OrderJobRepository::tablesReady();
+        }
+        if (!$enabled) {
+            return null;
+        }
+
+        $job = self::ensureForVoucher($voucherId, $userId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            return null;
+        }
+
+        $jobId = (int) $job['id'];
+        $status = strtolower(trim((string) ($job['fulfillment_status'] ?? self::STATUS_NEW)));
+        if ($status !== self::STATUS_NEW && self::statusRole($status) !== OrderFulfillmentSettings::ROLE_START) {
+            return $job;
+        }
+
+        $target = self::planningStatusKey();
+        if ($target === '' || $target === $status || !self::canTransition($status, $target)) {
+            return $job;
+        }
+
+        try {
+            $changed = self::changeStatus(
+                $jobId,
+                $target,
+                $userId,
+                null,
+                'Automatisch nach der Annahme.'
+            );
+            if (OrderJobRepository::eventsReady()) {
+                OrderJobRepository::insertEvent([
+                    'job_id' => $jobId,
+                    'kind' => 'note',
+                    'from_value' => '',
+                    'to_value' => '',
+                    'note' => 'Automatisch nach der Annahme auf Planung gesetzt.',
+                    'created_by' => $userId !== null ? $userId : 0,
+                ]);
+            }
+
+            return $changed;
+        } catch (Throwable) {
+            $fresh = self::findById($jobId);
+
+            return $fresh ?? $job;
+        }
     }
 
     /**
