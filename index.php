@@ -9238,6 +9238,26 @@ switch ($path) {
                     exit;
                 }
             }
+            $downloadJobPhoto = (int) ($_GET['download_job_photo'] ?? 0);
+            if ($downloadJobPhoto > 0) {
+                try {
+                    OrderJobPhotoStorage::sendDownload($orderJobId, $downloadJobPhoto);
+                } catch (Throwable $e) {
+                    Flash::set('error', OrderUiText::message($e->getMessage()));
+                    header('Location: /app?page=auftrag&id=' . $orderJobId, true, 302);
+                    exit;
+                }
+            }
+            $downloadAcceptanceFile = (int) ($_GET['download_acceptance_file'] ?? 0);
+            if ($downloadAcceptanceFile > 0) {
+                try {
+                    OrderJobAcceptanceFileStorage::sendDownload($orderJobId, $downloadAcceptanceFile);
+                } catch (Throwable $e) {
+                    Flash::set('error', OrderUiText::message($e->getMessage()));
+                    header('Location: /app?page=auftrag&id=' . $orderJobId, true, 302);
+                    exit;
+                }
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_status_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
@@ -9597,7 +9617,8 @@ switch ($path) {
                             $orderJobId,
                             (int) ($_POST['acceptance_item_id'] ?? 0),
                             is_array($_FILES['acceptance_photo'] ?? null) ? $_FILES['acceptance_photo'] : [],
-                            (int) $user->id
+                            (int) $user->id,
+                            is_array($_FILES['acceptance_file'] ?? null) ? $_FILES['acceptance_file'] : []
                         );
                         Flash::set('success', OrderUiText::message('Kriterium erfüllt.'));
                     } catch (Throwable $e) {
@@ -9620,6 +9641,45 @@ switch ($path) {
                             (int) $user->id
                         );
                         Flash::set('success', OrderUiText::message('Foto gespeichert.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_photo_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
+                } else {
+                    try {
+                        OrderJobAcceptanceService::attachJobPhoto(
+                            $orderJobId,
+                            is_array($_FILES['job_photo'] ?? null) ? $_FILES['job_photo'] : [],
+                            (int) $user->id
+                        );
+                        Flash::set('success', OrderUiText::message('Foto am Auftrag gespeichert.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_acceptance_file_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
+                } else {
+                    try {
+                        OrderJobAcceptanceService::attachFile(
+                            $orderJobId,
+                            (int) ($_POST['acceptance_item_id'] ?? 0),
+                            is_array($_FILES['acceptance_file'] ?? null) ? $_FILES['acceptance_file'] : [],
+                            (int) $user->id
+                        );
+                        Flash::set('success', OrderUiText::message('Datei gespeichert.'));
                     } catch (Throwable $e) {
                         Flash::set('error', OrderUiText::message($e->getMessage()));
                     }

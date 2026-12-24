@@ -1,10 +1,16 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/OrderJobAcceptanceFileStorage.php';
+require_once __DIR__ . '/OrderJobPhotoStorage.php';
+
 /**
  * Abnahme je Durchgang am Bearbeitungskopf.
  * Eintritt schreibt die Pflichtvorlage ab. Zusatz kommt am Vorgang dazu.
- * Erfüllung braucht mindestens ein Foto. Offene Pflicht sperrt den Standwechsel, außer zum Abbruch.
+ * Foto am Kriterium, Foto als Nachweis und Datei sind getrennt einstellbar.
+ * Ohne diese Einstellung verlangt das Kriterium kein Foto.
+ * Fehlen die neuen Spalten noch, bleibt die bisherige Fotopflicht.
+ * Offene Pflicht sperrt den Standwechsel, außer zum Abbruch.
  * Die Abnahme bucht nicht und ändert keinen Belegstatus.
  */
 final class OrderJobAcceptanceService
@@ -12,6 +18,11 @@ final class OrderJobAcceptanceService
     public const LABEL_MAX = 120;
     public const ORIGIN_TEMPLATE = 'template';
     public const ORIGIN_MANUAL = 'manual';
+    public const PROOF_CONFIRM = 'confirm';
+    public const PROOF_PHOTO = 'photo';
+    public const PROOF_FILE = 'file';
+
+    private static ?bool $proofColumnsReady = null;
 
     public static function moduleOn(): bool
     {
@@ -35,6 +46,28 @@ final class OrderJobAcceptanceService
         } catch (Throwable) {
             return false;
         }
+    }
+
+    public static function proofColumnsReady(): bool
+    {
+        if (self::$proofColumnsReady !== null) {
+            return self::$proofColumnsReady;
+        }
+        if (!self::tablesReady()) {
+            self::$proofColumnsReady = false;
+
+            return false;
+        }
+        try {
+            Database::pdo()->query(
+                'SELECT proof_kind, requires_photo, requires_file FROM dg_order_job_acceptance_items LIMIT 1'
+            );
+            self::$proofColumnsReady = true;
+        } catch (Throwable) {
+            self::$proofColumnsReady = false;
+        }
+
+        return self::$proofColumnsReady;
     }
 
     /**
@@ -96,11 +129,11 @@ final class OrderJobAcceptanceService
     /**
      * Akte: aktueller Durchgang und frühere Durchgänge. Legt den fehlenden aktuellen Durchgang an.
      *
-     * @return array{current: array<string, mixed>|null, earlier: list<array<string, mixed>>}
+     * @return array{current: array<string, mixed>|null, earlier: list<array<string, mixed>>, job_photos: list<array<string, mixed>>}
      */
     public static function fileForJob(int $jobId, ?int $userId = null): array
     {
-        $empty = ['current' => null, 'earlier' => []];
+        $empty = ['current' => null, 'earlier' => [], 'job_photos' => []];
         if ($jobId < 1 || !self::moduleOn() || !self::tablesReady()) {
             return $empty;
         }
@@ -117,7 +150,11 @@ final class OrderJobAcceptanceService
             $earlier[] = $passage;
         }
 
-        return ['current' => $current, 'earlier' => $earlier];
+        return [
+            'current' => $current,
+            'earlier' => $earlier,
+            'job_photos' => OrderJobPhotoStorage::listForJob($jobId),
+        ];
     }
 
     /**
@@ -144,7 +181,7 @@ final class OrderJobAcceptanceService
             if (empty($item['is_required'])) {
                 continue;
             }
-            if (empty($item['is_fulfilled']) || (int) ($item['photo_count'] ?? 0) < 1) {
+            if (self::itemBlocksChange($item)) {
                 return true;
             }
         }
@@ -187,7 +224,12 @@ final class OrderJobAcceptanceService
             $label,
             false,
             self::ORIGIN_MANUAL,
-            $userId
+            $userId,
+            [
+                'proof_kind' => self::PROOF_CONFIRM,
+                'requires_photo' => false,
+                'requires_file' => false,
+            ]
         );
 
         $item = self::findItem($itemId);
@@ -196,6 +238,26 @@ final class OrderJobAcceptanceService
         }
 
         return $item;
+    }
+
+    /**
+     * Freies Foto am Auftrag. Hängt an keinem Kriterium und erfüllt keines.
+     *
+     * @param array<string, mixed> $fileField $_FILES['job_photo']
+     * @return array<string, mixed>
+     */
+    public static function attachJobPhoto(int $jobId, array $fileField, ?int $userId = null): array
+    {
+        if (!self::moduleOn()) {
+            throw new InvalidArgumentException('Die Abnahme ist ausgeschaltet.');
+        }
+
+        $job = OrderJobRepository::findById($jobId);
+        if ($job === null || (int) ($job['id'] ?? 0) < 1) {
+            throw new InvalidArgumentException('Auftrag nicht gefunden.');
+        }
+
+        return OrderJobPhotoStorage::storeUpload($jobId, $fileField, $userId);
     }
 
     /**
@@ -217,17 +279,40 @@ final class OrderJobAcceptanceService
     }
 
     /**
-     * Kriterium erfüllen. Mindestens ein Foto muss am Kriterium hängen.
+     * Datei am Kriterium. Nur wenn das Kriterium die Datei verlangt.
+     *
+     * @param array<string, mixed> $fileField $_FILES['acceptance_file']
+     * @return array<string, mixed>
+     */
+    public static function attachFile(int $jobId, int $itemId, array $fileField, ?int $userId = null): array
+    {
+        $item = self::requireOpenItem($jobId, $itemId, $userId);
+        if (empty($item['requires_file'])) {
+            throw new InvalidArgumentException('Dieses Kriterium verlangt keine Datei.');
+        }
+
+        return OrderJobAcceptanceFileStorage::storeUpload(
+            $jobId,
+            (int) $item['id'],
+            $fileField,
+            $userId
+        );
+    }
+
+    /**
+     * Kriterium erfüllen. Foto oder Datei nur, wenn das Kriterium sie verlangt.
      * Optionales Upload speichert zuerst und zählt mit.
      *
      * @param array<string, mixed> $fileField $_FILES['acceptance_photo'] oder leer
+     * @param array<string, mixed> $documentField $_FILES['acceptance_file'] oder leer
      * @return array<string, mixed>
      */
     public static function fulfill(
         int $jobId,
         int $itemId,
         array $fileField = [],
-        ?int $userId = null
+        ?int $userId = null,
+        array $documentField = []
     ): array {
         $item = self::requireOpenItem($jobId, $itemId, $userId);
         $itemId = (int) $item['id'];
@@ -235,8 +320,17 @@ final class OrderJobAcceptanceService
         if (self::hasUpload($fileField)) {
             OrderJobAcceptancePhotoStorage::storeUpload($jobId, $itemId, $fileField, $userId);
         }
+        if (self::hasUpload($documentField)) {
+            if (empty($item['requires_file'])) {
+                throw new InvalidArgumentException('Dieses Kriterium verlangt keine Datei.');
+            }
+            OrderJobAcceptanceFileStorage::storeUpload($jobId, $itemId, $documentField, $userId);
+        }
 
-        if (OrderJobAcceptancePhotoStorage::countForItem($itemId) < 1) {
+        if (self::itemNeedsFile($item) && OrderJobAcceptanceFileStorage::countForItem($itemId) < 1) {
+            throw new InvalidArgumentException('Erfüllung braucht die Datei.');
+        }
+        if (self::itemNeedsPhoto($item) && OrderJobAcceptancePhotoStorage::countForItem($itemId) < 1) {
             throw new InvalidArgumentException('Erfüllung braucht mindestens ein Foto.');
         }
 
@@ -317,12 +411,16 @@ final class OrderJobAcceptanceService
             return [];
         }
 
+        $columns = self::proofColumnsReady()
+            ? 'id, passage_id, label, is_required, origin, proof_kind, requires_photo, requires_file, is_fulfilled,
+                    fulfilled_by, fulfilled_at, created_at, created_by'
+            : 'id, passage_id, label, is_required, origin, is_fulfilled,
+                    fulfilled_by, fulfilled_at, created_at, created_by';
         $stmt = Database::pdo()->prepare(
-            'SELECT id, passage_id, label, is_required, origin, is_fulfilled,
-                    fulfilled_by, fulfilled_at, created_at, created_by
+            "SELECT {$columns}
              FROM dg_order_job_acceptance_items
              WHERE passage_id = :passage
-             ORDER BY id ASC'
+             ORDER BY id ASC"
         );
         $stmt->execute(['passage' => $passageId]);
 
@@ -334,14 +432,16 @@ final class OrderJobAcceptanceService
             $raw[] = $row;
         }
 
-        $photoMap = OrderJobAcceptancePhotoStorage::mapForItems(array_map(
+        $itemIds = array_map(
             static fn (array $row): int => (int) ($row['id'] ?? 0),
             $raw
-        ));
+        );
+        $photoMap = OrderJobAcceptancePhotoStorage::mapForItems($itemIds);
+        $fileMap = OrderJobAcceptanceFileStorage::mapForItems($itemIds);
 
         $rows = [];
         foreach ($raw as $row) {
-            $rows[] = self::normalizeItem($row, $photoMap);
+            $rows[] = self::normalizeItem($row, $photoMap, $fileMap);
         }
 
         return $rows;
@@ -356,12 +456,16 @@ final class OrderJobAcceptanceService
             return null;
         }
 
+        $columns = self::proofColumnsReady()
+            ? 'id, passage_id, label, is_required, origin, proof_kind, requires_photo, requires_file, is_fulfilled,
+                    fulfilled_by, fulfilled_at, created_at, created_by'
+            : 'id, passage_id, label, is_required, origin, is_fulfilled,
+                    fulfilled_by, fulfilled_at, created_at, created_by';
         $stmt = Database::pdo()->prepare(
-            'SELECT id, passage_id, label, is_required, origin, is_fulfilled,
-                    fulfilled_by, fulfilled_at, created_at, created_by
+            "SELECT {$columns}
              FROM dg_order_job_acceptance_items
              WHERE id = :id
-             LIMIT 1'
+             LIMIT 1"
         );
         $stmt->execute(['id' => $itemId]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -369,23 +473,36 @@ final class OrderJobAcceptanceService
             return null;
         }
 
-        $photoMap = OrderJobAcceptancePhotoStorage::mapForItems([(int) ($row['id'] ?? 0)]);
+        $itemId = (int) ($row['id'] ?? 0);
+        $photoMap = OrderJobAcceptancePhotoStorage::mapForItems([$itemId]);
+        $fileMap = OrderJobAcceptanceFileStorage::mapForItems([$itemId]);
 
-        return self::normalizeItem($row, $photoMap);
+        return self::normalizeItem($row, $photoMap, $fileMap);
     }
 
     /**
      * @param array<string, mixed> $row
      * @param array<int, list<array<string, mixed>>> $photoMap
+     * @param array<int, list<array<string, mixed>>> $fileMap
      * @return array<string, mixed>
      */
-    private static function normalizeItem(array $row, array $photoMap = []): array
+    private static function normalizeItem(array $row, array $photoMap = [], array $fileMap = []): array
     {
         $required = (int) ($row['is_required'] ?? 0) === 1;
         $origin = (string) ($row['origin'] ?? '');
         $fulfilled = (int) ($row['is_fulfilled'] ?? 0) === 1;
         $itemId = (int) ($row['id'] ?? 0);
         $photos = $photoMap[$itemId] ?? [];
+        $files = $fileMap[$itemId] ?? [];
+        $legacy = !self::proofColumnsReady();
+        $proof = $legacy
+            ? [
+                'proof_kind' => self::PROOF_PHOTO,
+                'requires_photo' => true,
+                'requires_file' => false,
+            ]
+            : OrderFulfillmentSettings::normalizeAcceptanceProof($row);
+        $kindLabels = OrderFulfillmentSettings::acceptanceProofKindLabels();
 
         return [
             'id' => $itemId,
@@ -394,15 +511,63 @@ final class OrderJobAcceptanceService
             'is_required' => $required,
             'kind_label' => $required ? 'Pflicht' : 'Zusatz',
             'origin' => $origin,
+            'proof_kind' => $proof['proof_kind'],
+            'proof_kind_label' => $kindLabels[$proof['proof_kind']] ?? 'Bestätigung',
+            'requires_photo' => $proof['requires_photo'],
+            'requires_file' => $proof['requires_file'],
             'is_fulfilled' => $fulfilled,
             'status_label' => $fulfilled ? 'Erfüllt' : 'Offen',
             'fulfilled_by' => (int) ($row['fulfilled_by'] ?? 0),
             'fulfilled_at' => (string) ($row['fulfilled_at'] ?? ''),
             'photos' => $photos,
             'photo_count' => count($photos),
+            'files' => $files,
+            'file_count' => count($files),
             'created_at' => (string) ($row['created_at'] ?? ''),
             'created_by' => (int) ($row['created_by'] ?? 0),
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $item
+     */
+    private static function itemNeedsPhoto(array $item): bool
+    {
+        if (!self::proofColumnsReady()) {
+            return true;
+        }
+
+        return !empty($item['requires_photo']) || (string) ($item['proof_kind'] ?? '') === self::PROOF_PHOTO;
+    }
+
+    /**
+     * @param array<string, mixed> $item
+     */
+    private static function itemNeedsFile(array $item): bool
+    {
+        if (!self::proofColumnsReady()) {
+            return false;
+        }
+
+        return !empty($item['requires_file']) || (string) ($item['proof_kind'] ?? '') === self::PROOF_FILE;
+    }
+
+    /**
+     * @param array<string, mixed> $item
+     */
+    private static function itemBlocksChange(array $item): bool
+    {
+        if (empty($item['is_fulfilled'])) {
+            return true;
+        }
+        if (self::itemNeedsPhoto($item) && (int) ($item['photo_count'] ?? 0) < 1) {
+            return true;
+        }
+        if (self::itemNeedsFile($item) && (int) ($item['file_count'] ?? 0) < 1) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -500,20 +665,27 @@ final class OrderJobAcceptanceService
 
     private static function copyTemplates(int $passageId, string $status, ?int $userId): void
     {
-        foreach (self::requiredTemplateLabels($status) as $label) {
-            self::insertItem($passageId, $label, true, self::ORIGIN_TEMPLATE, $userId);
+        foreach (self::requiredTemplateRows($status) as $row) {
+            self::insertItem(
+                $passageId,
+                (string) ($row['label'] ?? ''),
+                true,
+                self::ORIGIN_TEMPLATE,
+                $userId,
+                $row
+            );
         }
     }
 
     private static function statusHasRequiredTemplate(string $status): bool
     {
-        return self::requiredTemplateLabels($status) !== [];
+        return self::requiredTemplateRows($status) !== [];
     }
 
     /**
-     * @return list<string>
+     * @return list<array<string, mixed>>
      */
-    private static function requiredTemplateLabels(string $status): array
+    private static function requiredTemplateRows(string $status): array
     {
         $status = self::normalizeStatus($status);
         if ($status === '') {
@@ -525,7 +697,7 @@ final class OrderJobAcceptanceService
             ? $config['acceptance_templates']
             : [];
 
-        $labels = [];
+        $rows = [];
         foreach ($templates as $row) {
             if (!is_array($row)) {
                 continue;
@@ -537,26 +709,50 @@ final class OrderJobAcceptanceService
             if ($label === '') {
                 continue;
             }
-            $labels[] = $label;
+            $proof = OrderFulfillmentSettings::normalizeAcceptanceProof($row);
+            $rows[] = [
+                'label' => $label,
+                'proof_kind' => $proof['proof_kind'],
+                'requires_photo' => $proof['requires_photo'],
+                'requires_file' => $proof['requires_file'],
+            ];
         }
 
-        return $labels;
+        return $rows;
     }
 
+    /**
+     * @param array<string, mixed> $proof
+     */
     private static function insertItem(
         int $passageId,
         string $label,
         bool $required,
         string $origin,
-        ?int $userId
+        ?int $userId,
+        array $proof = []
     ): int {
-        $stmt = Database::pdo()->prepare(
-            'INSERT INTO dg_order_job_acceptance_items (
-                passage_id, label, is_required, origin, created_by
-            ) VALUES (
-                :passage_id, :label, :is_required, :origin, :created_by
-            )'
-        );
+        $normalized = OrderFulfillmentSettings::normalizeAcceptanceProof($proof);
+        if (self::proofColumnsReady()) {
+            $stmt = Database::pdo()->prepare(
+                'INSERT INTO dg_order_job_acceptance_items (
+                    passage_id, label, is_required, origin, proof_kind, requires_photo, requires_file, created_by
+                ) VALUES (
+                    :passage_id, :label, :is_required, :origin, :proof_kind, :requires_photo, :requires_file, :created_by
+                )'
+            );
+            $stmt->bindValue('proof_kind', $normalized['proof_kind']);
+            $stmt->bindValue('requires_photo', $normalized['requires_photo'] ? 1 : 0, PDO::PARAM_INT);
+            $stmt->bindValue('requires_file', $normalized['requires_file'] ? 1 : 0, PDO::PARAM_INT);
+        } else {
+            $stmt = Database::pdo()->prepare(
+                'INSERT INTO dg_order_job_acceptance_items (
+                    passage_id, label, is_required, origin, created_by
+                ) VALUES (
+                    :passage_id, :label, :is_required, :origin, :created_by
+                )'
+            );
+        }
         $stmt->bindValue('passage_id', $passageId, PDO::PARAM_INT);
         $stmt->bindValue('label', $label);
         $stmt->bindValue('is_required', $required ? 1 : 0, PDO::PARAM_INT);

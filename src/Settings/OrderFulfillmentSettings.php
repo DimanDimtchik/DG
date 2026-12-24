@@ -73,7 +73,7 @@ final class OrderFulfillmentSettings
             'dispatch' => 'Termin und Person am Vorgang. Der Kalender bleibt die Quelle der Termine.',
             'time_material' => 'Stunden und Materialverbrauch am Vorgang.',
             'equipment' => 'Fahrzeug, Gerät und Sonstiges aus dem Team-Inventar am Vorgang.',
-            'checklist' => 'Abnahme je Bearbeitungsstand. Pflichtkriterien stehen in den Einstellungen, Zusatz am Vorgang. Nachweis mit Foto.',
+            'checklist' => 'Abnahme je Bearbeitungsstand. Pflichtkriterien stehen in den Einstellungen, Zusatz am Vorgang. Foto am Auftrag, Foto am Kriterium oder Datei je nach Einstellung.',
             'milestones' => 'Leistungsstand neben Abschlag und Schlussrechnung, ohne neue Belegart.',
             'production' => 'Arbeitsplatz, Rezeptur und Linienstand lesen. Keine Maschinensteuerung.',
             'customer_status' => 'Freigegebener Stand und Termin per Link, ohne Login.',
@@ -220,7 +220,7 @@ final class OrderFulfillmentSettings
      * Fehlender Katalog gilt als Startkatalog. Eine vorhandene Spaltenwahl wird zur Sichtbarkeit.
      *
      * @param array<string, mixed> $stored
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int}>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>}
      */
     public static function normalize(array $stored): array
     {
@@ -637,7 +637,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int}>, used_status_keys: list<string>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>, used_status_keys: list<string>}
      */
     public static function forForm(): array
     {
@@ -649,7 +649,7 @@ final class OrderFulfillmentSettings
     }
 
     /**
-     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int}>}
+     * @return array{enabled: bool, modules: array<string, bool>, board_columns: list<string>, status_catalog: list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}>, labor_rate: string, acceptance_templates: list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>}
      */
     public static function config(): array
     {
@@ -706,7 +706,7 @@ final class OrderFulfillmentSettings
      * Unbekannter Stand fällt weg. Ausgeblendeter Stand behält seine Vorlage.
      *
      * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
-     * @return list<array{status_key: string, label: string, sort: int}>
+     * @return list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>
      */
     public static function normalizeAcceptanceTemplates(mixed $raw, array $catalog): array
     {
@@ -733,10 +733,14 @@ final class OrderFulfillmentSettings
                 continue;
             }
             $sort = (int) ($entry['sort'] ?? 0);
+            $proof = self::normalizeAcceptanceProof($entry);
             $items[] = [
                 'status_key' => $statusKey,
                 'label' => $label,
                 'sort' => $sort > 0 ? $sort : (count($items) + 1),
+                'proof_kind' => $proof['proof_kind'],
+                'requires_photo' => $proof['requires_photo'],
+                'requires_file' => $proof['requires_file'],
             ];
         }
 
@@ -768,6 +772,9 @@ final class OrderFulfillmentSettings
                 'status_key' => $statusKey,
                 'label' => $item['label'],
                 'sort' => $counts[$statusKey],
+                'proof_kind' => $item['proof_kind'],
+                'requires_photo' => $item['requires_photo'],
+                'requires_file' => $item['requires_file'],
             ];
         }
 
@@ -777,13 +784,15 @@ final class OrderFulfillmentSettings
     /**
      * @param array<string, mixed> $input
      * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
-     * @return list<array{status_key: string, label: string, sort: int}>
+     * @return list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>
      */
     public static function acceptanceFromPost(array $input, array $catalog): array
     {
         $statuses = is_array($input['acceptance_status'] ?? null) ? $input['acceptance_status'] : [];
         $labels = is_array($input['acceptance_label'] ?? null) ? $input['acceptance_label'] : [];
         $sorts = is_array($input['acceptance_sort'] ?? null) ? $input['acceptance_sort'] : [];
+        $kinds = is_array($input['acceptance_proof_kind'] ?? null) ? $input['acceptance_proof_kind'] : [];
+        $photos = is_array($input['acceptance_requires_photo'] ?? null) ? $input['acceptance_requires_photo'] : [];
         $removeIn = is_array($input['acceptance_remove'] ?? null) ? $input['acceptance_remove'] : [];
 
         $rows = [];
@@ -795,6 +804,8 @@ final class OrderFulfillmentSettings
                 'status_key' => (string) ($statuses[$index] ?? ''),
                 'label' => (string) $label,
                 'sort' => (int) ($sorts[$index] ?? 0),
+                'proof_kind' => (string) ($kinds[$index] ?? 'confirm'),
+                'requires_photo' => !empty($photos[$index]),
             ];
         }
 
@@ -804,10 +815,53 @@ final class OrderFulfillmentSettings
                 'status_key' => (string) ($input['acceptance_new_status'] ?? ''),
                 'label' => $newLabel,
                 'sort' => (int) ($input['acceptance_new_sort'] ?? 0),
+                'proof_kind' => (string) ($input['acceptance_new_proof_kind'] ?? 'confirm'),
+                'requires_photo' => !empty($input['acceptance_new_requires_photo']),
             ];
         }
 
         return self::normalizeAcceptanceTemplates($rows, $catalog);
+    }
+
+    /**
+     * @param array<string, mixed> $entry
+     * @return array{proof_kind: string, requires_photo: bool, requires_file: bool}
+     */
+    public static function normalizeAcceptanceProof(array $entry): array
+    {
+        $kind = strtolower(trim((string) ($entry['proof_kind'] ?? 'confirm')));
+        if (!in_array($kind, ['confirm', 'photo', 'file'], true)) {
+            $kind = 'confirm';
+        }
+        $requiresPhoto = !empty($entry['requires_photo']);
+        if ($kind === 'photo') {
+            $requiresPhoto = true;
+        }
+        if ($kind === 'file') {
+            return [
+                'proof_kind' => 'file',
+                'requires_photo' => $requiresPhoto,
+                'requires_file' => true,
+            ];
+        }
+
+        return [
+            'proof_kind' => $kind,
+            'requires_photo' => $requiresPhoto,
+            'requires_file' => false,
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function acceptanceProofKindLabels(): array
+    {
+        return [
+            'confirm' => 'Bestätigung',
+            'photo' => 'Foto hochladen',
+            'file' => 'Datei',
+        ];
     }
 
     private static function normalizeAcceptanceLabel(string $label): string

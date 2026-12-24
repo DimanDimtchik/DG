@@ -66,6 +66,7 @@ $orderJobAcceptance = $showAcceptance
     : ['current' => null, 'earlier' => []];
 $orderJobAcceptanceCurrent = is_array($orderJobAcceptance['current'] ?? null) ? $orderJobAcceptance['current'] : null;
 $orderJobAcceptanceEarlier = is_array($orderJobAcceptance['earlier'] ?? null) ? $orderJobAcceptance['earlier'] : [];
+$orderJobPhotos = is_array($orderJobAcceptance['job_photos'] ?? null) ? $orderJobAcceptance['job_photos'] : [];
 $showProduction = $file !== [] && $jobId > 0 && OrderJobProductionService::visible();
 $orderJobWorkplaceRows = $showProduction ? OrderJobProductionService::listWorkplacesForJob($jobId) : [];
 $orderJobBookingRows = $showProduction ? OrderJobProductionService::listBookingsForJob($jobId) : [];
@@ -1139,11 +1140,11 @@ $fmtDateTime = static function (string $iso): string {
       <?php if ($showAcceptance) : ?>
         <?php
           $acceptancePhotoAccept = OrderJobAcceptancePhotoStorage::acceptAttribute();
+          $acceptanceFileAccept = OrderJobAcceptanceFileStorage::acceptAttribute();
+          $jobPhotoAccept = OrderJobPhotoStorage::acceptAttribute();
           $acceptancePhotoActions = static function (array $row) use ($jobId): string {
               $photos = is_array($row['photos'] ?? null) ? $row['photos'] : [];
-              if ($photos === []) {
-                  return '<span class="dg-muted">' . OrderUiText::e('Kein Foto') . '</span>';
-              }
+              $files = is_array($row['files'] ?? null) ? $row['files'] : [];
               $html = '';
               foreach ($photos as $photo) {
                   if (!is_array($photo)) {
@@ -1160,8 +1161,33 @@ $fmtDateTime = static function (string $iso): string {
                       '/app?page=auftrag&id=' . $jobId . '&download_acceptance_photo=' . $photoId
                   );
               }
+              foreach ($files as $fileRow) {
+                  if (!is_array($fileRow)) {
+                      continue;
+                  }
+                  $fileId = (int) ($fileRow['id'] ?? 0);
+                  if ($fileId < 1) {
+                      continue;
+                  }
+                  $name = trim((string) ($fileRow['original_name'] ?? ''));
+                  $label = $name !== '' ? $name : OrderUiText::shown('Datei');
+                  $html .= CrmDataTable::actionButton(
+                      $label,
+                      '/app?page=auftrag&id=' . $jobId . '&download_acceptance_file=' . $fileId
+                  );
+              }
 
-              return $html !== '' ? $html : '<span class="dg-muted">' . OrderUiText::e('Kein Foto') . '</span>';
+              if ($html !== '') {
+                  return $html;
+              }
+              if (!empty($row['requires_file'])) {
+                  return '<span class="dg-muted">' . OrderUiText::e('Keine Datei') . '</span>';
+              }
+              if (!empty($row['requires_photo'])) {
+                  return '<span class="dg-muted">' . OrderUiText::e('Kein Foto') . '</span>';
+              }
+
+              return '<span class="dg-muted">' . OrderUiText::e('Kein Nachweis') . '</span>';
           };
           $acceptanceColumns = [
               [
@@ -1178,8 +1204,16 @@ $fmtDateTime = static function (string $iso): string {
                   'label' => OrderUiText::shown('Art'),
                   'cell' => static function (array $row): string {
                       $kind = trim((string) ($row['kind_label'] ?? ''));
+                      $proof = trim((string) ($row['proof_kind_label'] ?? ''));
+                      $text = $kind;
+                      if ($proof !== '') {
+                          $text = $text !== '' ? $text . ' · ' . $proof : $proof;
+                      }
+                      if (!empty($row['requires_photo']) && (string) ($row['proof_kind'] ?? '') !== 'photo') {
+                          $text .= ' · ' . OrderUiText::shown('Foto als Nachweis');
+                      }
 
-                      return View::escape($kind !== '' ? OrderUiText::shown($kind) : '—');
+                      return View::escape($text !== '' ? OrderUiText::shown($text) : '—');
                   },
               ],
               [
@@ -1195,7 +1229,50 @@ $fmtDateTime = static function (string $iso): string {
         ?>
         <section class="dg-panel">
           <h2 class="dg-subsection-title"><?= OrderUiText::e('Abnahme') ?></h2>
-          <p class="dg-field-hint"><?= OrderUiText::e('Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Erfüllung braucht mindestens ein Foto. Die Abnahme bucht nicht.') ?></p>
+          <p class="dg-field-hint"><?= OrderUiText::e('Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Ein Foto kann frei am Auftrag liegen. Bestätigung ohne Foto ist erlaubt, außer das Kriterium verlangt Foto oder Datei. Die Abnahme bucht nicht.') ?></p>
+          <h3 class="dg-subsection-title"><?= OrderUiText::e('Fotos am Auftrag') ?></h3>
+          <p class="dg-field-hint"><?= OrderUiText::e('Freies Foto am Auftrag, ohne an einem Kriterium zu hängen. JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar.') ?></p>
+          <?php if ($orderJobPhotos === []) : ?>
+            <p class="dg-field-hint"><?= OrderUiText::e('Noch kein freies Foto am Auftrag.') ?></p>
+          <?php else : ?>
+            <div class="dg-btn-row">
+              <?php foreach ($orderJobPhotos as $jobPhoto) : ?>
+                <?php
+                  if (!is_array($jobPhoto)) {
+                      continue;
+                  }
+                  $jobPhotoId = (int) ($jobPhoto['id'] ?? 0);
+                  if ($jobPhotoId < 1) {
+                      continue;
+                  }
+                  $jobPhotoName = trim((string) ($jobPhoto['original_name'] ?? ''));
+                  $jobPhotoLabel = $jobPhotoName !== '' ? $jobPhotoName : OrderUiText::shown('Foto');
+                ?>
+                <a class="dg-button dg-button--small" href="<?= View::escape('/app?page=auftrag&id=' . $jobId . '&download_job_photo=' . $jobPhotoId) ?>"><?= View::escape($jobPhotoLabel) ?></a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+          <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
+            <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+            <input type="hidden" name="id" value="<?= $jobId ?>">
+            <input type="hidden" name="order_job_photo_save" value="1">
+            <div class="dg-form-grid">
+              <label class="dg-field dg-field--wide">
+                <span><?= OrderUiText::e('Foto am Auftrag') ?></span>
+                <input type="file" name="job_photo" accept="<?= View::escape($jobPhotoAccept) ?>" required>
+              </label>
+              <?php
+              $helpFieldPage = 'auftrag';
+              $helpFieldTab = '';
+              $helpFieldName = 'job_photo';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-actions">
+              <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Foto am Auftrag speichern') ?></button>
+            </div>
+          </form>
           <?php if ($orderJobAcceptanceCurrent === null) : ?>
             <p class="dg-field-hint"><?= OrderUiText::e('Für diesen Auftrag ist noch kein Durchgang angelegt.') ?></p>
           <?php else : ?>
@@ -1228,8 +1305,12 @@ $fmtDateTime = static function (string $iso): string {
                 }
                 $acceptanceItemLabel = trim((string) ($acceptanceItem['label'] ?? ''));
                 $acceptanceItemFulfilled = !empty($acceptanceItem['is_fulfilled']);
+                $acceptanceItemNeedsPhoto = !empty($acceptanceItem['requires_photo']);
+                $acceptanceItemNeedsFile = !empty($acceptanceItem['requires_file']);
+                $acceptanceItemTitle = $acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium');
               ?>
               <?php if ($acceptanceItemFulfilled) : ?>
+                <?php if ($acceptanceItemNeedsPhoto || (int) ($acceptanceItem['photo_count'] ?? 0) > 0) : ?>
                 <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
                   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                   <input type="hidden" name="id" value="<?= $jobId ?>">
@@ -1237,7 +1318,7 @@ $fmtDateTime = static function (string $iso): string {
                   <input type="hidden" name="order_job_acceptance_photo_save" value="1">
                   <div class="dg-form-grid">
                     <label class="dg-field dg-field--wide">
-                      <span><?= OrderUiText::e('Weiteres Foto') ?> · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium')) ?></span>
+                      <span><?= OrderUiText::e('Weiteres Foto') ?> · <?= View::escape($acceptanceItemTitle) ?></span>
                       <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
                     </label>
                     <?php
@@ -1253,15 +1334,58 @@ $fmtDateTime = static function (string $iso): string {
                     <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Foto anhängen') ?></button>
                   </div>
                 </form>
+                <?php endif; ?>
+                <?php if ($acceptanceItemNeedsFile) : ?>
+                <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
+                  <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+                  <input type="hidden" name="id" value="<?= $jobId ?>">
+                  <input type="hidden" name="acceptance_item_id" value="<?= $acceptanceItemId ?>">
+                  <input type="hidden" name="order_job_acceptance_file_save" value="1">
+                  <div class="dg-form-grid">
+                    <label class="dg-field dg-field--wide">
+                      <span><?= OrderUiText::e('Weitere Datei') ?> · <?= View::escape($acceptanceItemTitle) ?></span>
+                      <input type="file" name="acceptance_file" accept="<?= View::escape($acceptanceFileAccept) ?>" required>
+                    </label>
+                    <?php
+                    $helpFieldPage = 'auftrag';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'acceptance_file';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
+                  <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG, WebP oder PDF, höchstens 25 MB. Frühere Dateien bleiben lesbar.') ?></p>
+                  <div class="dg-form-actions">
+                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Datei anhängen') ?></button>
+                  </div>
+                </form>
+                <?php endif; ?>
               <?php else : ?>
                 <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
                   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                   <input type="hidden" name="id" value="<?= $jobId ?>">
                   <input type="hidden" name="acceptance_item_id" value="<?= $acceptanceItemId ?>">
                   <input type="hidden" name="order_job_acceptance_fulfill" value="1">
+                  <?php if ($acceptanceItemNeedsFile) : ?>
                   <div class="dg-form-grid">
                     <label class="dg-field dg-field--wide">
-                      <span><?= OrderUiText::e('Foto zur Erfüllung') ?> · <?= View::escape($acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium')) ?></span>
+                      <span><?= OrderUiText::e('Datei zur Erfüllung') ?> · <?= View::escape($acceptanceItemTitle) ?></span>
+                      <input type="file" name="acceptance_file" accept="<?= View::escape($acceptanceFileAccept) ?>" required>
+                    </label>
+                    <?php
+                    $helpFieldPage = 'auftrag';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'acceptance_file';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
+                  <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG, WebP oder PDF, höchstens 25 MB. Ohne Datei bleibt das Kriterium offen.') ?></p>
+                  <?php endif; ?>
+                  <?php if ($acceptanceItemNeedsPhoto) : ?>
+                  <div class="dg-form-grid">
+                    <label class="dg-field dg-field--wide">
+                      <span><?= OrderUiText::e('Foto zur Erfüllung') ?> · <?= View::escape($acceptanceItemTitle) ?></span>
                       <input type="file" name="acceptance_photo" accept="<?= View::escape($acceptancePhotoAccept) ?>" required>
                     </label>
                     <?php
@@ -1273,8 +1397,12 @@ $fmtDateTime = static function (string $iso): string {
                     ?>
                   </div>
                   <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen.') ?></p>
+                  <?php endif; ?>
+                  <?php if (!$acceptanceItemNeedsPhoto && !$acceptanceItemNeedsFile) : ?>
+                  <p class="dg-field-hint"><?= OrderUiText::e('Bestätigung ohne Foto.') ?> · <?= View::escape($acceptanceItemTitle) ?></p>
+                  <?php endif; ?>
                   <div class="dg-form-actions">
-                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Mit Foto erfüllen') ?></button>
+                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e($acceptanceItemNeedsPhoto ? 'Mit Foto erfüllen' : ($acceptanceItemNeedsFile ? 'Mit Datei erfüllen' : 'Bestätigen')) ?></button>
                   </div>
                 </form>
               <?php endif; ?>

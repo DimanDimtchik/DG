@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. Als Nächstes **HP6**. Letzte Migration auf diesem Stand: `199_website_form_submission_customer.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. Als Nächstes **HP7**. Letzte Migration auf diesem Stand: `200_order_job_acceptance_proof.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -104,7 +104,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP3 | [x] 2026-12-24 Anhänge an den Kunden | 🔴 | `bin/hausmeister-probe-hp3-selftest.php` |
 | HP4 | [x] 2026-12-24 Dieselbe Übernahme am Formular-Eingang | 🟡 | `bin/hausmeister-probe-hp4-selftest.php` |
 | HP5 | [x] 2026-12-24 Annahme setzt den Auftrag auf Planung | 🔴 | `bin/hausmeister-probe-hp5-selftest.php` |
-| HP6 | [ ] Foto am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp6-selftest.php` |
+| HP6 | [x] 2026-12-24 Foto am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp6-selftest.php` |
 | HP7 | [ ] Unterschrift am Auftrag und am Kriterium | 🔴 | `bin/hausmeister-probe-hp7-selftest.php` |
 | HP8 | [ ] Reklamation mit kostenloser Nachbesserung | 🔴 | `bin/hausmeister-probe-hp8-selftest.php` |
 | HP9 | [ ] Stamm auf Dev | 🟡 | HTTP Dev |

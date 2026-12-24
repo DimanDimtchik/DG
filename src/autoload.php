@@ -507,6 +507,8 @@ spl_autoload_register(static function (string $class): void {
         'OrderJobDispatchService' => '/src/Order/OrderJobDispatchService.php',
         'OrderJobAcceptanceService' => '/src/Order/OrderJobAcceptanceService.php',
         'OrderJobAcceptancePhotoStorage' => '/src/Order/OrderJobAcceptancePhotoStorage.php',
+        'OrderJobAcceptanceFileStorage' => '/src/Order/OrderJobAcceptanceFileStorage.php',
+        'OrderJobPhotoStorage' => '/src/Order/OrderJobPhotoStorage.php',
         'OrderJobMilestoneService' => '/src/Order/OrderJobMilestoneService.php',
         'OrderJobProductionService' => '/src/Order/OrderJobProductionService.php',
         'OrderJobCustomerTokenService' => '/src/Order/OrderJobCustomerTokenService.php',

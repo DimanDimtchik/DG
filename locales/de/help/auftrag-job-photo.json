@@ -1,0 +1,17 @@
+{
+    "id": "auftrag-job-photo",
+    "label": "Foto am Auftrag",
+    "bereich": "Auftrag",
+    "feld": "Eingabe",
+    "typ": "Datei",
+    "muster": "",
+    "validierung": "Die Maske kennzeichnet das Feld als Pflicht.",
+    "zweck": "Foto am Auftrag gehört zum Bereich Auftrag. Der Wert wird unter Auftrag eingetragen oder geändert. Der Hilfe-Eintrag beschreibt das Feld so, wie die Maske es zeigt.",
+    "abhaengigkeiten": [
+        "Auftrag",
+        "Programm"
+    ],
+    "pflegeort_text": "Auftrag",
+    "pflegeort_href": "\/app?page=auftrag",
+    "videos": []
+}
