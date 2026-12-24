@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. **HP10 ✅** Probefall mit Bildanhang. **HP11 ✅** Probefall andere Arbeit. **HP12 ✅** Reklamationsfall. **HP13 ✅** Dezember-Menge. Als Nächstes **HP14**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-24** — **HP0–HP14 ✅** Closeout. Serie **HP0–HP14 ✅**. Smoke Mensch auf Dev, Liste in diesem Plan. Kein Ausrollen in HP14. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -112,7 +112,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP11 | [x] 2026-12-24 Probefall andere Arbeit | 🔴 | HTTP Dev |
 | HP12 | [x] 2026-12-24 Reklamationsfall | 🔴 | HTTP Dev |
 | HP13 | [x] 2026-12-24 Dezember-Menge | 🔴 | HTTP Dev |
-| HP14 | [ ] Closeout | 🟢 | — |
+| HP14 | [x] 2026-12-24 Closeout | 🟢 | — |
 
 ---
 
@@ -233,12 +233,13 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 
 - Status im Plan, Smoke-Liste, Verweis in `TODOS.md`.
 - Kein Ausrollen in dieser ID.
+- Erledigt. Alle Statuszeilen `[x]`. Links und genannte Selftests sowie Migrationen `198` bis `202` liegen im Baum. Smoke Mensch bleibt die Liste unten; Abnahme auf Dev `ganz-om.de`. Kein Ausrollen.
 
 ---
 
 ## Smoke Mensch auf Dev
 
-Nach dem Hochladen, am Blockende:
+Dev ist `ganz-om.de`. Die Abnahme macht der Mensch. Offline-Selftests ersetzen diese Stichprobe nicht. Kein Ausrollen in HP14.
 
 1. Formular mit Bild senden. Mail enthält das Bild.
 2. Mail lesen, **Kunde anlegen**. Name, E-Mail, Telefon, Anschrift, Text und Bild sind am Kunden.
@@ -248,6 +249,7 @@ Nach dem Hochladen, am Blockende:
 6. Ohne Kundenunterschrift am Auftragsende geht der Auftrag nicht weiter. Ein Kriterium mit zusätzlicher Unterschrift bleibt ohne diese Unterschrift offen.
 7. Rechnung, Zahlung, Abschluss.
 8. Reklamation mit alter Rechnung. Nachbesserung ohne neue Kundenrechnung.
+9. Dezember: 17 Planungstage, je Team ein oder zwei Aufträge, drei bis vier Aufträge je Kunde. Freitag nur interne Kalendereinträge. 24. und 31. ohne Kundeneinsatz.
 
 ---
 
