@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. **HP10 ✅** Probefall mit Bildanhang. **HP11 ✅** Probefall andere Arbeit. Als Nächstes **HP12**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. **HP10 ✅** Probefall mit Bildanhang. **HP11 ✅** Probefall andere Arbeit. **HP12 ✅** Reklamationsfall. Als Nächstes **HP13**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -110,7 +110,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP9 | [x] 2026-12-24 Stamm auf Dev | 🟡 | HTTP Dev |
 | HP10 | [x] 2026-12-24 Probefall mit Bildanhang | 🔴 | HTTP Dev · `bin/hausmeister-probe-hp10-selftest.php` |
 | HP11 | [x] 2026-12-24 Probefall andere Arbeit | 🔴 | HTTP Dev |
-| HP12 | [ ] Reklamationsfall | 🔴 | HTTP Dev |
+| HP12 | [x] 2026-12-24 Reklamationsfall | 🔴 | HTTP Dev |
 | HP13 | [ ] Dezember-Menge | 🔴 | HTTP Dev |
 | HP14 | [ ] Closeout | 🟢 | — |
 
@@ -219,6 +219,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 - Kunde sendet die Beschwerde mit der alten Rechnung als Anhang.
 - Kunde ist schon da: Mail verknüpfen, Anhang an den Kunden.
 - Reklamation anlegen, Nachbesserung kostenlos, eigener Termin, Abnahme mit Unterschrift, Abschluss ohne neue Kundenrechnung.
+- HTTP 2026-12-24 auf Dev: Formular mit `rechnung-18-hp12.pdf` zur Rechnung 18. Die Mail kam zuerst mit dem Firmenkontakt verknüpft an, weil der Absender das Firmenpostfach ist. Nach dem Lösen verknüpft **Kunde anlegen** denselben Kunden und legt die Rechnung an der Akte ab. Reklamation RK-2026-0001, kostenlose Nachbesserung mit Betrag 0, eigener Termin am Mittwoch 30.12.2026 10:00, Team Süd, Fahrzeug und Gerät. Ohne Kundenunterschrift am Auftrag bleibt der Abschluss gesperrt. Nach der Unterschrift sind Nachbesserung und Reklamation abgeschlossen. Der Kunde behält die eine Rechnung 18 über 75,00 €. Die Folgerechnung zur Nachbesserung wird abgelehnt. Die Abnahmevorlagen stehen danach wieder auf dem vorherigen Stand. Browsergang am Blockende.
 
 ### HP13 — Dezember-Menge
 
