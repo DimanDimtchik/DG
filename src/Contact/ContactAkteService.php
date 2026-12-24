@@ -81,6 +81,26 @@ final class ContactAkteService
             }
         }
 
+        if (Database::isConfigured() && class_exists('ContactMailFileStorage')) {
+            foreach (ContactMailFileStorage::listForContact($contactId) as $row) {
+                $fileId = (int) ($row['id'] ?? 0);
+                if ($fileId < 1) {
+                    continue;
+                }
+                $documents[] = [
+                    'kind' => 'mail_file',
+                    'kind_label' => 'Anhang',
+                    'date' => (string) ($row['created_at'] ?? ''),
+                    'title' => trim((string) ($row['original_name'] ?? '')) !== ''
+                        ? (string) $row['original_name']
+                        : 'Anhang #' . $fileId,
+                    'meta' => 'Kopie aus der Mail',
+                    'url' => ContactMailFileStorage::downloadUrl($contactId, $fileId),
+                    'url_label' => 'Download',
+                ];
+            }
+        }
+
         if ($canHr) {
             foreach (EmployeeDocuments::listUploaded($contact->employeeFiles) as $file) {
                 $fileIndex = $file['fileIndex'] ?? null;

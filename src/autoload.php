@@ -72,6 +72,7 @@ spl_autoload_register(static function (string $class): void {
         'ContactCompanyLinkRepository' => '/src/Contact/ContactCompanyLinkRepository.php',
         'ContactAccessResolver' => '/src/Contact/ContactAccessResolver.php',
         'ContactAkteService' => '/src/Contact/ContactAkteService.php',
+        'ContactMailFileStorage' => '/src/Contact/ContactMailFileStorage.php',
         'BankAccountTypes' => '/src/Contact/BankAccountTypes.php',
         'CardNumberHelper' => '/src/Contact/CardNumberHelper.php',
         'BankDirectory' => '/src/Contact/BankDirectory.php',

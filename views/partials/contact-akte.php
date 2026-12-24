@@ -76,7 +76,7 @@ $inAccordion = !empty($inAccordion);
   <summary><?= View::escape(UiLocale::text('crm.contacts.akte.documents', 'Dokumente')) ?></summary>
   <div class="dg-form-accordion__body">
     <?php if ($documents === []) : ?>
-      <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.akte.no_docs', 'Keine Belege, Verfasser-Dokumente oder HR-Dateien zu diesem Kontakt.')) ?></p>
+      <p class="dg-muted"><?= View::escape(UiLocale::text('crm.contacts.akte.no_docs', 'Keine Belege, Verfasser-Dokumente, Mail-Anhänge oder HR-Dateien zu diesem Kontakt.')) ?></p>
     <?php else : ?>
       <div class="dg-table-wrap">
         <table class="dg-table dg-table--compact">
