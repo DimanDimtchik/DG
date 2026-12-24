@@ -50,6 +50,7 @@ final class ContactMailFileStorage
             throw new InvalidArgumentException('Nachricht nicht gefunden.');
         }
         PostMailLinkService::assertAccessible($actor, $message);
+        $message = MailInboundArchive::ensure($message);
 
         MigrationRunner::runPending();
         if (!self::tableReady()) {

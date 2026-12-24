@@ -146,6 +146,7 @@ spl_autoload_register(static function (string $class): void {
         'MailFolderCatalog' => '/src/Mail/MailFolderCatalog.php',
         'MailImapCache' => '/src/Mail/MailImapCache.php',
         'MailImapSync' => '/src/Mail/MailImapSync.php',
+        'MailInboundArchive' => '/src/Mail/MailInboundArchive.php',
         'PostSyncApi' => '/src/Mail/PostSyncApi.php',
         'PostUiSettings' => '/src/Mail/PostUiSettings.php',
         'PostComposePhrases' => '/src/Mail/PostComposePhrases.php',

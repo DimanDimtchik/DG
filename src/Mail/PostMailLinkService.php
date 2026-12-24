@@ -608,6 +608,11 @@ final class PostMailLinkService
     {
         $html = trim((string) ($message['body_html'] ?? ''));
         $text = trim((string) ($message['body_text'] ?? ''));
+        if ($html === '' && $text === '') {
+            $message = MailInboundArchive::ensure($message);
+            $html = trim((string) ($message['body_html'] ?? ''));
+            $text = trim((string) ($message['body_text'] ?? ''));
+        }
         $path = trim((string) ($message['storage_path'] ?? ''));
         if (($html === '' || $text === '') && $path !== '' && class_exists('MailArchiveStorage') && class_exists('MailMimeReader')) {
             try {
@@ -766,6 +771,10 @@ final class PostMailLinkService
             return $direct;
         }
         $path = trim((string) ($message['storage_path'] ?? ''));
+        if ($path === '') {
+            $message = MailInboundArchive::ensure($message);
+            $path = trim((string) ($message['storage_path'] ?? ''));
+        }
         if ($path === '' || !class_exists('MailArchiveStorage')) {
             return '';
         }
@@ -804,7 +813,7 @@ final class PostMailLinkService
         }
         self::assertAccessible($actor, $message);
 
-        return $message;
+        return MailInboundArchive::ensure($message);
     }
 
     /**
