@@ -45,7 +45,7 @@ Eine berechtigte Person öffnet den Planer. Sie legt einen Plan an. Sie zeichnet
 
 Das grafische Objekt bleibt getrennt vom Stammsatz. Ein Rechteck darf auf Lagerplatz, Arbeitsplatz, Anlage, Artikel, Kontakt, Auftrag oder Konto zeigen. Verschieben auf dem Plan bucht keinen Bestand. Es ändert keine AfA und keinen Beleg.
 
-Dieselbe Software läuft in jeder CRM-Instanz. Eine Instanz bleibt eine Domain mit eigener MariaDB. Es gibt keinen zweiten Mandanten-Workspace im Kern.
+Dieselbe Software läuft in jeder CRM-Instanz. Eine Instanz bleibt eine Domain mit eigener MariaDB. Es gibt keinen zweiten Mandanten im Kern.
 
 Erster sichtbarer Meilenstein nach VP16: Plan anlegen, Rechteck zeichnen, wählen, verschieben, drehen, Maß ändern, speichern, neu laden, wieder öffnen. Die Serie endet erst nach VP63.
 
@@ -123,8 +123,8 @@ Anker bleiben. Der Planer baut sie nicht um. Stamm-Tabellen ändert die Serie ni
 | E14 | **PDF:** vorhandenes Dompdf. |
 | E15 | **CAD-Kern:** OpenCascade.js wird nicht eingebunden. Grund: WASM-Paket, kein npm im CRM, Lizenz der Abhängigkeiten unklar für diesen Bau. Dieselbe Leistung für diese Software: eigener Kern für die zehn Berechnungen, Polygon-Schnitt, Abstand, Kollision, einfache Vereinigung von Rechtecken. Boolesche Körperoperationen an Netzen: Schnitt der Hüllkörper und Meldung. |
 | E16 | **Prüfung:** PHP-Selftests. Kein Vitest. Kein Playwright im Repo. Browser am Blockende durch den Menschen. |
-| E17 | **Workspace:** Die Instanz ist der Arbeitsbereich. Keine Tabelle Workspace. |
-| E18 | **Standalone:** dieselbe Software, eigene Instanz, eigene DB, CRM-Login, Schalter Planer an. Kein zweites Produkt, kein Abo-Dienst, kein Stripe. |
+| E17 | **Instanz:** Eine Instanz, eine Datenbank. Keine zweite Mandantentabelle. |
+| E18 | **Login und Freigabe:** Anmeldung über `src/Auth/AuthService.php`. Zugang über Schalter und Abteilungsrecht der Instanz. |
 | E19 | **API:** Session-JSON unter `/app?page=planer&planner_api=1`. Kein Cloud-Schlüssel. |
 | E20 | **Webhook:** optionale URL der Instanz in den Planer-Einstellungen. Ausgang nur HTTPS der Instanz. Kein fremder Webhook-Dienst. |
 | E21 | **Erweiterung:** Manifest `storage/planner/plugins/<kennung>/manifest.json` plus erlaubte JS-Datei derselben Instanz. Kein fremder PHP-Code. Kein Marktplatz. |
@@ -194,7 +194,7 @@ Anker bleiben. Der Planer baut sie nicht um. Stamm-Tabellen ändert die Serie ni
 | VP53 | [ ] IFC | 🟡 | `php bin/planer-vp53-selftest.php` |
 | VP54 | [ ] STEP | 🟡 | `php bin/planer-vp54-selftest.php` |
 | VP55 | [ ] Importfehler | 🟡 | `php bin/planer-vp55-selftest.php` |
-| VP56 | [ ] Instanzgrenze und Standalone-Form | 🔴 | `php bin/planer-vp56-selftest.php` |
+| VP56 | [ ] Instanzgrenze: eine Datenbank, CRM-Login, Schalter und Recht | 🔴 | `php bin/planer-vp56-selftest.php` |
 | VP57 | [ ] Interne API und Takt | 🔴 | `php bin/planer-vp57-selftest.php` |
 | VP58 | [ ] Webhook der Instanz | 🟡 | `php bin/planer-vp58-selftest.php` |
 | VP59 | [ ] Erweiterungs-Manifest und Audit | 🔴 | `php bin/planer-vp59-selftest.php` |
@@ -250,11 +250,11 @@ Planer VP1 laut docs/PLANER-REST-PLAN.md. Nur diese Mini-ID. Nur die genannten D
 | 7.2 Einheiten | VP9, VP19 |
 | 7.3 Berechnungen | VP20–VP22 |
 | 8 Import und Export | VP50–VP55 |
-| 9 Integration und Vermarktung | VP43–VP49, VP56 |
+| 9 Integration | VP43–VP49, VP56 |
 | 9.1 Integriert | VP43–VP49 |
-| 9.2 Standalone | VP56 |
+| 9.2 Standalone | gestrichen, Abschnitt Widersprüche |
 | 9.3 Business Connector | VP43–VP49 |
-| 9.4 Abo-Modell | VP56, Abschnitt Widersprüche |
+| 9.4 Abo-Modell | gestrichen, Abschnitt Widersprüche |
 | 10 Sicherheit und Last | VP7, VP31, VP57, VP60 |
 | 11 Lizenz | VP9, VP24, VP53, VP61 |
 | 12 Blöcke A–R | siehe nächste Tabelle |
@@ -292,23 +292,21 @@ Pflichtflächen dieses Auftrags: 2D VP8–VP16 · 3D VP24–VP31 · Gebäude VP3
 
 ## Widersprüche zur Rohstruktur
 
-Diese Punkte der Rohstruktur werden nicht still gestrichen. Die CRM-Form steht hier.
+Der Planer erweitert das CRM. Er ist kein neues Produkt. Die Punkte der Rohstruktur, die dazu nicht passen, sind gestrichen. Die übrigen Abweichungen stehen als CRM-Form.
 
-| Rohstruktur | CRM-Form | Grund |
-|-------------|----------|--------|
-| TypeScript, `package.json`, eigener Frontend-Baum | PHP-View plus JavaScript im bestehenden Baum | Das CRM hat keinen TypeScript-Build. |
+| Rohstruktur | Entscheidung | Grund |
+|-------------|--------------|--------|
+| TypeScript, `package.json`, eigener Frontend-Baum | PHP plus JavaScript im bestehenden Baum | Das CRM hat keinen TypeScript-Build. |
 | Vitest und Playwright | PHP-Selftest je Mini-ID. Browser am Blockende durch den Menschen. | Kein JS-Testrunner im CRM. Tokenarm. |
-| Workspace / SaaS-Mandant | Eine Instanz, eine Datenbank | Kein zweiter Mandant im Kern. |
-| Eigenes Login im Standalone | CRM-Login derselben Software | Ein Code, eine Anmeldung. |
-| Abo-Tarife Free bis Enterprise, Subscription-Service | Kein Abo-Dienst. Nutzung folgt dem Schalter und dem Abteilungsrecht der Instanz. Verkauf einer Instanz bleibt der bestehende Installationsweg des CRM, ohne Stripe live. | Cloud-Abo und Stripe sind für diese Software ausgeschlossen. |
+| Standalone-Produkt, eigenes Login, Abschnitt 9.2 | gestrichen | Wir erweitern das CRM. Anmeldung bleibt `src/Auth/AuthService.php`. |
+| Workspace, SaaS-Mandant | gestrichen | Eine Instanz, eine Datenbank. |
+| Abo-Tarife, Subscription-Service, Stripe, Verkauf als eigenes Produkt, Abschnitt 9.4 | gestrichen | Nutzung folgt dem Schalter und dem Abteilungsrecht der Instanz. |
 | Plugin-Markt mit fremdem Backend-Code | Manifest und erlaubtes JS der Instanz. Kein Upload von PHP. | Sicherheit. |
 | OpenCascade.js | Eigener Kern nach E15 | Kein npm, Lizenz der Abhängigkeiten, gleiche Rechenleistung für Fläche und Hülle. |
 | IFC als ferne Stufe | VP53 baut IFC in dieser Serie | Der Auftrag verbietet Auslagerung. |
 | Getrenntes Repo `dg-visual-planner/` | Dateien im CRM-Baum, Abschnitt Dateibaum | Gleicher Code, Shared Core. |
 | `docs/current-status.md` | Statustabelle in dieser Datei | Ein Plan, ein Stand. |
 | Kosten aus Fibu in der Grafik-Engine | Connector liest Konto und Beleg. Die Fläche kennt keine Kontenlogik. Planer bucht nicht. | Trennung Grafik und Stamm. Nachvollziehbar: keine stille Buchung. |
-
-Standalone ohne Cloud-Abo geht: eigene Instanz, eigene DB, Planer-Schalter an, CRM-Benutzer. Das ist der Verkaufs- und Eigenbetriebsweg dieser Serie.
 
 ---
 
@@ -405,7 +403,7 @@ Schalter aus blendet die Seite. Tabellen bleiben.
 
 Ein Plan darf mehrere Blätter haben. Ein Blatt hat Ebenen. Start nach VP4: ein Blatt 1000 × 1000 mm, eine Ebene.
 
-Die Roh-Entität Workspace ist die Instanz. Project ist `dg_planner_plans`. Plan und Scene sind `dg_planner_sheets`. Layer, Object, Geometry, ObjectProperty, ObjectRelation, ObjectTemplate, Asset, Version, Revision, ConnectorReference und Permission sind die Tabellen oben plus Abteilungsrecht.
+Es gibt keine zweite Mandantentabelle. Project ist `dg_planner_plans`. Plan und Scene sind `dg_planner_sheets`. Layer, Object, Geometry, ObjectProperty, ObjectRelation, ObjectTemplate, Asset, Version, Revision, ConnectorReference und Permission sind die Tabellen oben plus Abteilungsrecht.
 
 ---
 
@@ -470,7 +468,7 @@ Jede Mini-ID nennt Start, Lesen, Ändern, Tun, Nicht, Abnahme, Selftest. Fehlt e
 - Start: VP1 `[x]`.
 - Lesen: `docs/PLANER-REST-PLAN.md`, `database/migrations/001_initial.sql`, `database/migrations/002_contacts.sql`, `database/migrations/003_bookings.sql`, `database/migrations/004_merge_kunde_lieferant.sql`, `database/migrations/005_contact_roles_crm.sql`, `database/migrations/006_bank_social.sql`, `database/migrations/007_employee_data.sql`, `database/migrations/008_mail_log.sql`, `database/migrations/009_settings.sql`, `database/migrations/010_calendar_staff.sql`, `database/migrations/011_media.sql`, `database/migrations/012_department_access.sql`, `database/migrations/013_number_range_history.sql`, `database/migrations/014_calendar_working_hours.sql`, `database/migrations/015_calendar_articles.sql`, `database/migrations/016_calendar_links_and_article_catalog.sql`, `database/migrations/017_catalog_kind_and_department_catalog.sql`, `database/migrations/018_merge_purchasing_into_catalog.sql`, `database/migrations/019_contact_company_links.sql`, `database/migrations/020_mailboxes.sql`, `database/migrations/021_mailbox_smtp.sql`, `database/migrations/022_password_reset.sql`, `database/migrations/023_mail_imap_folders.sql`, `database/migrations/024_chart_of_accounts.sql`, `database/migrations/025_chart_account_name_index.sql`, `database/migrations/026_vouchers.sql`, `database/migrations/027_voucher_lines_and_types.sql`, `database/migrations/028_voucher_reverse_charge.sql`, `database/migrations/029_voucher_payment_status.sql`, `database/migrations/030_voucher_items.sql`, `database/migrations/031_voucher_delivery_date.sql`, `database/migrations/032_voucher_arap.sql`, `database/migrations/033_bank_transfers.sql`, `database/migrations/034_ledger.sql`, `database/migrations/035_voucher_files.sql`, `database/migrations/036_contact_register_fields.sql`, `database/migrations/037_voucher_drafts.sql`, `database/migrations/038_supplier_customer_number.sql`, `database/migrations/039_website_pages.sql`, `database/migrations/040_kdv_customers.sql`, `database/migrations/041_login_attempts.sql`, `database/migrations/042_security_log.sql`, `database/migrations/043_website_forms.sql`, `database/migrations/044_website_pageviews.sql`, `database/migrations/045_booking_code.sql`, `database/migrations/046_contact_email_existence.sql`, `database/migrations/047_kdv_license_shop_account.sql`, `database/migrations/048_kdv_shop_password_reset.sql`, `database/migrations/049_kdv_mailbox_credentials.sql`, `database/migrations/050_support_access.sql`, `database/migrations/051_ledger_datev.sql`, `database/migrations/052_banking_manual.sql`, `database/migrations/053_elster_submissions.sql`, `database/migrations/054_cash_day_closing.sql`, `database/migrations/055_voucher_document_chain.sql`, `database/migrations/056_voucher_document_status.sql`, `database/migrations/057_voucher_document_texts.sql`, `database/migrations/058_voucher_document_legal_clauses.sql`, `database/migrations/059_voucher_payment_terms_dunning.sql`, `database/migrations/060_voucher_payments.sql`, `database/migrations/061_time_clock.sql`, `database/migrations/062_time_overtime.sql`, `database/migrations/063_arbzg_reminders.sql`, `database/migrations/064_bank_tx_fingerprint.sql`, `database/migrations/065_stock_management.sql`, `database/migrations/066_stock_position.sql`, `database/migrations/067_stock_structure.sql`, `database/migrations/068_stock_shelf_slot_kinds.sql`, `database/migrations/069_stock_barcodes_receipt_issue.sql`, `database/migrations/070_academy.sql`, `database/migrations/071_academy_departments.sql`, `database/migrations/072_academy_module_departments.sql`, `database/migrations/073_website_terminkalender_booking.sql`, `database/migrations/074_website_online_booking_editor.sql`, `database/migrations/075_website_terminkalender_kunde_video.sql`, `database/migrations/076_website_legal_variants.sql`, `database/migrations/077_kichel_protocol.sql`, `database/migrations/078_user_auth_source.sql`, `database/migrations/079_stock_reservations.sql`, `database/migrations/080_article_purchase_sources.sql`, `database/migrations/081_purchase_list_items.sql`, `database/migrations/082_kdv_orgs_multi_firma.sql`, `database/migrations/083_offer_mail_acceptance.sql`, `database/migrations/084_recipes.sql`, `database/migrations/085_work_centers.sql`, `database/migrations/086_recipe_routing_snapshots.sql`, `database/migrations/087_recipe_run_actuals.sql`, `database/migrations/088_multi_firma_gewinnermittlung.sql`, `database/migrations/089_multi_firma_history_shared.sql`, `database/migrations/090_time_corrections.sql`, `database/migrations/091_time_shift_templates.sql`, `database/migrations/092_time_shift_assignments.sql`, `database/migrations/093_time_absences.sql`, `database/migrations/094_time_payroll_exports.sql`, `database/migrations/095_calendar_employee_contact_required.sql`, `database/migrations/096_time_kiosk_pin.sql`, `database/migrations/097_time_kiosk_website_page.sql`, `database/migrations/098_time_payroll_ot_payouts.sql`, `database/migrations/099_time_correction_attachments.sql`, `database/migrations/100_time_absence_types.sql`, `database/migrations/101_time_absence_attachments.sql`, `database/migrations/102_mobile_app_auth.sql`, `database/migrations/103_mobile_app_download_page.sql`, `database/migrations/104_staff_access_invites.sql`, `database/migrations/105_time_vacation_planning_reminders.sql`, `database/migrations/106_academy_module_target_page.sql`, `database/migrations/107_time_absence_adjustments.sql`, `database/migrations/108_hr_teams.sql`, `database/migrations/109_department_members_contact.sql`, `database/migrations/110_price_list_website_page.sql`, `database/migrations/111_article_price_list_online.sql`, `database/migrations/112_writer_documents.sql`, `database/migrations/113_call_log.sql`, `database/migrations/114_gift_vouchers.sql`, `database/migrations/117_article_warranty.sql`, `database/migrations/118_gift_voucher_extend.sql`, `database/migrations/119_complaints.sql`, `database/migrations/120_complaint_attachments.sql`, `database/migrations/121_flyer_templates.sql`, `database/migrations/122_gift_voucher_catalog_article.sql`, `database/migrations/123_machine_capacity_maintenance.sql`, `database/migrations/124_machine_booking_windows.sql`, `database/migrations/125_payroll_wage_types.sql`, `database/migrations/126_payroll_employee_wage_assignments.sql`, `database/migrations/127_payroll_rate_tables.sql`, `database/migrations/128_payroll_runs.sql`, `database/migrations/129_payroll_documents.sql`, `database/migrations/130_payroll_fibu_batches.sql`, `database/migrations/131_payroll_sepa_exports.sql`, `database/migrations/132_payroll_sv_exports.sql`, `database/migrations/133_elster_submissions_payroll.sql`, `database/migrations/134_gobd_void_vat_taxation.sql`, `database/migrations/135_company_proofs.sql`, `database/migrations/136_recruiting.sql`, `database/migrations/137_recruiting_publish_channels.sql`, `database/migrations/138_video_publish.sql`, `database/migrations/139_hr_personnel_events.sql`, `database/migrations/140_contract_templates.sql`, `database/migrations/141_calendar_employee_day_windows.sql`, `database/migrations/142_purchase_list_amazon.sql`, `database/migrations/143_machine_knowledge_links.sql`, `database/migrations/144_user_signatures.sql`, `database/migrations/145_tse_transactions.sql`, `database/migrations/146_cash_locations.sql`, `database/migrations/147_cash_registers.sql`, `database/migrations/148_cash_tse_assignments.sql`, `database/migrations/149_cash_sessions.sql`, `database/migrations/150_cash_receipts.sql`, `database/migrations/151_cash_payments.sql`, `database/migrations/152_cash_register_day_closings.sql`, `database/migrations/153_cash_audit_exports.sql`, `database/migrations/154_voucher_payment_cash_register.sql`, `database/migrations/155_cash_tse_outage.sql`, `database/migrations/156_cash_journal_receipt.sql`, `database/migrations/157_cash_ers_melde.sql`, `database/migrations/158_cash_tse_deferred.sql`, `database/migrations/159_production_lines.sql`, `database/migrations/160_production_line_buffers.sql`, `database/migrations/161_kichel_quality.sql`, `database/migrations/162_article_properties.sql`, `database/migrations/163_article_property_base_seeds.sql`, `database/migrations/164_article_property_industry_seeds.sql`, `database/migrations/165_article_fixed_asset.sql`, `database/migrations/166_article_property_history.sql`, `database/migrations/167_article_variants_units.sql`, `database/migrations/168_stock_lots.sql`, `database/migrations/169_stock_inventory_lots.sql`, `database/migrations/170_voucher_import_review.sql`, `database/migrations/171_mobile_push_devices.sql`, `database/migrations/172_mobile_app_download_slug.sql`, `database/migrations/173_units.sql`, `database/migrations/174_kdv_customers_contact_id.sql`, `database/migrations/175_fixed_assets.sql`, `database/migrations/176_order_jobs.sql`, `database/migrations/177_order_job_time.sql`, `database/migrations/178_order_job_material.sql`, `database/migrations/179_order_job_equipment.sql`, `database/migrations/180_order_job_snapshots.sql`, `database/migrations/181_order_job_acceptance.sql`, `database/migrations/182_order_job_milestones.sql`, `database/migrations/183_order_job_customer_tokens.sql`, `database/migrations/184_article_classification.sql`, `database/migrations/185_article_pack_chain.sql`, `database/migrations/186_article_purchase_order_fields.sql`, `database/migrations/187_article_property_logistics_seed.sql`, `database/migrations/188_article_property_quality_seed.sql`, `database/migrations/189_article_property_sustainability_seed.sql`, `database/migrations/190_article_standard_import.sql`, `database/migrations/191_order_job_schedule.sql`, `database/migrations/192_user_ui_locale.sql`, `database/migrations/193_document_locale.sql`, `database/migrations/194_order_job_assignees.sql`, `database/migrations/195_order_job_event_contact.sql`, `database/migrations/196_team_asset_location.sql`, `database/migrations/197_user_notice_acks.sql`.
 - Ändern: `database/migrations/<n>_planner_core.sql` neu, `bin/planer-vp2-selftest.php` neu, `docs/PLANER-REST-PLAN.md` nur Status und vergebene Nummer.
-- Tun: C1-01 Workspace ist die Instanz, keine Tabelle Workspace. C1-02 Tabelle `dg_planner_plans`. C1-03 Tabelle `dg_planner_sheets`. C1-04 Tabelle `dg_planner_layers`. C1-05 Tabelle `dg_planner_objects`. C1-06 Tabelle `dg_planner_geometries`. C1-07 Tabelle `dg_planner_object_properties`. C1-08 Tabelle `dg_planner_object_relations`. C1-11 Migration anlegen. Spalten laut Speichermodell VP2.
+- Tun: C1-01 eine Instanz, eine Datenbank, keine zweite Mandantentabelle. C1-02 Tabelle `dg_planner_plans`. C1-03 Tabelle `dg_planner_sheets`. C1-04 Tabelle `dg_planner_layers`. C1-05 Tabelle `dg_planner_objects`. C1-06 Tabelle `dg_planner_geometries`. C1-07 Tabelle `dg_planner_object_properties`. C1-08 Tabelle `dg_planner_object_relations`. C1-11 Migration anlegen. Spalten laut Speichermodell VP2.
 - Nicht: keine Seite die speichert. Keine Änderung an `dg_stock_locations`, `dg_stock_halls`, `dg_stock_shelves`, `dg_stock_places`, `dg_work_centers`, `dg_fixed_assets`, `dg_calendar_articles`. Keine Asset-Tabelle.
 - Abnahme: Schritte C1-01, C1-02, C1-03, C1-04, C1-05, C1-06, C1-07, C1-08, C1-11 erfüllt. Selftest grün. Die sieben Kerntabellen und Spalten da. Stamm-Tabellen unverändert. Nummer in `docs/PLANER-REST-PLAN.md`.
 - Selftest: `php bin/planer-vp2-selftest.php`
@@ -1005,14 +1003,14 @@ Jede Mini-ID nennt Start, Lesen, Ändern, Tun, Nicht, Abnahme, Selftest. Fehlt e
 - Abnahme: Schritte P1-12, R1-06 erfüllt. Selftest grün. Falscher Typ, zu groß, kaputt: kein Schreiben.
 - Selftest: `php bin/planer-vp55-selftest.php`
 
-### VP56 — Instanz und Standalone
+### VP56 — Instanzgrenze
 
 - Start: VP55 `[x]`.
 - Lesen: `docs/PLANER-REST-PLAN.md`, `src/Planner/PlannerStore.php`, `src/Database/Database.php`, `src/Auth/AuthService.php`, `src/Settings/PlannerSettings.php`, `src/Department/DepartmentAccess.php`
 - Ändern: `src/Planner/PlannerStore.php`, `bin/planer-vp56-selftest.php` neu, `docs/PLANER-REST-PLAN.md` nur Status.
-- Tun: C1-12 kein Zugriff auf fremde Instanz-DB. Q1-08 Standalone nutzt CRM-Login `src/Auth/AuthService.php`. Q1-09 Workspace ist die Instanz, keine zweite Mandantentabelle. Q1-10 kein Subscription-Service; der Widerspruch bleibt im Plan. Q1-11 Freigabe über Schalter und Abteilungsrecht, nicht über Tarif.
-- Nicht: kein Abo. Kein Stripe. Keine zweite Benutzerverwaltung.
-- Abnahme: Schritte C1-12, Q1-08, Q1-09, Q1-10, Q1-11 erfüllt. Selftest grün. SQL ohne fremden DB-Namen. Keine Tabelle Workspace. Login bleibt CRM.
+- Tun: C1-12 kein Zugriff auf fremde Instanz-DB. Eine Instanz, eine Datenbank über `src/Database/Database.php`. Anmeldung über `src/Auth/AuthService.php`. Zugang nur bei Schalter in `src/Settings/PlannerSettings.php` und Recht in `src/Department/DepartmentAccess.php`.
+- Nicht: keine zweite Datenbank. Keine zweite Anmeldung. Keine zweite Mandantentabelle.
+- Abnahme: Schritt C1-12 erfüllt. Selftest grün. SQL ohne fremden DB-Namen. Login bleibt CRM. Ohne Schalter oder ohne Recht kein Planer.
 - Selftest: `php bin/planer-vp56-selftest.php`
 
 ### VP57 — API und Takt
