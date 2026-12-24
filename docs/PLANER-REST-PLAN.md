@@ -4,6 +4,7 @@
 > Ziel: im CRM Flächen zeichnen, speichern und wieder öffnen. Sichtbarer Name in Menü und Seite: **Planer**.
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > Hilfe: [`HILFE-REST-PLAN.md`](HILFE-REST-PLAN.md) · Feldhilfe [`VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md`](VORANKUENDIGUNG-FELDHILFE-REST-PLAN.md).
+> Fremdsoftware: [`AGENTS.md`](../AGENTS.md) §5. Nur legal, kostenlos, ohne Anmeldung und ohne API oder Cloud-Key von deren Seiten. Bibliothek nur lokal unter `assets/js/vendor/`, kein CDN. Gilt für den Konva-Fallback und jede spätere Bibliothek, auch Three.js.
 > **Nicht** diese Serie: eigenes CAD-Produkt · SaaS-Abo · TypeScript-Build · Konva als Startwahl · Three.js · DXF · IFC · PV · Produkt-Explosion · Offline-Sync · Plugin-Markt · stilles Buchen · AfA aus dem Plan · Beleg aus dem Plan.
 
 Stand: **2026-12-24** — **VP0** dieser Plan. `TODOS.md` nennt den Planer im Backlog, ohne den Cutover zu verdrängen. Als Nächstes **VP1**, erst nach Freigabe. Letzte Migration auf diesem `dev`-Stand: `197_user_notice_acks.sql`. Produktvorrang bleibt Cutover; der Planer gehört in den Backlog.
@@ -69,7 +70,7 @@ Es gibt keinen zweiten Mandanten-Workspace im Kern. Eine Instanz bleibt eine Dom
 6. Schalter aus: Daten bleiben, die Oberfläche zeigt sie nicht. Kein stilles Löschen.
 7. Kein Plan-Code in der Endnutzer-UI. Texte kurz und deutsch. Sichtbarer Name: **Planer**.
 8. UI: Katalog für Seite, Panel, Form, Tabelle, Button. Die Zeichenfläche darf eine Feature-Klasse nutzen. Guard grün.
-9. Keine Bibliothek von einem CDN. Stile in `assets/css/dg.css`.
+9. Fremdsoftware nur legal, kostenlos, ohne Anmeldung und ohne API oder Cloud-Key von deren Seiten. Bibliothek nur lokal unter `assets/js/vendor/`, kein CDN. Gilt für den Konva-Fallback und jede spätere Bibliothek, auch Three.js. Stile in `assets/css/dg.css`.
 10. Reihenfolge **VP0 → VP1 → … → VP9**. Agent: Commit + PR, **nicht** mergen. Migration erst in der Mini-ID, die sie nennt. Nummer = nächste freie auf `dev` zum Bauzeitpunkt.
 11. Neue Klasse in `src/autoload.php` eintragen, und nur in der Mini-ID, die die Klasse anlegt.
 12. Hilfe-Eintrag und Taste **Hilfe** gehören zu jedem neuen oder geänderten Feld, bevor der Branch nach `dev` geht.
@@ -86,7 +87,7 @@ Es gibt keinen zweiten Mandanten-Workspace im Kern. Eine Instanz bleibt eine Dom
 | E6 | **Keine Buchung:** Verschieben, Drehen und Maßändern schreiben nur den Plan. Bestand, Belegung, AfA, Beleg und `space_m2` bleiben. |
 | E7 | **Maß:** Lage, Breite, Höhe und Blattmaß als ganze Millimeter, ganze Zahl. Drehung als ganze Grad, 0 bis 359. Anzeige darf Meter mit Nachkommastellen zeigen. Gespeichert wird der Millimeterwert. |
 | E8 | **Welle 1:** Plan anlegen, Rechteck zeichnen, wählen, verschieben, drehen, Maß ändern, speichern, neu laden, wieder öffnen. Ein Blatt je Plan. Weitere Formen später. |
-| E9 | **Zeichenkern:** eigenes Vanilla-JS plus SVG, ohne neue Bibliothek. Konva nur, wenn der Editor ohne sie die Abnahme nicht schafft; dann lokal unter `assets/js/vendor/`, Lizenz MIT, mit Lizenzzeile. Kein CDN. |
+| E9 | **Zeichenkern:** eigenes Vanilla-JS plus SVG, ohne neue Bibliothek. Konva nur, wenn der Editor ohne sie die Abnahme nicht schafft; dann lokal unter `assets/js/vendor/`, Lizenz MIT, mit Lizenzzeile. Kein CDN. Konva und jede spätere Bibliothek folgen Regel 9: legal, kostenlos, ohne Anmeldung, ohne API oder Cloud-Key von deren Seiten. |
 | E10 | **Undo:** VP7 hält Rückgängig nur in der offenen Sitzung. Nach Speichern und neuem Laden beginnt die Sitzung leer. |
 | E11 | **Prüfung:** benannte PHP-Selftests. Browser auf Dev erst am Blockende, Liste unten. |
 | E12 | **Schnitt:** Eine Chat-Session baut eine Mini-ID. Der Agent merged nicht. |
@@ -215,7 +216,7 @@ Dieser Text. Kein Code. Keine Migration. `TODOS.md` nennt den Planer im Backlog.
 
 - Rechteck anlegen, wählen, verschieben, drehen, Maß ändern.
 - Eigenschaften zeigen Lage, Maß und Drehung. Speichern über VP3.
-- Konva bleibt ungenutzt, solange SVG die Abnahme trägt.
+- Konva bleibt ungenutzt, solange SVG die Abnahme trägt. Wird Konva nötig, gilt Regel 9: lokal unter `assets/js/vendor/`, kein CDN, ohne API oder Cloud-Key.
 - Selftest: `php bin/planer-vp6-selftest.php`. Anlegen, Verschieben, Drehen, Maß. Werte ganze Millimeter und ganze Grad. Stammsatz unverändert. Kein Lagerabgang, keine AfA, kein Beleg.
 
 ### VP7 — Rückgängig
@@ -271,8 +272,8 @@ Die Abnahme macht der Mensch nach dem Hochladen auf Dev. Offline-Selftests erset
 |-------|--------|
 | Eigenes CAD-Produkt, Workspace, SaaS-Abo | Spätere eigene Entscheidung. Zuerst CRM-Modul. |
 | TypeScript-Monorepo, `package.json` | Oberfläche bleibt PHP-View plus Vanilla-JS. |
-| Konva als Start | Nur Fallback nach E9. |
-| Three.js, DXF, IFC, PV, Produkt-Explosion, Offline-Sync, Plugin-Markt | Spätere Wellen, nicht Welle 1. |
+| Konva als Start | Nur Fallback nach E9. Dann Regel 9: lokal unter `assets/js/vendor/`, kein CDN. |
+| Three.js, DXF, IFC, PV, Produkt-Explosion, Offline-Sync, Plugin-Markt | Spätere Wellen, nicht Welle 1. Eine spätere Bibliothek, auch Three.js, folgt Regel 9. |
 | Zweites Login, zweites Rechtssystem | Session, CSRF und Abteilungsrecht bleiben. |
 | Lage in `dg_stock_*`, `dg_work_centers`, `dg_fixed_assets` | Der Plan hält die Lage. Der Stamm bleibt. |
 | Bestand buchen, AfA rechnen, Beleg schreiben | Der Planer tut das nicht. |
@@ -306,4 +307,4 @@ Eigener Plan nach Welle 2. Noch kein Bau in dieser Serie.
 
 ## Später, nicht diese Serie
 
-Ein Folgeauftrag darf Three.js, DXF, IFC, PV, Produkt-Explosion, Offline-Sync oder einen eigenen Verkauf aufnehmen. Er beginnt mit einem eigenen Plan. Anlagenstandort auf dem Plan ist ebenfalls ein eigener Auftrag. Diese Serie endet mit VP9.
+Ein Folgeauftrag darf Three.js, DXF, IFC, PV, Produkt-Explosion, Offline-Sync oder einen eigenen Verkauf aufnehmen. Er beginnt mit einem eigenen Plan. Jede spätere Bibliothek, auch Three.js, folgt Regel 9: legal, kostenlos, ohne Anmeldung, ohne API oder Cloud-Key von deren Seiten, nur lokal unter `assets/js/vendor/`, kein CDN. Anlagenstandort auf dem Plan ist ebenfalls ein eigener Auftrag. Diese Serie endet mit VP9.
