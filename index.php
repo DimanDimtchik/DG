@@ -3678,6 +3678,19 @@ switch ($path) {
             }
             $editComplaintId = (int) ($_POST['complaint_id'] ?? 0);
             try {
+                if (isset($_POST['complaint_rework'])) {
+                    $rework = ComplaintReworkService::createFromComplaint($editComplaintId, $user->id);
+                    Flash::set(
+                        'success',
+                        WarehouseUiText::message(
+                            !empty($rework['created'])
+                                ? 'Kostenlose Nachbesserung angelegt.'
+                                : 'Die Nachbesserung ist schon angelegt.'
+                        )
+                    );
+                    header('Location: /app?page=reklamation-form&action=edit&id=' . $editComplaintId, true, 302);
+                    exit;
+                }
                 if (isset($_POST['complaint_apology'])) {
                     $giftId = ComplaintRepository::issueApologyVoucher(
                         $editComplaintId,
@@ -11824,6 +11837,20 @@ switch ($path) {
                     && !VoucherDocumentStatus::isClosed($documentStatus)
                 ) {
                     $followUpKinds = VoucherDocumentKind::followUpKinds($documentKind);
+                    if (
+                        $voucherId > 0
+                        && class_exists('ComplaintReworkService')
+                        && ComplaintReworkService::blocksCustomerInvoice($voucherId)
+                    ) {
+                        $followUpKinds = array_values(array_filter(
+                            $followUpKinds,
+                            static fn (string $kind): bool => !in_array($kind, [
+                                VoucherDocumentKind::PARTIAL_INVOICE,
+                                VoucherDocumentKind::INVOICE,
+                                VoucherDocumentKind::FINAL_INVOICE,
+                            ], true)
+                        ));
+                    }
                 }
                 $canCreateCreditNote = $canEdit
                     && !$isDraftVoucher

@@ -69,6 +69,9 @@ $orderJobAcceptanceEarlier = is_array($orderJobAcceptance['earlier'] ?? null) ? 
 $orderJobPhotos = is_array($orderJobAcceptance['job_photos'] ?? null) ? $orderJobAcceptance['job_photos'] : [];
 $orderJobSignatures = is_array($orderJobAcceptance['job_signatures'] ?? null) ? $orderJobAcceptance['job_signatures'] : [];
 $orderJobRequiresCustomerSignature = !empty($orderJobAcceptance['requires_customer_signature']);
+$orderJobRework = $jobId > 0 && class_exists('ComplaintReworkService')
+    ? ComplaintReworkService::forJob($jobId)
+    : null;
 $signatureBlocksClose = $jobId > 0 && OrderJobAcceptanceService::blocksClose($jobId);
 $showProduction = $file !== [] && $jobId > 0 && OrderJobProductionService::visible();
 $orderJobWorkplaceRows = $showProduction ? OrderJobProductionService::listWorkplacesForJob($jobId) : [];
@@ -198,6 +201,21 @@ $fmtDateTime = static function (string $iso): string {
           <dt><?= OrderUiText::e('Verantwortlich') ?></dt>
           <dd><?= View::escape($owner !== '' ? $owner : '—') ?></dd>
         </dl>
+        <?php if (is_array($orderJobRework)) : ?>
+          <p class="dg-field-hint"><?= OrderUiText::e('Kostenlose Nachbesserung. Betrag 0. Es entsteht keine zweite Kundenrechnung. Die Kosten bleiben an diesem Auftrag.') ?></p>
+          <div class="dg-btn-row">
+            <a class="dg-button" href="/app?page=reklamation-form&amp;action=edit&amp;id=<?= (int) ($orderJobRework['complaint_id'] ?? 0) ?>"><?= OrderUiText::e('Reklamation öffnen') ?></a>
+            <?php if ((int) ($orderJobRework['origin_job_id'] ?? 0) > 0) : ?>
+              <a class="dg-button" href="/app?page=auftrag&amp;id=<?= (int) $orderJobRework['origin_job_id'] ?>"><?= OrderUiText::e('Ursprungsauftrag öffnen') ?></a>
+            <?php endif; ?>
+          </div>
+          <?php if (trim((string) ($orderJobRework['complaint_number'] ?? '')) !== '') : ?>
+            <p><?= OrderUiText::e('Reklamation') ?>: <?= View::escape((string) $orderJobRework['complaint_number']) ?></p>
+          <?php endif; ?>
+          <?php if (trim((string) ($orderJobRework['origin_label'] ?? '')) !== '') : ?>
+            <p><?= OrderUiText::e('Ursprung') ?>: <?= View::escape((string) $orderJobRework['origin_label']) ?></p>
+          <?php endif; ?>
+        <?php endif; ?>
       </section>
 
       <section class="dg-panel">

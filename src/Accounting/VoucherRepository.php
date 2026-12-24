@@ -899,6 +899,19 @@ final class VoucherRepository
                 'Rechnung/Schlussrechnung erst nach gebuchter Anzahlung (Abschlagsrechnung) möglich.'
             );
         }
+        if (
+            ($id === null || $id < 1)
+            && $parentVoucherId > 0
+            && in_array($documentKind, [
+                VoucherDocumentKind::PARTIAL_INVOICE,
+                VoucherDocumentKind::INVOICE,
+                VoucherDocumentKind::FINAL_INVOICE,
+            ], true)
+            && class_exists('ComplaintReworkService')
+            && ComplaintReworkService::blocksCustomerInvoice($parentVoucherId)
+        ) {
+            throw new InvalidArgumentException('Zur Nachbesserung entsteht keine zweite Kundenrechnung.');
+        }
         $arap = VoucherAccrual::parseFromData($data);
         if (!VoucherAccrual::supportsAccrual($voucherType, $documentKind)) {
             $arap = [
@@ -918,6 +931,9 @@ final class VoucherRepository
             ? VoucherIncomePositions::parseItemRows($data, $voucherType)
             : [];
         $gross = self::parseMoney($data['gross_amount'] ?? 0);
+        $reworkZero = $id !== null && $id > 0
+            && class_exists('ComplaintReworkService')
+            && ComplaintReworkService::allowsZeroAmount((int) $id, $documentKind);
 
         // Gutscheine (Verkauf/Einlösung) nur auf buchbaren Einnahmen-Belegen mit Positionen.
         $giftBookable = $usesInvoiceItems && VoucherDocumentKind::isBookable($documentKind, $voucherType);
@@ -941,6 +957,8 @@ final class VoucherRepository
         } elseif ($giftLines !== [] && GiftVoucherService::bookingLinesForSales($giftLines) !== []) {
             // Beleg nur mit Gutschein-Verkauf (ohne Artikelpositionen)
             $bookingLines = self::giftSaleBookingLines($giftLines, $voucherType);
+        } elseif ($reworkZero) {
+            $bookingLines = [];
         } else {
             $bookingLines = self::parseLineRows($data, $reverseCharge, $reverseChargeType);
         }
@@ -990,13 +1008,21 @@ final class VoucherRepository
             if (self::allowsSignedItemAmounts($voucherType) && $gross < 0) {
                 throw new InvalidArgumentException('Negativer Gesamtbetrag — bitte Belegart „Kundengutschrift“ oder „Einnahmenminderung“ verwenden.');
             }
-            throw new InvalidArgumentException('Bruttobetrag muss größer als 0 sein.');
+            if (!$reworkZero) {
+                throw new InvalidArgumentException('Bruttobetrag muss größer als 0 sein.');
+            }
+            $gross = 0.0;
+            $amounts = ['gross_amount' => 0.0, 'net_amount' => 0.0, 'tax_amount' => 0.0];
         }
 
-        if ($accountNumber === '') {
+        if ($reworkZero && $gross > 0) {
+            throw new InvalidArgumentException('Die Nachbesserung bleibt bei Betrag 0.');
+        }
+
+        if ($accountNumber === '' && !$reworkZero) {
             throw new InvalidArgumentException('Kontonummer ist erforderlich.');
         }
-        if (ChartAccountRepository::findByNumber($accountNumber, $skrType) === null) {
+        if ($accountNumber !== '' && ChartAccountRepository::findByNumber($accountNumber, $skrType) === null) {
             throw new InvalidArgumentException('Kontonummer nicht im aktiven Kontenrahmen gefunden.');
         }
 

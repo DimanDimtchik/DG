@@ -453,6 +453,8 @@ final class OrderJobRepository
             'id' => (int) ($row['id'] ?? 0),
             'root_voucher_id' => (int) ($row['root_voucher_id'] ?? 0),
             'contact_id' => (int) ($row['contact_id'] ?? 0),
+            'complaint_id' => (int) ($row['complaint_id'] ?? 0),
+            'origin_job_id' => (int) ($row['origin_job_id'] ?? 0),
             'fulfillment_status' => (string) ($row['fulfillment_status'] ?? 'new'),
             'requires_customer_signature' => (int) ($row['requires_customer_signature'] ?? 0) === 1 ? 1 : 0,
             'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),

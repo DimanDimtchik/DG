@@ -297,6 +297,46 @@ if ($voucherLabel === '' && $voucherIdVal > 0) {
     <?php endif; ?>
   </form>
 
+  <?php
+    $rework = $id > 0 ? ComplaintReworkService::forComplaint($id) : ['ready' => false, 'job_id' => 0, 'voucher_id' => 0, 'origin_job_id' => 0, 'amount' => '0,00', 'origin_label' => ''];
+    $reworkJobId = (int) ($rework['job_id'] ?? 0);
+    $reworkVoucherId = (int) ($rework['voucher_id'] ?? 0);
+    $originJobId = (int) ($rework['origin_job_id'] ?? 0);
+  ?>
+  <?php if ($id > 0) : ?>
+    <div class="dg-panel">
+      <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Nachbesserung') ?></h2>
+      <p class="dg-field-hint"><?= WarehouseUiText::e('Die Reklamation bleibt die Beschwerde. Die Nachbesserung ist ein eigener Auftrag am selben Kunden, Betrag 0. Es entsteht keine zweite Kundenrechnung.') ?></p>
+      <?php if ($reworkJobId > 0) : ?>
+        <p><?= WarehouseUiText::e('Betrag') ?>: <?= View::escape((string) ($rework['amount'] ?? '0,00')) ?> €</p>
+        <?php if (trim((string) ($rework['origin_label'] ?? '')) !== '') : ?>
+          <p><?= WarehouseUiText::e('Ursprungsauftrag') ?>: <?= View::escape((string) $rework['origin_label']) ?></p>
+        <?php endif; ?>
+        <div class="dg-btn-row">
+          <a class="dg-button dg-button--primary" href="/app?page=auftrag&amp;id=<?= $reworkJobId ?>"><?= WarehouseUiText::e('Nachbesserung öffnen') ?></a>
+          <?php if ($originJobId > 0) : ?>
+            <a class="dg-button" href="/app?page=auftrag&amp;id=<?= $originJobId ?>"><?= WarehouseUiText::e('Ursprungsauftrag öffnen') ?></a>
+          <?php endif; ?>
+          <?php if ($reworkVoucherId > 0) : ?>
+            <a class="dg-button" href="/app?page=buchhaltung-beleg-form&amp;action=edit&amp;id=<?= $reworkVoucherId ?>"><?= WarehouseUiText::e('Auftrag öffnen') ?></a>
+          <?php endif; ?>
+        </div>
+      <?php elseif ($canEdit && $dbConnected && !empty($rework['ready'])) : ?>
+        <form class="dg-form" method="post" action="/app?page=reklamation-form">
+          <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+          <input type="hidden" name="complaint_id" value="<?= $id ?>">
+          <div class="dg-form-actions">
+            <button type="submit" name="complaint_rework" value="1" class="dg-button dg-button--primary"><?= WarehouseUiText::e('Nachbesserung anlegen') ?></button>
+          </div>
+        </form>
+      <?php elseif (empty($rework['ready'])) : ?>
+        <p class="dg-muted"><?= WarehouseUiText::e('Die Nachbesserung ist noch nicht eingerichtet.') ?></p>
+      <?php else : ?>
+        <p class="dg-muted"><?= WarehouseUiText::e('Noch keine Nachbesserung.') ?></p>
+      <?php endif; ?>
+    </div>
+  <?php endif; ?>
+
   <?php if ($id > 0 && $canEdit && (string) ($form['fault'] ?? '') === ComplaintRepository::FAULT_COMPANY) : ?>
     <div class="dg-panel">
       <h2 class="dg-subsection-title"><?= WarehouseUiText::e('Entschuldigungs-Gutschein') ?></h2>
