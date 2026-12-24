@@ -6,7 +6,7 @@
 > UI: [`UI-KLASSENKATALOG.md`](UI-KLASSENKATALOG.md) · Form: [`UI-FORM-REGELN.md`](UI-FORM-REGELN.md) · Guard `php bin/ui-form-spacing-selftest.php`.
 > **Nicht** diese Serie: neues Auftragsprodukt · stilles Buchen · Kundenlogin · Tenant-Name im Kern · DATEV/ELSTER · Dezember-Menge vor den drei Probefällen.
 
-Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. **HP10 ✅** Probefall mit Bildanhang. Als Nächstes **HP11**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
+Stand: **2026-12-24** — **HP0 ✅** Plan. Foto und Unterschrift nachgezogen. **HP1 ✅** Formularmail mit Anhängen. **HP2 ✅** Taste Kunde anlegen. **HP3 ✅** Anhänge an den Kunden. **HP4 ✅** Formular-Eingang. **HP5 ✅** Annahme setzt Planung. **HP6 ✅** Foto am Auftrag und am Kriterium. **HP7 ✅** Unterschrift am Auftrag und am Kriterium. **HP8 ✅** Reklamation mit kostenloser Nachbesserung. **HP9 ✅** Stamm auf Dev. **HP10 ✅** Probefall mit Bildanhang. **HP11 ✅** Probefall andere Arbeit. Als Nächstes **HP12**. Letzte Migration auf diesem Stand: `202_complaint_rework_order.sql`. Probe nur auf Dev. Erfundene Stammdaten sind dort erlaubt und werden danach mitgeteilt.
 
 ---
 
@@ -109,7 +109,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 | HP8 | [x] 2026-12-24 Reklamation mit kostenloser Nachbesserung | 🔴 | `bin/hausmeister-probe-hp8-selftest.php` |
 | HP9 | [x] 2026-12-24 Stamm auf Dev | 🟡 | HTTP Dev |
 | HP10 | [x] 2026-12-24 Probefall mit Bildanhang | 🔴 | HTTP Dev · `bin/hausmeister-probe-hp10-selftest.php` |
-| HP11 | [ ] Probefall andere Arbeit | 🔴 | HTTP Dev |
+| HP11 | [x] 2026-12-24 Probefall andere Arbeit | 🔴 | HTTP Dev |
 | HP12 | [ ] Reklamationsfall | 🔴 | HTTP Dev |
 | HP13 | [ ] Dezember-Menge | 🔴 | HTTP Dev |
 | HP14 | [ ] Closeout | 🟢 | — |
@@ -212,6 +212,7 @@ HP2 braucht HP1, damit die Mail die Dateien trägt. HP3 braucht HP2. HP4 braucht
 
 - Zweiter Auftrag, andere Kriterien, etwa Kleinreparatur.
 - Derselbe Weg wie HP10, ohne den Stamm neu anzulegen.
+- HTTP 2026-12-24 auf Dev: Formular mit `tuer-hp11.jpg`, Kleinreparatur Tür einstellen, Auftrag bis Abschluss, Rechnung RE 18 über 75,00 € bezahlt. Die Kriterien sind andere als bei HP10. Stamm und der erste Probefall bleiben. Die Formularmail kam zuerst mit dem Firmenkontakt verknüpft an, weil der Absender das Firmenpostfach ist. Nach dem Lösen übernimmt **Kunde anlegen** Telefon, Anschrift, Nachricht und Bild. Der Mitarbeiter der Kleinreparatur hatte keine Arbeitszeiten; Montag bis Donnerstag 09:00–17:00 sind nachgetragen. Die Leistung steht nicht in der Termin-Auswahl, weil sie nicht auf der Online-Preisliste liegt. Der Termin am Dienstag wurde mit dieser Leistung gespeichert. Die Abnahmevorlagen stehen danach wieder auf dem vorherigen Stand.
 
 ### HP12 — Reklamationsfall
 
