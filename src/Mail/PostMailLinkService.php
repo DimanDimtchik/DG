@@ -205,6 +205,7 @@ final class PostMailLinkService
             $existingId = MailLogRepository::guessContactId($email);
             if ($existingId !== null) {
                 self::fillEmptyCustomerFields($existingId, $draft, $name);
+                ContactMailFileStorage::copyFromMail($actor, $existingId, $mailId);
                 self::linkContact($actor, $mailId, $existingId);
 
                 return ['contact_id' => $existingId, 'created' => false];
@@ -238,6 +239,7 @@ final class PostMailLinkService
             'contact_id' => $contactId,
             'email' => $email,
         ]);
+        ContactMailFileStorage::copyFromMail($actor, $contactId, $mailId);
         self::linkContact($actor, $mailId, $contactId);
 
         return ['contact_id' => $contactId, 'created' => true];

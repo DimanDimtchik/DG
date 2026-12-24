@@ -5491,6 +5491,20 @@ switch ($path) {
             exit;
         }
 
+        // Kundenkopie eines Mail-Anhangs: Download nur mit Kontaktrecht
+        if (
+            $page === 'kontakte'
+            && $action === 'download'
+            && isset($_GET['mail_file'])
+            && MenuRegistry::canAccess($user, 'kontakte')
+        ) {
+            ContactMailFileStorage::sendDownload(
+                $user,
+                (int) ($_GET['id'] ?? 0),
+                (int) $_GET['mail_file']
+            );
+        }
+
         // Mitarbeiter-Dokument: Browseransicht (inline) oder Download (nur mit ?doc=)
         if (
             $page === 'kontakte'
