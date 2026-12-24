@@ -5474,8 +5474,8 @@ switch ($path) {
                     Flash::set(
                         'success',
                         !empty($result['created'])
-                            ? 'Kontakt angelegt und verknüpft.'
-                            : 'Bestehender Kontakt mit dieser E-Mail verknüpft.'
+                            ? 'Kunde angelegt und verknüpft.'
+                            : 'Vorhandener Kunde mit dieser E-Mail verknüpft.'
                     );
                 } elseif (isset($_POST['post_unlink_voucher'])) {
                     PostMailLinkService::unlinkVoucher($user, $mailId);

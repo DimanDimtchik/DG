@@ -490,6 +490,16 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
         $linkedVoucher = $postLinkContext['voucher'] ?? null;
         $partyEmail = (string) ($postLinkContext['party_email'] ?? '');
         $partyName = (string) ($postLinkContext['party_name'] ?? '');
+        $customerDraft = is_array($postMessage) ? PostMailLinkService::customerDraftFromMessage($postMessage) : [
+            'name' => '',
+            'email' => '',
+        ];
+        $previewName = trim((string) ($customerDraft['name'] ?? '')) !== ''
+            ? (string) $customerDraft['name']
+            : $partyName;
+        $previewEmail = trim((string) ($customerDraft['email'] ?? '')) !== ''
+            ? (string) $customerDraft['email']
+            : $partyEmail;
       ?>
       <section class="dg-panel dg-post-crm-links dg-mt-4">
         <h2 class="dg-subsection-title"><?= CommunicationUiText::e('CRM-Verknüpfung') ?></h2>
@@ -560,15 +570,15 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
               window.dgPostLinkContact = { api: '/api/post-compose' };
             </script>
             <script src="<?= View::escape(Asset::url('/assets/js/post-link-contact.js')) ?>" defer></script>
-            <?php if ($postCanCreateContact && !($suggestedContact instanceof Contact)) : ?>
+            <?php if ($postCanCreateContact) : ?>
               <form method="post" action="/app?page=post" class="dg-form dg-mt-4">
                 <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                 <input type="hidden" name="mail_id" value="<?= (int) $postMessage['id'] ?>">
-                <h3 class="dg-subsection-title"><?= CommunicationUiText::e('Neuen Kontakt anlegen') ?></h3>
+                <h3 class="dg-subsection-title"><?= CommunicationUiText::e('Kunde anlegen') ?></h3>
                 <div class="dg-form-grid">
                   <label class="dg-field">
                     <span><?= CommunicationUiText::e('Name') ?></span>
-                    <input type="text" name="new_contact_name" value="<?= View::escape($partyName) ?>" autocomplete="name">
+                    <input type="text" name="new_contact_name" value="<?= View::escape($previewName) ?>" autocomplete="name">
                   </label>
                   <?php
                   $helpFieldPage = 'post';
@@ -579,7 +589,7 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                   ?>
                   <label class="dg-field">
                     <span><?= CommunicationUiText::e('E-Mail') ?></span>
-                    <input type="email" name="new_contact_email" value="<?= View::escape($partyEmail) ?>" autocomplete="email">
+                    <input type="email" name="new_contact_email" value="<?= View::escape($previewEmail) ?>" autocomplete="email">
                   </label>
                   <?php
                   $helpFieldPage = 'post';
@@ -589,9 +599,9 @@ $postFolderQuery = static function (int $mailboxId, string $folderPath, int $pag
                   require DG_ROOT . '/views/partials/help-field.php';
                   ?>
                 </div>
-                <p class="dg-field-hint"><?= CommunicationUiText::e('Legt einen Kunden-Kontakt an und verknüpft ihn. Weitere Angaben später unter Kontakte.') ?></p>
+                <p class="dg-field-hint"><?= CommunicationUiText::e('Ein Klick legt den Kunden an und übernimmt Telefon, Anschrift und Nachricht aus der Mail. Name und E-Mail können Sie vorher ändern.') ?></p>
                 <div class="dg-form-actions">
-                  <button type="submit" name="post_create_contact" value="1" class="dg-button"><?= CommunicationUiText::e('Kontakt anlegen und verknüpfen') ?></button>
+                  <button type="submit" name="post_create_contact" value="1" class="dg-button dg-button--primary"><?= CommunicationUiText::e('Kunde anlegen') ?></button>
                 </div>
               </form>
             <?php endif; ?>

@@ -74,9 +74,68 @@ final class PostMailLinkService
      */
     public static function partyPrefill(array $message): array
     {
+        $draft = self::customerDraftFromMessage($message);
+
         return [
-            'email' => self::partyEmail($message),
-            'name' => self::partyName($message),
+            'email' => $draft['email'] !== '' ? $draft['email'] : self::partyEmail($message),
+            'name' => $draft['name'] !== '' ? $draft['name'] : self::partyName($message),
+        ];
+    }
+
+    /**
+     * Kundendaten aus der gelesenen Mail. Fehlende Felder bleiben leer.
+     *
+     * @param array<string, mixed> $message
+     * @return array{
+     *   name: string,
+     *   email: string,
+     *   phone: string,
+     *   address: string,
+     *   street: string,
+     *   postal: string,
+     *   city: string,
+     *   message: string
+     * }
+     */
+    public static function customerDraftFromMessage(array $message): array
+    {
+        $bodies = self::messageBodies($message);
+        $fields = self::labeledFields($bodies['html'], $bodies['text']);
+        $email = EmailNormalizer::normalize($fields['email']);
+        if ($email === '' || !EmailNormalizer::isValidSyntax($email)) {
+            $email = self::replyToEmail($message);
+        }
+        if ($email !== '' && !EmailNormalizer::isValidSyntax($email)) {
+            $email = '';
+        }
+
+        $address = $fields['address'];
+        $street = $fields['street'];
+        $postal = $fields['postal'];
+        $city = $fields['city'];
+        if ($street === '' && $postal === '' && $city === '' && $address !== '') {
+            $split = self::splitAddress($address);
+            $street = $split['street'];
+            $postal = $split['postal'];
+            $city = $split['city'];
+        } elseif ($address === '') {
+            $address = trim($street . ($postal !== '' || $city !== '' ? ', ' . trim($postal . ' ' . $city) : ''));
+        }
+
+        $note = $fields['message'];
+        if ($note === '' && $fields['labeled'] === false) {
+            $note = trim($bodies['text'] !== '' ? $bodies['text'] : trim(html_entity_decode(strip_tags($bodies['html']), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        }
+
+        return [
+            'name' => $fields['name'],
+            'email' => $email,
+            'phone' => $fields['phone'],
+            'address' => $address,
+            'street' => $street !== '' ? $street : $address,
+            'postal' => $postal,
+            'city' => $city,
+            'message' => $note,
         ];
     }
 
@@ -119,9 +178,10 @@ final class PostMailLinkService
             throw new InvalidArgumentException('Nachricht ist bereits mit einem Kontakt verknüpft.');
         }
 
+        $draft = self::customerDraftFromMessage($message);
         $email = EmailNormalizer::normalize((string) ($input['email'] ?? ''));
         if ($email === '') {
-            $email = self::partyEmail($message);
+            $email = $draft['email'] !== '' ? $draft['email'] : self::partyEmail($message);
         }
         if ($email !== '' && !EmailNormalizer::isValidSyntax($email)) {
             throw new InvalidArgumentException('E-Mail-Adresse ist ungültig.');
@@ -129,7 +189,7 @@ final class PostMailLinkService
 
         $name = trim((string) ($input['name'] ?? ''));
         if ($name === '') {
-            $name = self::partyName($message);
+            $name = $draft['name'] !== '' ? $draft['name'] : self::partyName($message);
         }
         if ($name === '' && $email !== '') {
             $name = (string) strstr($email, '@', true);
@@ -144,6 +204,7 @@ final class PostMailLinkService
         if ($email !== '') {
             $existingId = MailLogRepository::guessContactId($email);
             if ($existingId !== null) {
+                self::fillEmptyCustomerFields($existingId, $draft, $name);
                 self::linkContact($actor, $mailId, $existingId);
 
                 return ['contact_id' => $existingId, 'created' => false];
@@ -163,9 +224,13 @@ final class PostMailLinkService
             'last_name' => $parts['last_name'],
             'display_name' => $parts['display_name'],
             'email' => $email,
+            'phone_1' => $draft['phone'],
             'contact_role' => 'dg_kunde',
+            'address1_street' => mb_substr($draft['street'], 0, 191),
+            'address1_postal' => mb_substr($draft['postal'], 0, 20),
+            'address1_city' => mb_substr($draft['city'], 0, 100),
             'address1_country' => 'DE',
-            'contact_note' => 'Angelegt aus E-Mail #' . $mailId . '.',
+            'contact_note' => $draft['message'],
         ]);
 
         self::audit($actor, 'mail_create_contact', [
@@ -302,6 +367,257 @@ final class PostMailLinkService
             'contact_id' => (int) ($message['contact_id'] ?? 0) ?: null,
             'voucher_id' => (int) ($message['voucher_id'] ?? 0) ?: null,
         ]);
+    }
+
+    /**
+     * Leere Kundenfelder dürfen ergänzt werden. Gefüllte Felder bleiben.
+     *
+     * @param array{
+     *   name: string,
+     *   email: string,
+     *   phone: string,
+     *   address: string,
+     *   street: string,
+     *   postal: string,
+     *   city: string,
+     *   message: string
+     * } $draft
+     */
+    private static function fillEmptyCustomerFields(int $contactId, array $draft, string $name): void
+    {
+        $contact = ContactRepository::findById($contactId);
+        if ($contact === null) {
+            return;
+        }
+
+        $sets = [];
+        $params = ['id' => $contactId];
+        if (trim($contact->displayName) === '' && $name !== '') {
+            $parts = self::splitPersonName($name);
+            $sets[] = 'display_name = :display_name';
+            $sets[] = 'first_name = :first_name';
+            $sets[] = 'last_name = :last_name';
+            $params['display_name'] = $parts['display_name'];
+            $params['first_name'] = $parts['first_name'];
+            $params['last_name'] = $parts['last_name'];
+        }
+        if (trim($contact->phone1) === '' && $draft['phone'] !== '') {
+            $sets[] = 'phone_1 = :phone_1';
+            $params['phone_1'] = mb_substr(PhoneNormalizer::normalize($draft['phone']), 0, 50);
+        }
+        if (trim($contact->address1Street) === '' && $draft['street'] !== '') {
+            $sets[] = 'address1_street = :address1_street';
+            $params['address1_street'] = mb_substr($draft['street'], 0, 191);
+        }
+        if (trim($contact->address1Postal) === '' && $draft['postal'] !== '') {
+            $sets[] = 'address1_postal = :address1_postal';
+            $params['address1_postal'] = mb_substr($draft['postal'], 0, 20);
+        }
+        if (trim($contact->address1City) === '' && $draft['city'] !== '') {
+            $sets[] = 'address1_city = :address1_city';
+            $params['address1_city'] = mb_substr($draft['city'], 0, 100);
+        }
+        if (trim($contact->contactNote) === '' && $draft['message'] !== '') {
+            $sets[] = 'contact_note = :contact_note';
+            $params['contact_note'] = $draft['message'];
+        }
+        if ($sets === []) {
+            return;
+        }
+
+        Database::pdo()->prepare(
+            'UPDATE dg_contacts SET ' . implode(', ', $sets) . ' WHERE id = :id'
+        )->execute($params);
+    }
+
+    /**
+     * @param array<string, mixed> $message
+     * @return array{html: string, text: string}
+     */
+    private static function messageBodies(array $message): array
+    {
+        $html = trim((string) ($message['body_html'] ?? ''));
+        $text = trim((string) ($message['body_text'] ?? ''));
+        $path = trim((string) ($message['storage_path'] ?? ''));
+        if (($html === '' || $text === '') && $path !== '' && class_exists('MailArchiveStorage') && class_exists('MailMimeReader')) {
+            try {
+                $parsed = MailMimeReader::parseFile(MailArchiveStorage::absolutePath($path));
+                if ($html === '') {
+                    $html = trim((string) ($parsed['html'] ?? ''));
+                }
+                if ($text === '') {
+                    $text = trim((string) ($parsed['text'] ?? ''));
+                }
+            } catch (Throwable) {
+                // Archiv optional — Vorschau bleibt Fallback
+            }
+        }
+        if ($html === '' && $text === '') {
+            $preview = trim((string) ($message['body_preview'] ?? ''));
+            if (str_contains($preview, '<')) {
+                $html = $preview;
+            } else {
+                $text = $preview;
+            }
+        }
+        if ($text === '' && $html !== '') {
+            $text = trim(html_entity_decode(strip_tags(str_replace(['<br>', '<br/>', '<br />'], "\n", $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        }
+
+        return ['html' => $html, 'text' => $text];
+    }
+
+    /**
+     * @return array{
+     *   name: string,
+     *   email: string,
+     *   phone: string,
+     *   address: string,
+     *   street: string,
+     *   postal: string,
+     *   city: string,
+     *   message: string,
+     *   labeled: bool
+     * }
+     */
+    private static function labeledFields(string $html, string $text): array
+    {
+        $pairs = [];
+        if ($html !== '' && preg_match_all('/<th\b[^>]*>(.*?)<\/th>\s*<td\b[^>]*>(.*?)<\/td>/is', $html, $rows, PREG_SET_ORDER)) {
+            foreach ($rows as $row) {
+                $pairs[] = [self::plainCell((string) $row[1]), self::plainCell((string) $row[2])];
+            }
+        }
+        if ($pairs === [] && $text !== '') {
+            foreach (preg_split("/\r\n|\n|\r/", $text) ?: [] as $line) {
+                if (preg_match('/^\s*([^:]{2,40})\s*:\s*(.+)\s*$/u', $line, $match) === 1) {
+                    $pairs[] = [trim($match[1]), trim($match[2])];
+                }
+            }
+        }
+
+        $out = [
+            'name' => '',
+            'email' => '',
+            'phone' => '',
+            'address' => '',
+            'street' => '',
+            'postal' => '',
+            'city' => '',
+            'message' => '',
+            'labeled' => false,
+        ];
+        foreach ($pairs as [$label, $value]) {
+            $key = self::fieldKey($label);
+            if ($key === null || $value === '') {
+                continue;
+            }
+            $out['labeled'] = true;
+            if ($out[$key] === '') {
+                $out[$key] = $value;
+            }
+        }
+
+        return $out;
+    }
+
+    private static function plainCell(string $html): string
+    {
+        $html = preg_replace('/<br\s*\/?>/i', "\n", $html) ?? $html;
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim(preg_replace("/[ \t]+/u", ' ', $text) ?? $text);
+    }
+
+    private static function fieldKey(string $label): ?string
+    {
+        $label = mb_strtolower(trim($label));
+        $label = str_replace(['*', ':'], '', $label);
+        $label = trim($label);
+        $map = [
+            'name' => 'name',
+            'ihr name' => 'name',
+            'vorname und nachname' => 'name',
+            'e-mail' => 'email',
+            'email' => 'email',
+            'e mail' => 'email',
+            'mail' => 'email',
+            'telefon' => 'phone',
+            'telefonnummer' => 'phone',
+            'tel' => 'phone',
+            'phone' => 'phone',
+            'mobil' => 'phone',
+            'handy' => 'phone',
+            'anschrift' => 'address',
+            'adresse' => 'address',
+            'address' => 'address',
+            'straße' => 'street',
+            'strasse' => 'street',
+            'street' => 'street',
+            'plz' => 'postal',
+            'postleitzahl' => 'postal',
+            'ort' => 'city',
+            'stadt' => 'city',
+            'city' => 'city',
+            'nachricht' => 'message',
+            'mitteilung' => 'message',
+            'anliegen' => 'message',
+            'message' => 'message',
+            'bemerkung' => 'message',
+        ];
+
+        return $map[$label] ?? null;
+    }
+
+    /**
+     * @return array{street: string, postal: string, city: string}
+     */
+    private static function splitAddress(string $address): array
+    {
+        $address = trim(preg_replace('/\s+/u', ' ', str_replace(["\r", "\n"], ', ', $address)) ?? $address);
+        if (preg_match('/^(.+?)[,\s]+(\d{4,5})\s+(.+)$/u', $address, $match) === 1) {
+            return [
+                'street' => trim($match[1], " \t,"),
+                'postal' => $match[2],
+                'city' => trim($match[3]),
+            ];
+        }
+
+        return ['street' => $address, 'postal' => '', 'city' => ''];
+    }
+
+    /**
+     * @param array<string, mixed> $message
+     */
+    private static function replyToEmail(array $message): string
+    {
+        $direct = EmailNormalizer::normalize((string) ($message['reply_to'] ?? ''));
+        if ($direct !== '' && EmailNormalizer::isValidSyntax($direct)) {
+            return $direct;
+        }
+        $path = trim((string) ($message['storage_path'] ?? ''));
+        if ($path === '' || !class_exists('MailArchiveStorage')) {
+            return '';
+        }
+        try {
+            $raw = (string) file_get_contents(MailArchiveStorage::absolutePath($path));
+        } catch (Throwable) {
+            return '';
+        }
+        $header = strstr($raw, "\r\n\r\n", true);
+        if ($header === false) {
+            $header = strstr($raw, "\n\n", true);
+        }
+        if (!is_string($header) || preg_match('/^Reply-To:\s*(.+)$/mi', $header, $match) !== 1) {
+            return '';
+        }
+        $value = trim($match[1]);
+        if (preg_match('/<([^>]+)>/', $value, $emailMatch) === 1) {
+            $value = $emailMatch[1];
+        }
+        $email = EmailNormalizer::normalize($value);
+
+        return EmailNormalizer::isValidSyntax($email) ? $email : '';
     }
 
     /**
