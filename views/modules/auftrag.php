@@ -67,6 +67,9 @@ $orderJobAcceptance = $showAcceptance
 $orderJobAcceptanceCurrent = is_array($orderJobAcceptance['current'] ?? null) ? $orderJobAcceptance['current'] : null;
 $orderJobAcceptanceEarlier = is_array($orderJobAcceptance['earlier'] ?? null) ? $orderJobAcceptance['earlier'] : [];
 $orderJobPhotos = is_array($orderJobAcceptance['job_photos'] ?? null) ? $orderJobAcceptance['job_photos'] : [];
+$orderJobSignatures = is_array($orderJobAcceptance['job_signatures'] ?? null) ? $orderJobAcceptance['job_signatures'] : [];
+$orderJobRequiresCustomerSignature = !empty($orderJobAcceptance['requires_customer_signature']);
+$signatureBlocksClose = $jobId > 0 && OrderJobAcceptanceService::blocksClose($jobId);
 $showProduction = $file !== [] && $jobId > 0 && OrderJobProductionService::visible();
 $orderJobWorkplaceRows = $showProduction ? OrderJobProductionService::listWorkplacesForJob($jobId) : [];
 $orderJobBookingRows = $showProduction ? OrderJobProductionService::listBookingsForJob($jobId) : [];
@@ -638,6 +641,8 @@ $fmtDateTime = static function (string $iso): string {
         <p class="dg-field-hint"><?= OrderUiText::e('Der Belegstatus in der Buchhaltung bleibt unverändert. Der Wechsel bucht nicht.') ?></p>
         <?php if ($acceptanceBlocksChange) : ?>
           <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown(OrderJobService::acceptanceBlockMessage())) ?> <?= OrderUiText::e('Abbruch bleibt möglich.') ?></p>
+        <?php elseif ($signatureBlocksClose) : ?>
+          <p class="dg-field-hint dg-field-hint--warn"><?= View::escape(OrderUiText::shown(OrderJobService::signatureBlockMessage())) ?> <?= OrderUiText::e('Abbruch bleibt möglich.') ?></p>
         <?php endif; ?>
         <?php if ($nextStatuses === []) : ?>
           <p class="dg-field-hint"><?= OrderUiText::e('Für diesen Stand gibt es keinen weiteren Wechsel.') ?></p>
@@ -1176,9 +1181,28 @@ $fmtDateTime = static function (string $iso): string {
                       '/app?page=auftrag&id=' . $jobId . '&download_acceptance_file=' . $fileId
                   );
               }
+              $signatures = is_array($row['signatures'] ?? null) ? $row['signatures'] : [];
+              foreach ($signatures as $signatureRow) {
+                  if (!is_array($signatureRow)) {
+                      continue;
+                  }
+                  $signatureId = (int) ($signatureRow['id'] ?? 0);
+                  if ($signatureId < 1) {
+                      continue;
+                  }
+                  $person = trim((string) ($signatureRow['signer_name'] ?? ''));
+                  $label = $person !== '' ? $person : OrderUiText::shown('Unterschrift');
+                  $html .= CrmDataTable::actionButton(
+                      $label,
+                      '/app?page=auftrag&id=' . $jobId . '&download_acceptance_signature=' . $signatureId
+                  );
+              }
 
               if ($html !== '') {
                   return $html;
+              }
+              if (!empty($row['requires_signature'])) {
+                  return '<span class="dg-muted">' . OrderUiText::e('Keine Unterschrift') . '</span>';
               }
               if (!empty($row['requires_file'])) {
                   return '<span class="dg-muted">' . OrderUiText::e('Keine Datei') . '</span>';
@@ -1212,6 +1236,9 @@ $fmtDateTime = static function (string $iso): string {
                       if (!empty($row['requires_photo']) && (string) ($row['proof_kind'] ?? '') !== 'photo') {
                           $text .= ' · ' . OrderUiText::shown('Foto als Nachweis');
                       }
+                      if (!empty($row['requires_signature'])) {
+                          $text .= ' · ' . OrderUiText::shown('Unterschrift');
+                      }
 
                       return View::escape($text !== '' ? OrderUiText::shown($text) : '—');
                   },
@@ -1229,7 +1256,7 @@ $fmtDateTime = static function (string $iso): string {
         ?>
         <section class="dg-panel">
           <h2 class="dg-subsection-title"><?= OrderUiText::e('Abnahme') ?></h2>
-          <p class="dg-field-hint"><?= OrderUiText::e('Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Ein Foto kann frei am Auftrag liegen. Bestätigung ohne Foto ist erlaubt, außer das Kriterium verlangt Foto oder Datei. Die Abnahme bucht nicht.') ?></p>
+          <p class="dg-field-hint"><?= OrderUiText::e('Kriterien dieses Durchgangs. Pflicht kommt aus den Einstellungen und bleibt am Durchgang. Zusatz gilt nur hier. Ein Foto kann frei am Auftrag liegen. Bestätigung ohne Foto ist erlaubt, außer das Kriterium verlangt Foto oder Datei. Die Kundenunterschrift am Auftrag und die Unterschrift am Kriterium bleiben getrennt. Die Abnahme bucht nicht.') ?></p>
           <h3 class="dg-subsection-title"><?= OrderUiText::e('Fotos am Auftrag') ?></h3>
           <p class="dg-field-hint"><?= OrderUiText::e('Freies Foto am Auftrag, ohne an einem Kriterium zu hängen. JPEG, PNG oder WebP, höchstens 25 MB. Frühere Fotos bleiben lesbar.') ?></p>
           <?php if ($orderJobPhotos === []) : ?>
@@ -1273,6 +1300,98 @@ $fmtDateTime = static function (string $iso): string {
               <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Foto am Auftrag speichern') ?></button>
             </div>
           </form>
+          <h3 class="dg-subsection-title"><?= OrderUiText::e('Kundenunterschrift am Auftrag') ?></h3>
+          <p class="dg-field-hint"><?= OrderUiText::e('Die Unterschrift am Ende des Auftrags bleibt getrennt von der Unterschrift an einem Kriterium. Sie wird als Bild gespeichert, mit Person soweit bekannt und Zeitpunkt.') ?></p>
+          <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>">
+            <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+            <input type="hidden" name="id" value="<?= $jobId ?>">
+            <input type="hidden" name="order_job_signature_required_save" value="1">
+            <div class="dg-form-grid">
+              <label class="dg-field dg-field--checkbox dg-field--wide">
+                <span>
+                  <input type="checkbox" name="requires_customer_signature" value="1"<?= $orderJobRequiresCustomerSignature ? ' checked' : '' ?>>
+                  <?= OrderUiText::e('Kundenunterschrift am Ende verlangen') ?>
+                </span>
+              </label>
+              <?php
+              $helpFieldPage = 'auftrag';
+              $helpFieldTab = '';
+              $helpFieldName = 'requires_customer_signature';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-form-actions">
+              <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Unterschriftspflicht speichern') ?></button>
+            </div>
+          </form>
+          <?php if ($orderJobSignatures === []) : ?>
+            <p class="dg-field-hint"><?= OrderUiText::e('Noch keine Kundenunterschrift am Auftrag.') ?></p>
+          <?php else : ?>
+            <div class="dg-stack">
+              <?php foreach ($orderJobSignatures as $jobSignature) : ?>
+                <?php
+                  if (!is_array($jobSignature)) {
+                      continue;
+                  }
+                  $jobSignatureId = (int) ($jobSignature['id'] ?? 0);
+                  if ($jobSignatureId < 1) {
+                      continue;
+                  }
+                  $jobSigner = trim((string) ($jobSignature['signer_name'] ?? ''));
+                  $jobSignedAt = trim((string) ($jobSignature['signed_at'] ?? ''));
+                  $jobSignatureLabel = $jobSigner !== '' ? $jobSigner : OrderUiText::shown('Unterschrift');
+                ?>
+                <p>
+                  <a class="dg-button dg-button--small" href="<?= View::escape('/app?page=auftrag&id=' . $jobId . '&download_job_signature=' . $jobSignatureId) ?>"><?= View::escape($jobSignatureLabel) ?></a>
+                  <?php if ($jobSignedAt !== '') : ?>
+                    <span class="dg-muted"><?= View::escape($fmtDateTime($jobSignedAt)) ?></span>
+                  <?php endif; ?>
+                </p>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+          <form
+            class="dg-form"
+            method="post"
+            action="/app?page=auftrag&amp;id=<?= $jobId ?>"
+            data-signature-canvas-form
+            data-draw-first="<?= OrderUiText::e('Bitte zuerst eine Unterschrift zeichnen.') ?>"
+          >
+            <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
+            <input type="hidden" name="id" value="<?= $jobId ?>">
+            <input type="hidden" name="order_job_signature_save" value="1">
+            <input type="hidden" name="signature_png" value="">
+            <div class="dg-form-grid">
+              <label class="dg-field dg-field--wide">
+                <span><?= OrderUiText::e('Person') ?></span>
+                <input type="text" name="job_signer_name" maxlength="120">
+              </label>
+              <?php
+              $helpFieldPage = 'auftrag';
+              $helpFieldTab = '';
+              $helpFieldName = 'job_signer_name';
+              $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+              require DG_ROOT . '/views/partials/help-field.php';
+              ?>
+            </div>
+            <div class="dg-signature-pad__wrap" data-signature-pad>
+              <canvas
+                class="dg-signature-pad"
+                data-signature-canvas
+                width="560"
+                height="160"
+                aria-label="<?= OrderUiText::e('Kundenunterschrift am Auftrag zeichnen') ?>"
+              ></canvas>
+              <div class="dg-btn-row dg-mt-3">
+                <button type="button" class="dg-button" data-signature-clear><?= OrderUiText::e('Zeichenfläche leeren') ?></button>
+              </div>
+            </div>
+            <p class="dg-field-hint"><?= OrderUiText::e('Mit Maus oder Finger zeichnen. Ohne diese Unterschrift bleibt der Abschluss gesperrt, wenn der Auftrag sie verlangt. Abbruch bleibt möglich.') ?></p>
+            <div class="dg-form-actions">
+              <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e('Unterschrift am Auftrag speichern') ?></button>
+            </div>
+          </form>
           <?php if ($orderJobAcceptanceCurrent === null) : ?>
             <p class="dg-field-hint"><?= OrderUiText::e('Für diesen Auftrag ist noch kein Durchgang angelegt.') ?></p>
           <?php else : ?>
@@ -1307,6 +1426,7 @@ $fmtDateTime = static function (string $iso): string {
                 $acceptanceItemFulfilled = !empty($acceptanceItem['is_fulfilled']);
                 $acceptanceItemNeedsPhoto = !empty($acceptanceItem['requires_photo']);
                 $acceptanceItemNeedsFile = !empty($acceptanceItem['requires_file']);
+                $acceptanceItemNeedsSignature = !empty($acceptanceItem['requires_signature']);
                 $acceptanceItemTitle = $acceptanceItemLabel !== '' ? $acceptanceItemLabel : OrderUiText::shown('Kriterium');
               ?>
               <?php if ($acceptanceItemFulfilled) : ?>
@@ -1361,11 +1481,23 @@ $fmtDateTime = static function (string $iso): string {
                 </form>
                 <?php endif; ?>
               <?php else : ?>
-                <form class="dg-form" method="post" action="/app?page=auftrag&amp;id=<?= $jobId ?>" enctype="multipart/form-data">
+                <form
+                  class="dg-form"
+                  method="post"
+                  action="/app?page=auftrag&amp;id=<?= $jobId ?>"
+                  enctype="multipart/form-data"
+                  <?php if ($acceptanceItemNeedsSignature) : ?>
+                  data-signature-canvas-form
+                  data-draw-first="<?= OrderUiText::e('Bitte zuerst eine Unterschrift zeichnen.') ?>"
+                  <?php endif; ?>
+                >
                   <input type="hidden" name="_csrf" value="<?= View::escape(Csrf::token()) ?>">
                   <input type="hidden" name="id" value="<?= $jobId ?>">
                   <input type="hidden" name="acceptance_item_id" value="<?= $acceptanceItemId ?>">
                   <input type="hidden" name="order_job_acceptance_fulfill" value="1">
+                  <?php if ($acceptanceItemNeedsSignature) : ?>
+                  <input type="hidden" name="signature_png" value="">
+                  <?php endif; ?>
                   <?php if ($acceptanceItemNeedsFile) : ?>
                   <div class="dg-form-grid">
                     <label class="dg-field dg-field--wide">
@@ -1398,11 +1530,39 @@ $fmtDateTime = static function (string $iso): string {
                   </div>
                   <p class="dg-field-hint"><?= OrderUiText::e('JPEG, PNG oder WebP, höchstens 25 MB. Ohne Foto bleibt das Kriterium offen.') ?></p>
                   <?php endif; ?>
-                  <?php if (!$acceptanceItemNeedsPhoto && !$acceptanceItemNeedsFile) : ?>
+                  <?php if ($acceptanceItemNeedsSignature) : ?>
+                  <div class="dg-form-grid">
+                    <label class="dg-field dg-field--wide">
+                      <span><?= OrderUiText::e('Person') ?> · <?= View::escape($acceptanceItemTitle) ?></span>
+                      <input type="text" name="acceptance_signer_name" maxlength="120">
+                    </label>
+                    <?php
+                    $helpFieldPage = 'auftrag';
+                    $helpFieldTab = '';
+                    $helpFieldName = 'acceptance_signer_name';
+                    $helpFieldUser = ($user ?? null) instanceof User ? $user : (class_exists('AuthService') ? AuthService::user() : null);
+                    require DG_ROOT . '/views/partials/help-field.php';
+                    ?>
+                  </div>
+                  <div class="dg-signature-pad__wrap" data-signature-pad>
+                    <canvas
+                      class="dg-signature-pad"
+                      data-signature-canvas
+                      width="560"
+                      height="160"
+                      aria-label="<?= OrderUiText::e('Unterschrift am Kriterium zeichnen') ?>"
+                    ></canvas>
+                    <div class="dg-btn-row dg-mt-3">
+                      <button type="button" class="dg-button" data-signature-clear><?= OrderUiText::e('Zeichenfläche leeren') ?></button>
+                    </div>
+                  </div>
+                  <p class="dg-field-hint"><?= OrderUiText::e('Ohne diese Unterschrift bleibt das Kriterium offen.') ?> · <?= View::escape($acceptanceItemTitle) ?></p>
+                  <?php endif; ?>
+                  <?php if (!$acceptanceItemNeedsPhoto && !$acceptanceItemNeedsFile && !$acceptanceItemNeedsSignature) : ?>
                   <p class="dg-field-hint"><?= OrderUiText::e('Bestätigung ohne Foto.') ?> · <?= View::escape($acceptanceItemTitle) ?></p>
                   <?php endif; ?>
                   <div class="dg-form-actions">
-                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e($acceptanceItemNeedsPhoto ? 'Mit Foto erfüllen' : ($acceptanceItemNeedsFile ? 'Mit Datei erfüllen' : 'Bestätigen')) ?></button>
+                    <button type="submit" class="dg-button dg-button--primary"><?= OrderUiText::e($acceptanceItemNeedsSignature ? 'Mit Unterschrift erfüllen' : ($acceptanceItemNeedsPhoto ? 'Mit Foto erfüllen' : ($acceptanceItemNeedsFile ? 'Mit Datei erfüllen' : 'Bestätigen'))) ?></button>
                   </div>
                 </form>
               <?php endif; ?>
@@ -1456,6 +1616,7 @@ $fmtDateTime = static function (string $iso): string {
               ?>
             <?php endforeach; ?>
           <?php endif; ?>
+          <script src="<?= View::escape(Asset::url('/assets/js/contact-signature-canvas.js')) ?>" defer></script>
         </section>
       <?php endif; ?>
 

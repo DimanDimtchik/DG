@@ -454,6 +454,7 @@ final class OrderJobRepository
             'root_voucher_id' => (int) ($row['root_voucher_id'] ?? 0),
             'contact_id' => (int) ($row['contact_id'] ?? 0),
             'fulfillment_status' => (string) ($row['fulfillment_status'] ?? 'new'),
+            'requires_customer_signature' => (int) ($row['requires_customer_signature'] ?? 0) === 1 ? 1 : 0,
             'owner_user_id' => (int) ($row['owner_user_id'] ?? 0),
             'due_date' => $row['due_date'] !== null && $row['due_date'] !== '' ? (string) $row['due_date'] : '',
             'start_date' => isset($row['start_date']) && $row['start_date'] !== null && $row['start_date'] !== ''

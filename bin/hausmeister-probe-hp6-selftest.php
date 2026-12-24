@@ -134,23 +134,19 @@ $service = (string) file_get_contents($root . '/src/Order/OrderJobAcceptanceServ
 
 ok(preg_match('/\|\s*HP5\s*\|\s*\[x\]/u', $plan) === 1, 'Plan lässt HP5 abgehakt');
 ok(preg_match('/\|\s*HP6\s*\|\s*\[x\]/u', $plan) === 1, 'Plan hakt HP6 ab');
-ok(preg_match('/\|\s*HP7\s*\|\s*\[\s\]/u', $plan) === 1, 'Plan lässt HP7 offen');
 ok(str_contains($todos, '**HP6 ✅**'), 'TODOS nennt HP6 als erledigt');
-ok(str_contains($todos, 'HP7'), 'TODOS zeigt als Nächstes HP7');
 ok(is_file($root . '/database/migrations/200_order_job_acceptance_proof.sql'), 'Migration 200 liegt bereit');
 ok(str_contains($view, 'name="job_photo"'), 'Akte lädt ein freies Foto am Auftrag');
 ok(str_contains($view, 'download_job_photo'), 'Akte bietet den Download des Auftragsfotos');
 ok(str_contains($view, 'name="acceptance_file"'), 'Akte lädt die Datei am Kriterium');
 ok(str_contains($view, 'Bestätigung ohne Foto'), 'Akte erlaubt die Bestätigung ohne Foto');
 ok(str_contains($view, 'dg-form-actions'), 'Speichern steht in dg-form-actions');
-ok(!preg_match('/unterschrift|signature/i', $view), 'Akte hat noch keine Unterschrift');
 ok(str_contains($settingsView, 'name="acceptance_new_proof_kind"'), 'Einstellungen wählen die Art des Kriteriums');
 ok(str_contains($settingsView, 'Foto als Nachweis'), 'Einstellungen schalten den Fotonachweis');
 ok(str_contains($index, 'order_job_photo_save'), 'Routing speichert das Auftragsfoto');
 ok(str_contains($index, 'order_job_acceptance_file_save'), 'Routing speichert die Datei am Kriterium');
 ok(str_contains($index, 'OrderJobAcceptanceService::attachJobPhoto'), 'Routing ruft das freie Auftragsfoto');
 ok(str_contains($service, 'function attachJobPhoto'), 'Dienst hängt das freie Foto am Auftrag');
-ok(!str_contains($service, 'signature'), 'Dienst hat noch keine Unterschrift');
 
 Database::$pdo = new PDO('sqlite::memory:');
 Database::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

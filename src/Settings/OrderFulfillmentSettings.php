@@ -706,7 +706,7 @@ final class OrderFulfillmentSettings
      * Unbekannter Stand fällt weg. Ausgeblendeter Stand behält seine Vorlage.
      *
      * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
-     * @return list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>
+     * @return list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool, requires_signature: bool}>
      */
     public static function normalizeAcceptanceTemplates(mixed $raw, array $catalog): array
     {
@@ -741,6 +741,7 @@ final class OrderFulfillmentSettings
                 'proof_kind' => $proof['proof_kind'],
                 'requires_photo' => $proof['requires_photo'],
                 'requires_file' => $proof['requires_file'],
+                'requires_signature' => $proof['requires_signature'],
             ];
         }
 
@@ -775,6 +776,7 @@ final class OrderFulfillmentSettings
                 'proof_kind' => $item['proof_kind'],
                 'requires_photo' => $item['requires_photo'],
                 'requires_file' => $item['requires_file'],
+                'requires_signature' => $item['requires_signature'],
             ];
         }
 
@@ -784,7 +786,7 @@ final class OrderFulfillmentSettings
     /**
      * @param array<string, mixed> $input
      * @param list<array{key: string, label: string, sort: int, role: string, board_visible: bool, hidden: bool}> $catalog
-     * @return list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool}>
+     * @return list<array{status_key: string, label: string, sort: int, proof_kind: string, requires_photo: bool, requires_file: bool, requires_signature: bool}>
      */
     public static function acceptanceFromPost(array $input, array $catalog): array
     {
@@ -793,6 +795,7 @@ final class OrderFulfillmentSettings
         $sorts = is_array($input['acceptance_sort'] ?? null) ? $input['acceptance_sort'] : [];
         $kinds = is_array($input['acceptance_proof_kind'] ?? null) ? $input['acceptance_proof_kind'] : [];
         $photos = is_array($input['acceptance_requires_photo'] ?? null) ? $input['acceptance_requires_photo'] : [];
+        $signatures = is_array($input['acceptance_requires_signature'] ?? null) ? $input['acceptance_requires_signature'] : [];
         $removeIn = is_array($input['acceptance_remove'] ?? null) ? $input['acceptance_remove'] : [];
 
         $rows = [];
@@ -806,6 +809,7 @@ final class OrderFulfillmentSettings
                 'sort' => (int) ($sorts[$index] ?? 0),
                 'proof_kind' => (string) ($kinds[$index] ?? 'confirm'),
                 'requires_photo' => !empty($photos[$index]),
+                'requires_signature' => !empty($signatures[$index]),
             ];
         }
 
@@ -817,6 +821,7 @@ final class OrderFulfillmentSettings
                 'sort' => (int) ($input['acceptance_new_sort'] ?? 0),
                 'proof_kind' => (string) ($input['acceptance_new_proof_kind'] ?? 'confirm'),
                 'requires_photo' => !empty($input['acceptance_new_requires_photo']),
+                'requires_signature' => !empty($input['acceptance_new_requires_signature']),
             ];
         }
 
@@ -825,7 +830,7 @@ final class OrderFulfillmentSettings
 
     /**
      * @param array<string, mixed> $entry
-     * @return array{proof_kind: string, requires_photo: bool, requires_file: bool}
+     * @return array{proof_kind: string, requires_photo: bool, requires_file: bool, requires_signature: bool}
      */
     public static function normalizeAcceptanceProof(array $entry): array
     {
@@ -834,6 +839,7 @@ final class OrderFulfillmentSettings
             $kind = 'confirm';
         }
         $requiresPhoto = !empty($entry['requires_photo']);
+        $requiresSignature = !empty($entry['requires_signature']);
         if ($kind === 'photo') {
             $requiresPhoto = true;
         }
@@ -842,6 +848,7 @@ final class OrderFulfillmentSettings
                 'proof_kind' => 'file',
                 'requires_photo' => $requiresPhoto,
                 'requires_file' => true,
+                'requires_signature' => $requiresSignature,
             ];
         }
 
@@ -849,6 +856,7 @@ final class OrderFulfillmentSettings
             'proof_kind' => $kind,
             'requires_photo' => $requiresPhoto,
             'requires_file' => false,
+            'requires_signature' => $requiresSignature,
         ];
     }
 

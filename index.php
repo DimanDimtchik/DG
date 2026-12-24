@@ -9258,6 +9258,26 @@ switch ($path) {
                     exit;
                 }
             }
+            $downloadJobSignature = (int) ($_GET['download_job_signature'] ?? 0);
+            if ($downloadJobSignature > 0) {
+                try {
+                    OrderJobSignatureStorage::sendDownload($orderJobId, $downloadJobSignature, true);
+                } catch (Throwable $e) {
+                    Flash::set('error', OrderUiText::message($e->getMessage()));
+                    header('Location: /app?page=auftrag&id=' . $orderJobId, true, 302);
+                    exit;
+                }
+            }
+            $downloadAcceptanceSignature = (int) ($_GET['download_acceptance_signature'] ?? 0);
+            if ($downloadAcceptanceSignature > 0) {
+                try {
+                    OrderJobSignatureStorage::sendDownload($orderJobId, $downloadAcceptanceSignature, false);
+                } catch (Throwable $e) {
+                    Flash::set('error', OrderUiText::message($e->getMessage()));
+                    header('Location: /app?page=auftrag&id=' . $orderJobId, true, 302);
+                    exit;
+                }
+            }
             if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_status_save'])) {
                 $redirect = '/app?page=auftrag&id=' . $orderJobId;
                 if (!Csrf::verify($_POST['_csrf'] ?? null)) {
@@ -9618,7 +9638,9 @@ switch ($path) {
                             (int) ($_POST['acceptance_item_id'] ?? 0),
                             is_array($_FILES['acceptance_photo'] ?? null) ? $_FILES['acceptance_photo'] : [],
                             (int) $user->id,
-                            is_array($_FILES['acceptance_file'] ?? null) ? $_FILES['acceptance_file'] : []
+                            is_array($_FILES['acceptance_file'] ?? null) ? $_FILES['acceptance_file'] : [],
+                            (string) ($_POST['signature_png'] ?? ''),
+                            (string) ($_POST['acceptance_signer_name'] ?? '')
                         );
                         Flash::set('success', OrderUiText::message('Kriterium erfüllt.'));
                     } catch (Throwable $e) {
@@ -9660,6 +9682,44 @@ switch ($path) {
                             (int) $user->id
                         );
                         Flash::set('success', OrderUiText::message('Foto am Auftrag gespeichert.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_signature_required_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
+                } else {
+                    try {
+                        OrderJobAcceptanceService::setRequiresCustomerSignature(
+                            $orderJobId,
+                            !empty($_POST['requires_customer_signature'])
+                        );
+                        Flash::set('success', OrderUiText::message('Unterschriftspflicht gespeichert.'));
+                    } catch (Throwable $e) {
+                        Flash::set('error', OrderUiText::message($e->getMessage()));
+                    }
+                }
+                header('Location: ' . $redirect, true, 302);
+                exit;
+            }
+            if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['order_job_signature_save'])) {
+                $redirect = '/app?page=auftrag&id=' . $orderJobId;
+                if (!Csrf::verify($_POST['_csrf'] ?? null)) {
+                    Flash::set('error', OrderUiText::message('Ungültiges Formular (CSRF).'));
+                } else {
+                    try {
+                        OrderJobAcceptanceService::saveJobSignature(
+                            $orderJobId,
+                            (string) ($_POST['signature_png'] ?? ''),
+                            (string) ($_POST['job_signer_name'] ?? ''),
+                            (int) $user->id
+                        );
+                        Flash::set('success', OrderUiText::message('Unterschrift am Auftrag gespeichert.'));
                     } catch (Throwable $e) {
                         Flash::set('error', OrderUiText::message($e->getMessage()));
                     }
